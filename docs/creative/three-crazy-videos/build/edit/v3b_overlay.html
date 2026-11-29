@@ -21,7 +21,7 @@
   #slip .row .dots{flex:1;border-bottom:3px dotted #8a7f73;transform:translateY(-10px)}
   #slip .row .amt{font-family:"Cormorant Garamond";font-style:italic;font-weight:600;font-size:112px;line-height:1;font-variant-numeric:lining-nums}
   #slip .row .amt .r{font-weight:400;font-size:.72em;margin-right:.04em}
-  #slip .offer{margin-top:14px;border-top:3px solid #1A1614;padding-top:14px;font-family:"Jost";font-weight:600;font-size:36px;letter-spacing:.1em;text-transform:uppercase;line-height:1.3}
+  #slip .offer{margin-top:14px;border-top:3px solid #1A1614;padding-top:14px;font-family:"Jost";font-weight:600;font-size:31px;letter-spacing:.08em;text-transform:uppercase;line-height:1.3}
   #slip .offer small{display:block;font-weight:500;font-size:29px;letter-spacing:.12em;color:#6E1F23}
 </style></head><body>
 <div class="el hook tag-bone" id="h1" style="top:330px;font-size:100px"><span style="transform:rotate(-2deg)">Kaala ya safed?</span></div>
@@ -31,7 +31,7 @@
   <img class="wm" src="logo_ink.png" alt="">
   <div class="item">Monochrome enamel hoops<br>Earrings · gold tone</div>
   <div class="row"><span class="k">Queen</span><span class="dots"></span><span class="amt"><span class="r">₹</span>999</span></div>
-  <div class="offer">Buy 3 · 20% off<small>Cash on delivery</small></div>
+  <div class="offer">Code BUY3 · 20% off on 3<small>Cash on delivery</small></div>
 </div>
 <script>
   const E = id => document.getElementById(id);
@@ -42,12 +42,12 @@
   window.setT = t => {
     for (const [id, [a, b]] of Object.entries(W)) {
       const el = E(id), on = t >= a && t < b, k = a === 0 ? 1 : ease((t - a) / 0.14);
-      el.style.opacity = on ? Math.min(1, k * 1.4) : 0;
+      el.style.opacity = on ? Math.min(1, 0.75 + k * 0.6) : 0;
       el.style.transform = on ? `scale(${1.1 - 0.1 * k})` : 'none';
     }
     const s = ease((t - CLIP) / 0.4), c = E('slip');
-    c.style.opacity = t >= CLIP ? Math.min(1, s * 1.6) : 0;
-    c.style.transform = `translateY(${-(1 - s) * 180}px) rotate(${-2 + (1 - s) * 2}deg)`;
+    c.style.opacity = t >= CLIP ? Math.min(1, 0.2 + s * 1.4) : 0;
+    c.style.transform = `translateY(${-(1 - s) * 30}px) rotate(${-2 + (1 - s) * 1}deg)`;
   };
   window.setT(0);
 </script></body></html>

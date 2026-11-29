@@ -1,0 +1,220 @@
+{
+ "v1:critic": {
+  "film": "CHOODIWALA: Triple Coil Wrap Bangle (gold tone, Rs 1,149). Draft: /home/user/naira-scroll/docs/creative/three-crazy-videos/build/edit/v1_draft3.mp4 (8.71 s, 209 frames at 24 fps, 1080x1920, no audio). Cut: 0-2.0 s wide; 2.0-4.6 s a 1.5x digital punch-in on the caps (crop 960x1703 of the 1440x2554 upscale of a 720p take); 4.6-5.04 s wide; 5.04-8.68 s the same take played backwards from 5.04 to 1.4 under the receipt slip. Evidence sheets are in /tmp/claude-0/-home-user-naira-scroll/81f6e48f-a340-5398-99b2-f7e22fb69d37/scratchpad/review2/v1/: A.jpg, B.jpg and C.jpg (whole draft), Zw.jpg (piece in the wide shots), Zc.jpg and caps2x.jpg (caps in the cut-in, with a reference crop), L.jpg (the bangle at the left edge in the raw take), R.jpg (raw take), slip.jpg (slip at 1:1).",
+  "score": 7,
+  "verdict": "fix_in_edit",
+  "findings": [
+   {
+    "time": "0.96-1.83 s (f23-f44), 6.63-7.83 s (f159-f188), 8.25-8.67 s (f198-f208)",
+    "severity": "major",
+    "what": "A second bangle, red with gold stones, worn further up the same forearm, slides in and out at the left edge. It reaches about 60 px into the frame at 7.17 s (f172). I measured it per frame from red pixels in x 0-120 and y 850-1600. In the raw take it is missing at 0.83 s and 2.0 s, wide at 3.0 s and back at 3.33 s, while the arm moves only about 4 px per frame. So it pops in and out, which is an AI tell. It also puts a second jewellery piece in an ad whose whole joke is 'NAHI. EK.' (one bangle, not two), and it breaks the one-product rule. Most of it lands under the price slip, because the reversed segment replays source 3.33-1.4 s. The cut-in crops it out, so 2.0-4.6 s is clean.",
+    "fix": "Reframe the three wide segments with one fixed crop that starts at x of about 95 px on the 1440 source (about a 7% scale-up, no move). The piece sits at x 260-860 of the output, so it stays fully in frame. You can lift the frame slightly in the same crop so the lower cap sits above y 1250. A crop is not compositing, so this stays within the rules.",
+    "fix_kind": "edit"
+   },
+   {
+    "time": "0.00-2.00 s and 4.6-8.68 s (the whole wide shot)",
+    "severity": "major",
+    "what": "Nothing happens on screen. The picture is a forearm resting on a counter, moving only about 4 px per frame. No vendor (the choodiwala of the title) appears, and nobody gestures. Nothing in the picture proves 'ek': no fingertip follows the wire from one cap round to the other, and the wrist never turns to show one continuous coil. The type carries the whole joke. Over the 'EK.' cut-in we see two caps, which on its own looks more like 'two'. The joke works when read, but the picture does not pay it off. Frame 0 is colourful, but it is a still image with a caption, not a thumb-stopper on the level of the best brands.",
+    "fix": "Reshoot. On frame 0, a vendor's hand (hands only) holds up two glass bangles toward the wrist. On 'NAHI.' the wrist lifts or turns a quarter turn. On 'EK.' a fingertip runs along the wire from the lower cap round to the upper cap, so the continuous coil is visible.",
+    "fix_kind": "reshoot"
+   },
+   {
+    "time": "2.00-4.58 s (f48-f110, cut-in)",
+    "severity": "minor",
+    "what": "The stones in the payoff cut-in are soft. This shot is a 1.5x digital punch-in on a 720p take that was upscaled to 1440. At 2x the stones look like smeared 'crumpled foil' blobs, and the pattern shifts from frame to frame (f60 against f72 and f84). The reference (coil_02) shows crisp round brilliants. Stone count and arrangement are correct; only the rendering is weak. The wide shots are noticeably sharper.",
+    "fix": "Regenerate the cut-in as a native close-up of the caps, or put the 720p take through a proper 4x video upscale before cropping. Failing that, reduce the punch-in to about 1.25x.",
+    "fix_kind": "either"
+   },
+   {
+    "time": "4.62 s (f111=f112) and 5.04 s (f121=f122)",
+    "severity": "minor",
+    "what": "Two duplicated frames. f111 and f112 are identical (mean frame difference 0.0) at the cut back to the wide shot, and so are f121 and f122 (0.1) at the point where playback reverses. Around 5.04 s the drift also flips direction: +4 px per frame on f113-f117, then 0/-4 px per frame from f123. That reads as a rubber-band bounce under the slip. The dead freeze is gone, but a seam is still visible.",
+    "fix": "Start segment 3 one frame later (ss 4.625) and drop the first frame of the reversed segment. Better still, avoid the reversal: use a forward range with little drift under the slip.",
+    "fix_kind": "edit"
+   },
+   {
+    "time": "1.25 s (f30), 3.00 s (f72); also 2.00 s (f48)",
+    "severity": "minor",
+    "what": "Between type cards there is a one-frame blank. The outgoing card switches off, and the incoming card renders at opacity 0 on its first frame, because the code computes k = ease(0) = 0 at t = a. The overlay frame ov_v1b/0030.png is empty. On f30 and f72 this happens in the middle of a shot, so it reads as a flicker. On f48 it is hidden by the cut.",
+    "fix": "In v1b_overlay.html, make the incoming card start at opacity 0.7 or more on its first frame, or hold the outgoing card one frame longer.",
+    "fix_kind": "edit"
+   },
+   {
+    "time": "4.62-4.79 s (f111-f115)",
+    "severity": "minor",
+    "what": "The slip drops in from translateY -220 px. On its first frames its top edge is above the story-safe line at y 270: y 111 at f111, 152 at f112, 179 at f113, 226 at f115 (measured from the overlay's alpha, shadow included), at opacity 0.25-0.8.",
+    "fix": "Drop the slip from about -40 px, or fade it in without moving it, so it never goes above y 270.",
+    "fix_kind": "edit"
+   },
+   {
+    "time": "4.6-8.68 s (slip)",
+    "severity": "minor",
+    "what": "The slip is not held long enough for its copy. It has about 17 words (wordmark, 'Coil wrap bangle · gold tone', '1 piece · 2 turns', price, 'Buy 3 · 20% off', 'Cash on delivery'), which needs about 5.5 s at 0.3 s per word plus 0.4 s. It is settled only from about 5.0 s to 8.68 s, which is about 3.7 s. The price itself reads at once.",
+    "fix": "Hold the settled slip for at least 5.5 s, ending around 10.3 s, or shorten the item line.",
+    "fix_kind": "edit"
+   },
+   {
+    "time": "5.0-8.68 s (slip offer box)",
+    "severity": "minor",
+    "what": "The offer reads 'BUY 3 · 20% OFF' but does not show the code BUY3. If the 20% needs the code, a viewer will not know what to type. The copy is otherwise true and within the rules: live price only, 'gold tone', COD, no banned words, no exclamation mark.",
+    "fix": "Change the line to 'CODE BUY3 · 20% OFF ON 3', or confirm that the discount applies automatically.",
+    "fix_kind": "edit"
+   }
+  ],
+  "round1_fixed": [
+   "Fixed: wrong cap stones and orientation (V1). Both caps show 8 stones in 2 columns of 4, upright, with the long side across the wire. The wire enters the side of each cap and ends there, the upper cap fed from the left and the lower from the right, as in coil_02. The caps are staggered, three strands stack where they sit, and the ribbed tubogas wire stays consistent in every sampled frame (f0, f24, f47, f48-f110, f111, f121, f150, f180, f208), with no morphs.",
+   "Fixed: hook missing on frame 0. 'DO CHOODIYAN?' is at full opacity on f0.",
+   "Fixed: payoffs landing on the wrong shot. 'EK.' arrives on the cut to the caps at 2.00 s (f48/f49). 'Do chakkar, ek piece.' plays on the caps cut-in, and the slip arrives on the cut back to the wide shot at 4.6 s.",
+   "Fixed: 24-to-30 fps judder. Source and output are both 24/1 and there is no cadence judder. Two isolated duplicate frames remain (f112 and f122).",
+   "Mostly fixed: dead freezes under the price card. The footage keeps moving under the slip, but it does so through a back-and-forth reversal, with a two-frame hold at 5.04 s and a visible reversal of the drift. The reversed section also brings back the second bangle at the left edge.",
+   "Not applicable to this film: the clock and off-safe price card (V2), and the striker and the 'one black one white' label (V3)."
+  ],
+  "to_reach_10": [
+   "Overlay HTML, free: remove the one-frame blanks between cards at 1.25 s and 3.0 s; drop the slip from about -40 px so it never goes above y 270; add the BUY3 code to the offer line.",
+   "Edit, free: apply one fixed reframe to the wide shots (about a 7% crop starting x of about 95 px on the 1440 source) to remove the red bangle at the left edge at 0.96-1.83 s and 6.63-8.67 s; delete the duplicate frames f112 and f122.",
+   "Edit, free: replace the back-and-forth reversal under the slip with a forward range that has little drift, and hold the settled slip for at least 5.5 s, ending around 10.3 s.",
+   "Low cost: make the 2.0-4.6 s cut-in sharp, either with a native close-up of the caps or a proper 4x video upscale of the 720p take before cropping, so the 8 stones read as crisp round brilliants like coil_02.",
+   "Reshoot: give the joke a visual payoff. On frame 0 a vendor's hand (hands only) offers two glass bangles to the wrist. On 'NAHI.' the wrist turns. On 'EK.' a fingertip follows the wire from the lower cap round to the upper cap, so one continuous coil is seen, not just read. This is the change that lifts the ad from a clever caption card to a 10."
+  ],
+  "strengths": [
+   "The product is now right: the caps match coil_01, coil_02 and coil_03 in stone count and layout, upright orientation, how the wire enters and ends, the staggered position, the three-strand stack and the ribbed tubogas texture, all with no morphing over 8.7 s. The scale on the wrist matches the worn reference.",
+   "Frame 0 carries the hook over a vivid glass-bangle stall (marigolds, red and green glass, warm practical light). It avoids every look on the old-reels list: no black void, greige, particles, whip pans or slow push-ins.",
+   "The Hinglish joke is tight, with four beats that each meet read time: 1.25 s, 0.75 s, 1.0 s and 1.6 s. The cut lands exactly on 'EK.', and 'Do chakkar, ek piece.' states the product truth.",
+   "Type uses brand fonts and colours only: Velista caps hooks in bone, oxblood and saffron tags, a Cormorant italic beat, and a Jost slip. It stays at y 300-870, more than 60 px from the sides, and never covers the piece.",
+   "The receipt-slip price device fits the concept, is distinctive and legible at 1:1, and shows the live price only (Rs 1,149), 'gold tone' and COD. The piece stays visible and moving below the slip.",
+   "At 8.7 s with native 24 fps it is short, and it loops cleanly back to frame 0 on the same wide shot."
+  ]
+ },
+ "v2:critic": {
+  "film": "GHADI - Marquise Drop Choker, gold tone, Rs 999 (V2 reshoot, /home/user/naira-scroll/docs/creative/three-crazy-videos/build/edit/v2_draft3.mp4, 1080x1920, 24 fps, 8.08 s, 194 frames). Cut list: take v2_r83_2k wide 0-2.50 s, 1.6x crop punch-in 2.50-5.00 s, wide 5.00-5.04 s, the same take reversed (src 5.04 to 2.0) 5.04-8.08 s under the price card.",
+  "score": 5,
+  "verdict": "reshoot",
+  "findings": [
+   {
+    "time": "5.04-8.08 s (card settled from f130 / 5.42 s)",
+    "severity": "blocker",
+    "what": "The price card is still outside the safe band, which round 1 flagged. Measured on f193: the card runs y 880-1350 (bottom edge 1335-1350 because of the -1.5 deg tilt). The text sits at: wordmark 917-966, 'MARQUISE DROP CHOKER' 987-1016, 'GOLD TONE' 1031-1054, '₹999' 1096-1173, 'BUY 3 · 20% OFF' 1233-1266 (crosses the 1250 line) and 'CASH ON DELIVERY' 1277-1304 (entirely below it). On Reels the offer and COD lines will sit under the caption and CTA overlay.",
+    "fix": "Keep the card top at y 880 but cut its height to 360 px or less so the bottom lands at about 1240. Drop the 46 px wordmark or set it inline with the item line, take the amount from 116 to about 96 px, and trim the 34/36 px paddings and the 14/18 px amount margins. Do not just move the card up: in the wide the bottom pear tip is at about y 775, x 395, inside the card's x 90-728 span.",
+    "fix_kind": "edit"
+   },
+   {
+    "time": "1.17 s (f28), 2.46 s (f59), 5.00 s (f120), 6.25 s (f150), 7.54 s (f181)",
+    "severity": "major",
+    "what": "The pendulum bob tears at every right-hand extreme. A hard vertical seam splits the disc, and a darker displaced crescent sits on its right edge, which is an AI morph on the concept's hero prop. On left-extreme and mid frames (f0, f12, f42, f135, f193) the disc is clean. These are exactly the frames the TICK to TOCK to TAAREEF changes are timed to (overlay W = 1.18 / 2.50 / 3.80), so every beat lands on a glitch frame. At small scale the bob in take v2_r81 looks clean at its extremes, while v2_r82 shows the same notch.",
+    "fix": "Regenerate the take with the bob as a solid disc and check every extreme frame. Or rebuild the wide from v2_r81 after it is upscaled and checked at full resolution. Retime the word changes to that take's extremes.",
+    "fix_kind": "either"
+   },
+   {
+    "time": "0-2.50 s and 5.04-8.08 s",
+    "severity": "major",
+    "what": "The clock's minute hand creeps about 17 deg in 5 s of source. Measured angle from 12: 60.7 deg at f0, 64.5 at f30, 68.3 at f59 and 77.6 at f120. That is about 3 minutes passing in 5 seconds. In the reversed tail it then runs counter-clockwise, 77.6 deg at f120 to 73.2 at f150 to 67.1 at f193, so the clock goes backwards under the price card in an ad built on a clock. v2_r81 shows the same creep (r81 f10 to f100: the hand moves from about 2 to about 2:40 on the dial).",
+    "fix": "In edit, stop reversing: build the tail from forward footage, for example another take after the cut-in hides the clock. To remove the creep, reshoot with the hands locked at 10:10 and no second hand (painting the hands is compositing, which is banned).",
+    "fix_kind": "either"
+   },
+   {
+    "time": "whole film; most visible on the 2.50-5.00 s cut-in (f66, f90, f112) and the wide at f0",
+    "severity": "major",
+    "what": "The collar is not a uniform ribbed snake. Near the marquise and up the frame-left side it is ribbed, but the ribs read as coarse rice beads at about twice the ref's rib pitch. Up the frame-right side of the neck it turns into a smooth, polished plain tube with a dark inner rim that looks like a torque wire, not the fine-ribbed 2 mm snake in choker_03 and choker_05. The piece is ribbed on one side and smooth on the other.",
+    "fix": "Reshoot with the collar texture locked to choker_03 (fine, tight ribs all the way round, glossy) and check both sides of the neck in the first, middle and last frames.",
+    "fix_kind": "reshoot"
+   },
+   {
+    "time": "2.50-5.00 s (TAAREEF cut-in)",
+    "severity": "major",
+    "what": "The product's hero beat is the softest shot in the film. It is a 1.6x digital crop (900x1596 out of the 1440x2554 upscale) of a 720x1276 AI take, so about 2.4x upscaling of native pixels. The marquise facets and claws are mushy, the chain links smear, and the skin shows upscaler smoothing (zoom of f61-f119). The best Indian demi-fine brands cut to a crisp macro here.",
+    "fix": "Generate a real macro cut-in at native 1080p or higher, with the marquise and drop filling about 60% of the width and the claws and ribs sharp. Keep TAAREEF on that cut.",
+    "fix_kind": "reshoot"
+   },
+   {
+    "time": "3.80-5.00 s",
+    "severity": "major",
+    "what": "'Close collar. Long drop.' is 4 words and needs about 1.6 s (0.3 s x 4 + 0.4 s). It is on screen for 1.2 s including a 0.14 s fade-in, and the hard cut to the wide at 5.00 s removes it.",
+    "fix": "Retime to TAAREEF 2.50-3.40 s (0.9 s is enough for one word) and the beat line 3.40-5.00 s (1.6 s).",
+    "fix_kind": "edit"
+   },
+   {
+    "time": "5.04-8.08 s",
+    "severity": "major",
+    "what": "The price card is too short a read. It finishes sliding in at f130 (5.42 s) and the film ends at 8.08 s, so it is readable at rest for about 2.7 s. The card carries about 13 words (item, tone, price, offer, COD), which needs about 4.3 s. Then the loop wipes it back to 'TICK.'.",
+    "fix": "Extend the tail to about 9.8-10 s with forward footage so the card rests for at least 4.3 s. Do not ping-pong the reverse, because that repeats the backwards clock and the bob tear.",
+    "fix_kind": "edit"
+   },
+   {
+    "time": "0.00 s (frame 0) and 0-2.50 s",
+    "severity": "major",
+    "what": "Frame 0 is a weak thumb-stopper. It is a calm, low-contrast cream, tan and ochre wide. The piece is small: the marquise is about 60 px wide, 5.5% of frame width. The only motion is a pendulum swing of about ±28 px at the bob (about 3% of width), and the lower 45% of the frame is plain blouse. The bone 'TICK.' tag (#F4F0E8) sits on a cream blouse, so its edges rely on the drop shadow. The concept is clever, but nothing in the picture makes a thumb stop.",
+    "fix": "Reshoot tighter (chin out, piece about 1.5x larger, clock kept) against a contrasting painted wall with a bigger, clearly readable swing. Or open on a frame where the piece and the swinging bob are both large. In edit, at minimum give TICK a darker tag colour that separates from the blouse.",
+    "fix_kind": "either"
+   },
+   {
+    "time": "0-2.50 s and 5.00-8.08 s (wide)",
+    "severity": "minor",
+    "what": "The top roughly 90 px of the wide shows the chin and jawline (f0, top crop), plus hair strands at the top left. House rule: necks below the chin only. No lips are visible.",
+    "fix": "Scale the wide about 1.05-1.06x anchored bottom-right so the chin leaves frame and the clock finial stays in. Or frame it out in the reshoot.",
+    "fix_kind": "either"
+   },
+   {
+    "time": "2.50-5.00 s (f72) and all wide frames",
+    "severity": "minor",
+    "what": "The two pears are not matched. In the cut-in the middle pear is about 43x55 px and the end pear about 54x77 px, roughly 25-40% bigger. In the refs (choker_05, choker_02) the pears are essentially the same size. The count (exactly 2), the halfway position and the point-up orientation are correct in every sampled frame.",
+    "fix": "Lock matched pear sizes in the reshoot prompt and the reference.",
+    "fix_kind": "reshoot"
+   },
+   {
+    "time": "5.00-5.20 s (f121-f125)",
+    "severity": "minor",
+    "what": "The card slides in from translateX(-160 px), so its left edge sits at x 30-50 for about 3 frames, inside the 60 px side margin. f120 is also a held frame: it repeats the same source frame as f121 (clock-region difference 0.58 against about 1.7 normally). It is invisible because it falls at the pendulum extreme.",
+    "fix": "Start the slide at x 60 or more, or use a short rise and fade in place. Drop the extra 5.00-5.04 s segment, or start the reverse one frame later.",
+    "fix_kind": "edit"
+   },
+   {
+    "time": "5.04-8.08 s",
+    "severity": "minor",
+    "what": "'₹999' is set in Cormorant Garamond italic at 116 px inside a stacked logo / item / price / offer card. That echoes the 'italic price stack' look the brief says to avoid. The card is left-aligned and tilted, so it does avoid a centred end-card stack.",
+    "fix": "Set the price in Jost 600 or Velista lining numerals, and keep italic for the one-line beat only.",
+    "fix_kind": "edit"
+   },
+   {
+    "time": "whole film",
+    "severity": "minor",
+    "what": "The backdrop is a mottled ochre plaster or limewash wall. It is warmer than greige but still the plaster look the brief bans, and with the cream blouse and tan skin the gold collar has little separation.",
+    "fix": "Use a flat painted wall in a contrasting colour (deep teal, oxblood or indigo) in the reshoot.",
+    "fix_kind": "reshoot"
+   },
+   {
+    "time": "0-2.50 s",
+    "severity": "minor",
+    "what": "The words change only on right-hand extremes (bob x of about 1000 at f0, f28 and f58, with left extremes at f12 and f41), so each word spans a full there-and-back swing, two real ticks. The left/right placement of TICK and TOCK suggests a swing that the bob does not match.",
+    "fix": "Switch words on alternate extremes, or keep the full-period timing but move it to a take whose swing is large enough to read.",
+    "fix_kind": "edit"
+   }
+  ],
+  "round1_fixed": [
+   "FIXED - clock barely in frame: the whole clock, finial to bottom finial with face and pendulum window, is in every wide frame at about x 790-1060, y 230-1000.",
+   "NOT FIXED - price card off-safe: the card still runs y 880-1350. 'Buy 3 · 20% off' (y 1233-1266) crosses the 1250 line and 'Cash on delivery' (y 1277-1304) is fully outside it.",
+   "FIXED (with a new side effect) - dead freeze under the price card: the tail is the take played in reverse, so the pendulum keeps swinging and the turn falls on a right-hand extreme with no visible bounce. But reversing makes the minute hand visibly run backwards, and there is a 1-frame repeat at 5.00/5.04 s.",
+   "FIXED - 24-to-30 fps judder: source and output are both 24 fps and all 194 frames are unique apart from the single repeat at f120/f121. Frame-to-frame differences show no cadence duplicates.",
+   "FIXED - hook missing on frame 0: 'TICK.' is at full opacity and scale 1.0 on f0.",
+   "FIXED - payoff on the wrong shot: 'TAAREEF.' fades in on the choker cut-in at 2.50 s (f61-63), right after 'TOCK.' clears at the cut.",
+   "N/A to this film - V1 cap stones and orientation, and V3 striker and 'one black one white' label."
+  ],
+  "to_reach_10": [
+   "Edit (no credits): shrink the price card to 360 px tall or less, keeping the top at y 880 so the bottom is at or above 1240. Drop or inline the wordmark, set the amount at about 96 px, and tighten the paddings. Do not move it up into the bottom pear (about y 775).",
+   "Edit: set ₹999 in Jost 600 or Velista numerals instead of Cormorant italic. Start the card slide at x 60 or more, or use a rise and fade in place.",
+   "Edit: retime to TAAREEF 2.50-3.40 s and 'Close collar. Long drop.' 3.40-5.00 s. Consider 'Snug collar. Long drop.' so 'close' is not read as a verb.",
+   "Edit: scale the wide about 1.05x anchored bottom-right to crop out the chin and keep the clock.",
+   "Edit plus an upscale: replace the reversed tail with at least 4.5 s of forward wide footage from another take (for example v2_r81, after checking its bob and collar at full resolution) so the card rests for 4.3 s or more, the clock never runs backwards, and the film is about 9.5-10 s.",
+   "Reshoot the wide: clock hands locked at 10:10 with no second hand; the bob a solid disc at every extreme (check frame by frame); a larger, readable swing; the collar uniformly fine-ribbed all round per choker_03; the two pears matched in size; native 1080p or higher; tighter framing with the chin out and the piece about 1.5x larger; a flat contrasting painted wall instead of mottled ochre plaster.",
+   "Shoot a true macro cut-in for the TAAREEF beat, with the marquise and drop filling about 60% of the width and the claws, ribs and chain links sharp, instead of a 1.6x crop of a 720p take.",
+   "Optional polish: change the words on alternate pendulum extremes so TICK and TOCK follow the bob, and give 'TICK.' a tag colour that separates from the cream blouse."
+  ],
+  "strengths": [
+   "Product count and layout are right in every sampled frame across all 194: one sideways marquise in claws on the collar, one fine cable-chain drop, exactly two point-up pears (one about halfway, one at the end). No stones appear, vanish or morph across the cut.",
+   "The round-1 edit faults are mostly fixed: hook on frame 0, the whole clock in frame, the payoff on the choker cut-in, native 24 fps with no judder, and a moving tail with no dead freeze.",
+   "The joke works without sound for a Hinglish audience: TICK. / TOCK. alternate left and right like a swing, then TAAREEF. breaks the pattern on the cut-in. It takes 2.5 s and needs no voiceover.",
+   "Type never covers the piece. In the cut-in the TAAREEF tag (y 1060-1242) clears the bottom pear (about y 980). All hook tags respect the 60 px side margin and sit within the 270-1250 band.",
+   "Copy is clean: 'gold tone', live ₹999 with no strike or compare-at, 'Buy 3 · 20% off' matches BUY3, cash on delivery, no banned words and no exclamation marks. It uses brand fonts only (Velista hooks, Cormorant beat, Jost card) and avoids a centred end-card stack.",
+   "No faces beyond a cropped chin, no hands to go wrong, no generated text on the clock dial, no sparkles, particles, whip pans or flash frames. It is a single coherent set."
+  ]
+ }
+}

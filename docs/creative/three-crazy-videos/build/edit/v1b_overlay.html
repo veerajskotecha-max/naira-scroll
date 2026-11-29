@@ -23,7 +23,7 @@
   #slip .row .amt{font-family:"Cormorant Garamond";font-style:italic;font-weight:600;font-size:96px;line-height:1;letter-spacing:0;text-transform:none;font-variant-numeric:lining-nums}
   #slip .row .amt .r{font-weight:400;font-size:.74em;margin-right:.04em}
   #slip .offer{margin-top:22px;border:3px solid #1A1614;padding:16px 18px 14px;font-family:"Jost";font-weight:600;
-               font-size:38px;letter-spacing:.1em;text-transform:uppercase;line-height:1.3}
+               font-size:34px;letter-spacing:.08em;text-transform:uppercase;line-height:1.3}
   #slip .offer small{display:block;font-weight:500;font-size:30px;letter-spacing:.12em;color:#6E1F23}
 </style></head><body>
 <div class="el hook tag-bone" id="h1" style="top:330px;font-size:104px"><span style="transform:rotate(-3deg)">Do choodiyan?</span></div>
@@ -36,7 +36,7 @@
     <img class="wm" src="logo_ink.png" alt="">
     <div class="item">Coil wrap bangle · gold tone</div>
     <div class="row"><span>1 piece · 2 turns</span><span class="dots"></span><span class="amt"><span class="r">₹</span>1,149</span></div>
-    <div class="offer">Buy 3 · 20% off<small>Cash on delivery</small></div>
+    <div class="offer">Code BUY3 · 20% off on 3<small>Cash on delivery</small></div>
   </div>
 </div>
 <script>
@@ -48,12 +48,12 @@
   window.setT = t => {
     for (const [id, [a, b]] of Object.entries(W)) {
       const el = E(id), on = t >= a && t < b, k = a === 0 ? 1 : ease((t - a) / 0.16);
-      el.style.opacity = on ? Math.min(1, k * 1.4) : 0;
+      el.style.opacity = on ? Math.min(1, 0.75 + k * 0.6) : 0;
       el.style.transform = on ? `scale(${1.08 - 0.08 * k})` : 'none';
     }
     const s = ease((t - CLIP) / 0.45), slip = E('slip');
-    slip.style.opacity = t >= CLIP ? Math.min(1, s * 1.6) : 0;
-    slip.style.transform = `translateY(${-(1 - s) * 220}px) rotate(${-2 + (1 - s) * 3}deg)`;
+    slip.style.opacity = t >= CLIP ? Math.min(1, 0.2 + s * 1.4) : 0;
+    slip.style.transform = `translateY(${-(1 - s) * 30}px) rotate(${-2 + (1 - s) * 1.5}deg)`;
   };
   window.setT(0);
 </script></body></html>

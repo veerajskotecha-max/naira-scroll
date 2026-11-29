@@ -2,9 +2,9 @@
 # cut-in on a 2k source), optional reverse per segment (so the picture keeps moving under the price card instead of
 # freezing), optional held last frame, the overlay frames (from overlay.cjs at the same fps) on top, silent.
 # Usage: python3 -I compose2.py spec.json
-#   spec = {"fps": 24, "segments": [{"file": .., "ss": .., "to": .., "crop": [x, y, w, h]?, "reverse": bool?}],
+#   spec = {"fps": 24, "segments": [{"file": .., "ss": .., "to": .., "crop": [x, y, w, h]?, "reverse": bool?, "vf": str?}],
 #           "hold": secs?, "overlay": "dir", "out": "file.mp4"}
-import json, os, subprocess, sys, tempfile
+import json, os, shutil, subprocess, sys, tempfile
 
 S = json.load(open(sys.argv[1]))
 fps = S.get("fps", 24)
@@ -18,6 +18,8 @@ for i, g in enumerate(S["segments"]):
     if g.get("reverse"):
         vf.append("reverse")
     vf += ["scale=1080:1920:flags=lanczos", "setsar=1", f"fps={fps}"]
+    if g.get("vf"):
+        vf.append(g["vf"])  # e.g. a mild unsharp on a punch-in
     p = f"{tmp}/p{i}.mp4"
     subprocess.run(["ffmpeg", "-v", "error", "-y", "-ss", str(g["ss"]), "-to", str(g["to"]), "-i", g["file"], "-vf", ",".join(vf),
                     "-an", "-c:v", "libx264", "-crf", "12", "-preset", "slow", "-pix_fmt", "yuv420p", p], check=True)
@@ -33,3 +35,4 @@ subprocess.run(["ffmpeg", "-v", "error", "-y", "-i", body, "-framerate", str(fps
                 "-filter_complex", fc, "-map", "[o]", "-r", str(fps), "-c:v", "libx264", "-crf", "16", "-preset", "slow",
                 "-pix_fmt", "yuv420p", "-movflags", "+faststart", S["out"]], check=True)
 print(S["out"])
+shutil.rmtree(tmp, ignore_errors=True)

@@ -21,7 +21,7 @@
   #tix .amt{font-family:"Cormorant Garamond";font-style:italic;font-weight:600;font-size:128px;line-height:1;margin:12px 0 10px;font-variant-numeric:lining-nums}
   #tix .amt .r{font-weight:400;font-size:.72em;margin-right:.04em}
   #tix .rule{height:3px;background:#2B3A67;margin:0 0 14px}
-  #tix .offer{font-family:"Jost";font-weight:600;font-size:40px;letter-spacing:.1em;text-transform:uppercase;line-height:1.25}
+  #tix .offer{font-family:"Jost";font-weight:600;font-size:32px;letter-spacing:.08em;text-transform:uppercase;line-height:1.25}
   #tix .offer small{display:block;font-weight:500;font-size:34px;letter-spacing:.12em;color:#6E1F23}
   #tix .wm{position:absolute;right:30px;bottom:30px;height:34px;opacity:.9}
 </style></head><body>
@@ -37,7 +37,7 @@
   <div class="sub">Gold tone · adjustable</div>
   <div class="amt"><span class="r">₹</span>899</div>
   <div class="rule"></div>
-  <div class="offer">Buy 3 · 20% off<small>Cash on delivery</small></div>
+  <div class="offer">Code BUY3 · 20% off on 3<small>Cash on delivery</small></div>
   <img class="wm" src="logo_ink.png" alt="">
 </div>
 <script>
@@ -49,12 +49,12 @@
   window.setT = t => {
     for (const [id, [a, b]] of Object.entries(W)) {
       const el = E(id), on = t >= a && t < b, k = (a === 0 || id === 'h2s') ? 1 : ease((t - a) / 0.14);
-      el.style.opacity = on ? Math.min(1, k * 1.4) : 0;
+      el.style.opacity = on ? Math.min(1, 0.75 + k * 0.6) : 0;
       if (id !== 'line') el.style.transform = on ? `scale(${1.08 - 0.08 * k})` : 'none';
     }
     const s = ease((t - CLIP) / 0.3), c = E('tix');
-    c.style.opacity = t >= CLIP ? Math.min(1, s * 1.6) : 0;
-    c.style.transform = `translateX(${-(1 - s) * 200}px) rotate(${-2 + (1 - s) * 2}deg)`;
+    c.style.opacity = t >= CLIP ? Math.min(1, 0.2 + s * 1.4) : 0;
+    c.style.transform = `translateY(${-(1 - s) * 30}px) rotate(${-2 + (1 - s) * 1}deg)`;
   };
   window.setT(0);
 </script></body></html>

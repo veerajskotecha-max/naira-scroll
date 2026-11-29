@@ -2,7 +2,7 @@
 # overlay frames (from overlay.cjs, 30 fps, transparent PNG) laid on top, audio from the clips (or silent), 1080x1920 30 fps H.264.
 # Usage: python3 -I compose.py spec.json   where spec = {"segments": [{"file":..,"ss":..,"to":..,"crop":[x,y,w,h]?}], "hold": secs,
 #        "overlay": "dir", "out": "file.mp4", "audio": true|false}
-import json, subprocess, sys, os, tempfile
+import json, shutil, subprocess, sys, os, tempfile
 S = json.load(open(sys.argv[1])); tmp = tempfile.mkdtemp()
 parts = []
 for i, g in enumerate(S["segments"]):
@@ -33,3 +33,4 @@ if S.get("audio"):
     cmd += ["-map", "0:a", "-af", f"apad=whole_dur={tot},afade=t=out:st={tot-1.2}:d=1.2,loudnorm=I=-16:TP=-1.5:LRA=11", "-c:a", "aac", "-b:a", "192k"]
 cmd += ["-c:v", "libx264", "-crf", "16", "-preset", "slow", "-pix_fmt", "yuv420p", "-movflags", "+faststart", S["out"]]
 subprocess.run(cmd, check=True); print(S["out"])
+shutil.rmtree(tmp, ignore_errors=True)
