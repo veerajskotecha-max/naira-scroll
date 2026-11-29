@@ -1,23 +1,5 @@
-{
- "fps": 24,
- "segments": [
-  {
-   "file": "takes/v3_a110_2k.mp4",
-   "ss": 1.125,
-   "to": 1.8
-  },
-  {
-   "file": "takes/v3_b96.mp4",
-   "ss": 0.0,
-   "to": 5.04
-  },
-  {
-   "file": "takes/v3_b96.mp4",
-   "ss": 3.0,
-   "to": 5.04,
-   "reverse": true
-  }
- ],
- "overlay": "edit/ov_v3b",
- "out": "edit/v3_final.mp4"
-}
+{"fps":24,"segments":[
+ {"file":"takes/v3_a110_2k.mp4","ss":1.125,"to":1.625},
+ {"file":"takes/v3_b96.mp4","ss":0.0,"to":5.04},
+ {"file":"takes/v3_b96.mp4","ss":3.5,"to":5.0,"reverse":true}],
+ "overlay":"edit/ov_v3b","out":"edit/v3_final.mp4"}
