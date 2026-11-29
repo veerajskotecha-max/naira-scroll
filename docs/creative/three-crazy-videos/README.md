@@ -1,12 +1,16 @@
-# Three crazy videos (28 Nov 2026) - work in progress
+# Four crazy videos (28-29 Nov 2026)
 
 Three new 9:16 video ads on deep-stock pieces, shot on Higgsfield and edited here. Concepts: [CONCEPTS.md](CONCEPTS.md).
 
-| Film | Piece | Draft | Length | Status |
-|---|---|---|---|---|
-| 1 CHOODIWALA | Triple Coil Wrap Bangle, ₹1,149 | `build/edit/v1_draft2.mp4` | 9.4 s | in hard review |
-| 2 GHADI | Marquise Drop Choker, ₹999 | `build/edit/v2_draft2.mp4` | 8.2 s | in hard review |
-| 3 CARROM | Monochrome Enamel Hoops, ₹999 | `build/edit/v3_draft2.mp4` | 7.4 s | in hard review |
+| Film | Piece | Finished film | Length |
+|---|---|---|---|
+| 1 CHOODIWALA | Triple Coil Wrap Bangle, ₹1,149 | `build/edit/v1_draft3.mp4` | 8.7 s |
+| 2 GHADI | Marquise Drop Choker, ₹999 | `build/edit/v2_draft3.mp4` | 8.1 s |
+| 3 CARROM | Monochrome Enamel Hoops, ₹999 | `build/edit/v3_draft3.mp4` | 7.8 s |
+| 4 MOR NAACHA | Droplet Open Ring (gold tone), ₹899 | `build/edit/v4_draft1.mp4` | 9.0 s |
+
+Review page with all four films: https://claude.ai/artifact/76u4hEmB1wNwZ8TPNiwvwZ (private to the owner).
+The owner asked for no further Higgsfield spend on these films (29 Nov); later fixes are edit-only.
 
 Nothing here has gone to Meta. Nothing uploads without the owner's go-ahead.
 
@@ -32,4 +36,18 @@ Nothing here has gone to Meta. Nothing uploads without the owner's go-ahead.
 
 ## Credits
 
-About 190 Higgsfield credits across the three films so far (balance 623.76 at the start, 433.41 after the V3 takes).
+366.45 Higgsfield credits in all (623.76 at the start, 257.31 left): round 1 first drafts of films 1-3, 190.35;
+round 2, 176.10 (Kling 4.0 test 15.00, Choodiwala reshoot 45.25, Ghadi reshoot 35.00, Carrom reshoot 50.75,
+Mor Naacha 30.00). Nine round-2 takes came out at 720p because `resolution: "pro"` was passed instead of
+`mode: "pro"`; the two used in the films were upscaled to 2k (bytedance_video_upscale, 2 credits each).
+
+## Round 2 lessons
+
+- Kling O3 start-frame takes at a busy stall summon strangers' hands and passers-by late in the clip; the handheld
+  take stayed clean.
+- "Flick the striker" makes Kling lift the striker toward the camera; a first-and-last-frame take pins the hoops,
+  and the edit uses only the clean 0.7 s of the break before cutting to a close-up.
+- GPT Image 2.6 keeps drawing 6 stones per cap; a crop-then-edit pass ("the one change that matters") gets 8.
+- Asking for a clock dial high in frame with no face gives a headless neck; a chin-at-the-top crop fixes it.
+- compose2.py cuts at the takes' native 24 fps and plays the take backwards under the price card instead of
+  freezing.
