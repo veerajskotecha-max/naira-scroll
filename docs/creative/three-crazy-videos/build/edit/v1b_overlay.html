@@ -1,0 +1,59 @@
+<!doctype html><html><head><meta charset="utf-8"><title>Choodiwala overlay v2</title>
+<link rel="stylesheet" href="../../../ads-500/kit/fonts.css">
+<style>
+  html,body{margin:0;width:1080px;height:1920px;overflow:hidden;background:transparent}
+  body{position:relative;font-family:"Jost",sans-serif;-webkit-font-smoothing:antialiased}
+  .el{position:absolute;left:0;right:0;text-align:center;opacity:0;will-change:transform,opacity}
+  .hook{font-family:"Velista","Cormorant Garamond",serif;text-transform:uppercase;font-weight:400;line-height:.95;
+        letter-spacing:.02em;font-variant-ligatures:none;font-feature-settings:"liga" 0,"dlig" 0,"calt" 0,"swsh" 0,"salt" 0}
+  .hook span{display:inline-block;padding:.12em .32em .02em;box-shadow:0 18px 40px rgba(0,0,0,.35)}
+  .tag-bone span{background:#F4F0E8;color:#1A1614}
+  .tag-ox span{background:#6E1F23;color:#F4F0E8}
+  .tag-saff span{background:#E8A33A;color:#1A1614}
+  .beat{font-family:"Cormorant Garamond",serif;font-style:italic;font-weight:600}
+  .beat span{display:inline-block;background:#F4F0E8;color:#C8664A;padding:.06em .3em .12em;box-shadow:0 18px 40px rgba(0,0,0,.35)}
+  /* the bazaar parchi (receipt slip): left-aligned like a real bill, no full-frame dim */
+  #slip{position:absolute;left:150px;width:780px;top:300px;opacity:0;transform-origin:50% 0;filter:drop-shadow(0 34px 50px rgba(0,0,0,.45))}
+  #slip .paper{background:#F4F0E8;color:#1A1614;padding:34px 56px 40px;position:relative}
+  #slip svg.edge{display:block;width:780px;height:22px}
+  #slip .wm{height:50px;display:block;margin:0 0 22px}
+  #slip .item{font-family:"Jost";font-weight:500;font-size:30px;letter-spacing:.12em;text-transform:uppercase}
+  #slip .row{display:flex;align-items:baseline;gap:16px;margin-top:10px;font-family:"Jost";font-weight:500;font-size:30px;letter-spacing:.08em;text-transform:uppercase}
+  #slip .row .dots{flex:1;border-bottom:3px dotted #8a7f73;transform:translateY(-9px)}
+  #slip .row .amt{font-family:"Cormorant Garamond";font-style:italic;font-weight:600;font-size:96px;line-height:1;letter-spacing:0;text-transform:none;font-variant-numeric:lining-nums}
+  #slip .row .amt .r{font-weight:400;font-size:.74em;margin-right:.04em}
+  #slip .offer{margin-top:22px;border:3px solid #1A1614;padding:16px 18px 14px;font-family:"Jost";font-weight:600;
+               font-size:38px;letter-spacing:.1em;text-transform:uppercase;line-height:1.3}
+  #slip .offer small{display:block;font-weight:500;font-size:30px;letter-spacing:.12em;color:#6E1F23}
+</style></head><body>
+<div class="el hook tag-bone" id="h1" style="top:330px;font-size:104px"><span style="transform:rotate(-3deg)">Do choodiyan?</span></div>
+<div class="el hook tag-ox" id="h2" style="top:330px;font-size:170px"><span style="transform:rotate(2deg)">Nahi.</span></div>
+<div class="el hook tag-saff" id="h3" style="top:330px;font-size:230px"><span style="transform:rotate(-2deg)">Ek.</span></div>
+<div class="el beat" id="b1" style="top:330px;font-size:86px;line-height:1"><span style="transform:rotate(-2deg)">Do chakkar, ek piece.</span></div>
+<div id="slip">
+  <svg class="edge" viewBox="0 0 780 22" preserveAspectRatio="none"><path fill="#F4F0E8" d="M0 22 L0 10 L20 0 L40 10 L60 0 L80 10 L100 0 L120 10 L140 0 L160 10 L180 0 L200 10 L220 0 L240 10 L260 0 L280 10 L300 0 L320 10 L340 0 L360 10 L380 0 L400 10 L420 0 L440 10 L460 0 L480 10 L500 0 L520 10 L540 0 L560 10 L580 0 L600 10 L620 0 L640 10 L660 0 L680 10 L700 0 L720 10 L740 0 L760 10 L780 0 L780 22 Z"/></svg>
+  <div class="paper">
+    <img class="wm" src="logo_ink.png" alt="">
+    <div class="item">Coil wrap bangle · gold tone</div>
+    <div class="row"><span>1 piece · 2 turns</span><span class="dots"></span><span class="amt"><span class="r">₹</span>1,149</span></div>
+    <div class="offer">Buy 3 · 20% off<small>Cash on delivery</small></div>
+  </div>
+</div>
+<script>
+  const E = id => document.getElementById(id);
+  const ease = x => 1 - Math.pow(1 - Math.min(1, Math.max(0, x)), 3);
+  // cut list: 0-2.0 wide | 2.0-4.6 cut-in on the caps | 4.6-8.68 wide, playing on then backwards under the slip
+  const W = { h1: [0, 1.25], h2: [1.25, 2.0], h3: [2.0, 3.0], b1: [3.0, 4.6] };
+  const CLIP = 4.6;
+  window.setT = t => {
+    for (const [id, [a, b]] of Object.entries(W)) {
+      const el = E(id), on = t >= a && t < b, k = a === 0 ? 1 : ease((t - a) / 0.16);
+      el.style.opacity = on ? Math.min(1, k * 1.4) : 0;
+      el.style.transform = on ? `scale(${1.08 - 0.08 * k})` : 'none';
+    }
+    const s = ease((t - CLIP) / 0.45), slip = E('slip');
+    slip.style.opacity = t >= CLIP ? Math.min(1, s * 1.6) : 0;
+    slip.style.transform = `translateY(${-(1 - s) * 220}px) rotate(${-2 + (1 - s) * 3}deg)`;
+  };
+  window.setT(0);
+</script></body></html>

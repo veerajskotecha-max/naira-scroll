@@ -1,0 +1,6 @@
+{"fps":24,"segments":[
+ {"file":"takes/v1_r75_2k.mp4","ss":0.0,"to":2.0},
+ {"file":"takes/v1_r75_2k.mp4","ss":2.0,"to":4.6,"crop":[211,621,960,1703]},
+ {"file":"takes/v1_r75_2k.mp4","ss":4.6,"to":5.04},
+ {"file":"takes/v1_r75_2k.mp4","ss":1.4,"to":5.04,"reverse":true}],
+ "overlay":"edit/ov_v1b","out":"edit/v1_draft3.mp4"}
