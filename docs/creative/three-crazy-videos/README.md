@@ -4,13 +4,16 @@ Three new 9:16 video ads on deep-stock pieces, shot on Higgsfield and edited her
 
 | Film | Piece | Finished film | Length |
 |---|---|---|---|
-| 1 CHOODIWALA | Triple Coil Wrap Bangle, ₹1,149 | `build/edit/v1_draft3.mp4` | 8.7 s |
-| 2 GHADI | Marquise Drop Choker, ₹999 | `build/edit/v2_draft3.mp4` | 8.1 s |
-| 3 CARROM | Monochrome Enamel Hoops, ₹999 | `build/edit/v3_draft3.mp4` | 7.8 s |
-| 4 MOR NAACHA | Droplet Open Ring (gold tone), ₹899 | `build/edit/v4_draft1.mp4` | 9.0 s |
+| 1 CHOODIWALA | Triple Coil Wrap Bangle, ₹1,149 | `build/edit/v1_final.mp4` | 9.7 s |
+| 2 GHADI | Marquise Drop Choker, ₹999 | `build/edit/v2_final.mp4` | 10.0 s |
+| 3 CARROM | Monochrome Enamel Hoops, ₹999 | `build/edit/v3_final.mp4` | 7.8 s |
+| 4 MOR NAACHA | Droplet Open Ring (gold tone), ₹899 | `build/edit/v4_final.mp4` | 9.0 s |
 
 Review page with all four films: https://claude.ai/artifact/76u4hEmB1wNwZ8TPNiwvwZ (private to the owner).
 The owner asked for no further Higgsfield spend on these films (29 Nov); later fixes are edit-only.
+Round-2 review (`review_round2.json`): Choodiwala 7/10, Ghadi 5/10. Its edit fixes are in the finals; what it still
+marks down needs new footage (Ghadi's pendulum disc tears for a frame at each right-hand swing and its collar ribbing is
+uneven; Choodiwala never shows the coil being one piece on screen).
 
 Nothing here has gone to Meta. Nothing uploads without the owner's go-ahead.
 
