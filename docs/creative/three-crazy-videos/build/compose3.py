@@ -14,7 +14,8 @@
 #                         "pre": "filters"?,            # applied to the source before the crop
 #                         "pulses": [[t, amount, frames], ..]?,  # scale punches at times inside the shot (a heartbeat)
 #                         "center": [cx, cy]?,          # what punch / pulses / kb zoom towards (output px, default 540,960)
-#                         "tile": n?, "tileflip": bool? # the shot repeated n x n, alternate tiles mirrored
+#                         "tile": n?, "tileswap": bool? # the shot repeated n x n; tileswap: alternate tiles have their two
+#                                                       # halves swapped (never mirror a piece: "tileflip" is kept only for the record)
 #                         "xf": 0.5?,                   # soft dissolve (seconds) from the previous shot instead of a hard cut
 #                         "image": "still.png", "dur": 0.5  # instead of file/ss/to: hold a still
 #                        }]}
@@ -61,15 +62,23 @@ try:
             e = f"({u}*{u}*(3-2*{u}))" if g.get("ease") else u    # steady drift by default; "ease": true for a soft start and stop
             SSF = 3
             vf.append(f"scale={1080 * SSF}:{1920 * SSF}:flags=lanczos," + zp(f"{z0}+({z1}-{z0})*{e}"))
-        if g.get("tile"):  # n x n copies of the shot; with tileflip every other tile is mirrored
+        if g.get("tile"):  # n x n copies of the shot
             n = g["tile"]; w, h = 1080 // n, 1920 // n
             cells = [(r, c) for r in range(n) for c in range(n)]
-            chain = [f"scale={w}:{h}:flags=lanczos,split={n * n}" + "".join(f"[t{j}]" for j in range(n * n))]
-            for j, (r, c) in enumerate(cells):
-                chain.append(f"[t{j}]{'hflip' if g.get('tileflip') and (r + c) % 2 else 'null'}[u{j}]")
+            alt = [j for j, (r, c) in enumerate(cells) if (r + c) % 2] if (g.get("tileswap") or g.get("tileflip")) else []
+            std = [j for j in range(n * n) if j not in alt]
+            chain = []
+            if alt:
+                # alternate tiles: with tileswap the two halves of the frame trade places (done at full size, a few
+                # pixels inside the seam, so no sliver or colour fringe shows) - a chequer with no mirrored piece
+                sw = ("split[a][b];[a]crop=530:1920:550:0[r];[b]crop=530:1920:0:0[l];[r][l]hstack" if g.get("tileswap") else "hflip")
+                chain.append(f"split=2[n0][s0];[s0]{sw},scale={w}:{h}:flags=lanczos,split={len(alt)}" + "".join(f"[u{j}]" for j in alt))
+                chain.append(f"[n0]scale={w}:{h}:flags=lanczos,split={len(std)}" + "".join(f"[u{j}]" for j in std))
+            else:
+                chain.append(f"scale={w}:{h}:flags=lanczos,split={n * n}" + "".join(f"[u{j}]" for j in range(n * n)))
             chain.append("".join(f"[u{j}]" for j in range(n * n)) + f"xstack=inputs={n * n}:layout=" +
                          "|".join(f"{c * w}_{r * h}" for r, c in cells))
-            vf = [",".join(vf) + "," + chain[0] + ";" + ";".join(chain[1:])]
+            vf = [",".join(vf) + "," + ";".join(chain)]
         p = f"{tmp}/p{i}.mp4"
         if g.get("image"):  # a still held for `dur` seconds (crop / punch / kb / vf all apply)
             src = ["-loop", "1", "-framerate", str(fps), "-t", str(g["dur"]), "-i", g["image"]]

@@ -1,0 +1,62 @@
+<!doctype html><html><head><meta charset="utf-8"><title>Only the hearts are blue (Aqua Heart Drops, crazy edit)</title>
+<link rel="stylesheet" href="../../../ads-500/kit/fonts.css">
+<style>
+  /* The crazy edit at a calmer pace: colour bloom, a heartbeat on the stone, a heart-shaped wipe, the pair multiplied.
+     Sentences are Cormorant Garamond italic in a deep blue of the stone's own hue; card data is Jost capitals. */
+  :root{--navy:#10304F;--mid:#3F74A8;--pale:#A9C4DD;--wht:#FBFDFF;--ink:#1B1B1D}
+  html,body{margin:0;width:1080px;height:1920px;overflow:hidden;background:transparent}
+  body{position:relative;font-family:"Jost",sans-serif;-webkit-font-smoothing:antialiased}
+  .it{font-family:"Cormorant Garamond",serif;font-style:italic;font-weight:500;line-height:1.04;letter-spacing:.005em;white-space:nowrap}
+  .mid{position:absolute;left:0;right:0;text-align:center;opacity:0}
+  .lft{position:absolute;left:70px;text-align:left;opacity:0;color:var(--navy);transform-origin:0 60%}
+  #card{position:absolute;left:130px;top:270px;width:820px;box-sizing:border-box;padding:20px 26px 20px;text-align:center;opacity:0;
+        background:var(--wht);color:var(--navy);outline:1.5px solid var(--pale);outline-offset:-9px;box-shadow:0 10px 28px rgba(16,48,79,.18)}
+  #card img{height:44px;display:block;margin:0 auto 4px}
+  #card .rule{height:1.5px;background:var(--pale);width:200px;margin:0 auto 8px}
+  #card .name{font-size:60px;line-height:1.05}
+  #card .sub{font-weight:400;font-size:22px;letter-spacing:.22em;text-transform:uppercase;margin:6px 0 8px;white-space:nowrap}
+  #card .amt{font-weight:500;font-size:80px;line-height:1;letter-spacing:-.01em;font-variant-numeric:lining-nums;margin-bottom:8px}
+  #card .amt .r{font-weight:400;font-size:.78em;margin-right:.04em}
+  #card .offer{font-weight:500;font-size:28px;letter-spacing:.14em;text-transform:uppercase;line-height:1.2;white-space:nowrap}
+  #card .cod{font-weight:400;font-size:22px;letter-spacing:.3em;text-transform:uppercase;margin-top:5px;white-space:nowrap}
+</style></head><body>
+<div class="it mid" id="c1" style="top:288px;font-size:124px;color:var(--ink)">Only the hearts<br>are blue,</div>
+<div class="it mid" id="c2" style="top:330px;font-size:118px;color:var(--navy)">until everything is.</div>
+<!-- the two words land on the two beats of the heart -->
+<div class="it lft" id="h1" style="top:270px;font-size:92px">Heart-cut.</div>
+<div class="it lft" id="h2" style="top:368px;font-size:92px">Pale blue.</div>
+<div class="it lft" id="c4" style="top:290px;font-size:72px">Clear cubic zirconia.</div>
+<!-- heart iris: a field in the set's blue with a heart-shaped hole that closes on the old shot and opens on the new one -->
+<svg id="iris" width="1080" height="1920" viewBox="0 0 1080 1920" style="position:absolute;inset:0;opacity:0"><path id="irisp" fill="#3F74A8" fill-rule="evenodd"/></svg>
+<div id="card"><img src="logo_ink.png" alt="">
+  <div class="name it">Aqua Heart Drops</div><div class="sub">Silver tone · one pair · about 29 mm long</div><div class="rule"></div>
+  <div class="amt"><span class="r">₹</span>1,299</div>
+  <div class="offer">Code BUY3 · 20% off on 3</div><div class="cod">Cash on delivery</div></div>
+<script src="fx.js"></script>
+<script>
+  // cuts (s): 0 grey, bloom 0.9-1.9 | 3.0 heart macro, beats at 3.3 3.6 4.3 4.6 | 5.0 arc | 6.3 mosaic 2x2 | 6.72 3x3 | 7.13 4x4 | 7.55 price card | 11.15 end
+  function iris(t, cuts) {                             // [cut time, centre x, centre y]: closes over 5 frames, opens over 7
+    const sv = FX.E('iris'); let size = null, c = null;
+    for (const q of cuts) { const d = t - q[0];
+      if (d >= -5 / 24 && d < 0) { size = 3300 * Math.pow(-d / (5 / 24), 2.2); c = q; }
+      else if (d >= 0 && d < 7 / 24) { size = 3300 * Math.pow(d / (7 / 24), 2.2); c = q; } }
+    if (size === null) { sv.style.opacity = 0; return; }
+    const [, x, y] = c, k = size, P = (a, b) => `${(x + a * k).toFixed(1)} ${(y + b * k).toFixed(1)}`;
+    const heart = k < 1 ? '' : `M${P(0, 0.9)}C${P(-1.4, -0.1)} ${P(-0.9, -1.1)} ${P(0, -0.45)}C${P(0.9, -1.1)} ${P(1.4, -0.1)} ${P(0, 0.9)}Z`;
+    FX.E('irisp').setAttribute('d', 'M0 0H1080V1920H0Z' + heart); sv.style.opacity = 1;
+  }
+  function thump(id, t, a, b, beats) {                 // a line that lands on a beat and kicks again on the later ones
+    const el = FX.E(id), on = t >= a && t < b; el.style.opacity = on ? FX.clamp((b - t) / 0.2) : 0; if (!on) return;
+    let s = 1; for (const c of beats) { const k = (t - c) / 0.2; if (k >= 0 && k < 1) s = Math.max(s, 1 + 0.12 * (1 - FX.out3(k))); }
+    el.style.transform = `scale(${s})`;
+  }
+  window.setT = t => {
+    FX.words('c1', t, -1, 1.25, { fout: 0.2 });
+    FX.show('c2', t, 1.8, 2.8, 'pop', 0.16);
+    thump('h1', t, 3.3, 4.95, [3.3, 4.3]); thump('h2', t, 3.6, 4.95, [3.6, 4.6]);
+    FX.show('c4', t, 5.1, 6.3, 'up', 0.16);
+    iris(t, [[3.0, 540, 1150], [7.55, 540, 1000]]);
+    FX.soft('card', t, 7.8, 99, 0.4, 0.4, 26);
+  };
+  window.setT(0);
+</script></body></html>

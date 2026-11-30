@@ -34,7 +34,7 @@ def grade(bgr):
     return np.clip(cv2.cvtColor(hsv, cv2.COLOR_HSV2BGR) * 255 + 0.5, 0, 255).astype(np.uint8)
 
 
-SET_KEY, SET_SAT, SET_VAL = (0.30, 0.37), 0.52, 0.86
+SET_KEY, SET_SAT, SET_VAL = (0.30, 0.37), 0.80, 0.92
 SPOTS = [tuple(float(v) for v in a.split(",")) for a in sys.argv[5:]]     # x,y,r of each heart, in source pixels
 _spot = {}
 

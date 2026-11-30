@@ -24,28 +24,34 @@ to the piece, then for those to be elegant, classic, slower and captioned in Eng
 
 | Film | Piece | Finished film | Length |
 |---|---|---|---|
-| BLACK OR WHITE? | Monochrome Enamel Hoops, ₹999 | `build/edit/pA_final.mp4` | 17.0 s |
-| ONLY THE HEARTS ARE BLUE | Aqua Heart Drops, ₹1,299 | `build/edit/pB_final.mp4` | 15.5 s |
+| BLACK? WHITE? BOTH. | Monochrome Enamel Hoops, ₹999 | `build/edit/pA_final.mp4` | 13.1 s |
+| ONLY THE HEARTS ARE BLUE | Aqua Heart Drops, ₹1,299 | `build/edit/pB_final.mp4` | 11.2 s |
 
 Review page: https://claude.ai/artifact/MnTQNFxmec6CFTqQW3scFP (private to the owner).
 
-- Captions. Hoops: "Black or white? / Both. / One black stripe, one white. / With a crisp white shirt, or all black."
-  Aqua: "Only the hearts are blue, / until everything is. / A heart-cut stone, in pale blue. / An arc of clear cubic
-  zirconia." Every line is backed by the listing.
-- Build: `build/edit/pA3_overlay.html` + `pA3_spec.json` (+ `pA3_seam.js`, the measured seam of the set), and
-  `pB3_overlay.html` + `pB3_spec.json`, cut with `build/compose3.py` (24 fps, eased zooms rendered at 3x so stills
-  glide, `xf` soft dissolves, fine grain, `body` pass for measuring the picture before type is drawn).
-  `build/flood.py` makes the grey-to-colour opening of the aqua film from a still; `build/grade.py` brings the aqua
-  pictures to the real stone's colour and takes the set a step quieter than the stone.
+- The finals are the "crazy edit": the owner found the slow classic cuts too slow and plain, liked the edit of the
+  first cut but found it fast, so these bring the effects back at a pace in between, with the English captions.
+- Hoops: half-frame colour panels (Black? / White?), "Both." split on the measured seam with a zoom pulse, a wipe made
+  of the hoop's own stripes, three detail punch-ins with plaques (Black enamel / White enamel / Gold-tone rails), the
+  chequered floor ("With a crisp white shirt, or all black."), a 2x2 / 3x3 / 4x4 mosaic whose alternate tiles swap
+  halves (no mirrored hoop), price card.
+- Aqua: grey set with only the hearts in colour and a blue bloom ("Only the hearts are blue, / until everything is."),
+  a heart-shaped wipe, zoom pulses on the stone with "Heart-cut." and "Pale blue." landing on the beats, the arc detail
+  ("Clear cubic zirconia."), the pair multiplied 2x2 / 3x3 / 4x4, price card. Every line is backed by the listing.
+- Build: `build/edit/pA4_overlay.html` + `pA4_spec.json` (+ `pA4_seam.js`, the measured seam of the set), and
+  `pB4_overlay.html` + `pB4_spec.json`, cut with `build/compose3.py` (24 fps; zoompan punches, pulses and slow zooms
+  about a stated centre; mosaic; fine grain; `body` pass for measuring the picture before type is drawn).
+  `build/flood.py` makes the grey-to-colour opening from a still; `build/grade.py` brings the aqua pictures to the
+  real stone's colour.
 - Earlier cuts kept for the record: the fast Hinglish cuts `pA_cut1.mp4` / `pB_cut1.mp4` (`pA_overlay.html`,
-  `pB_overlay.html`) and the first slow overlays `pA2_*` / `pB2_*`. The owner rejected the Hinglish captions
-  ("Dil hilta hai" in particular) and asked for slower, classic, English.
+  `pB_overlay.html`), whose captions the owner rejected ("Dil hilta hai" in particular), and the slow classic
+  overlays and specs `pA2_*` / `pB2_*` / `pA3_*` / `pB3_*`, which the owner found too slow and plain.
 - Reviews (`review_product_films.json`): three rounds of independent lenses (AI tells, product fidelity, craft).
   Round 1 on the fast cuts: hoops 7, aqua 5. Round 2 on the first slow cuts: hoops 6.5 to 7.5, aqua 6 to 8.
   Round 3 on the next cut: hoops 7 to 7.5, aqua 6 to 6.5; no fidelity fault in any round. Every edit fix they
   asked for is in the finals: type cut by the seam, split price card, stepped zooms, long dissolves that doubled the
   piece (now 6-frame soft cuts or hard cuts), captions too brief, dust on the enamel, a heart paler than its set.
-  The finals themselves have not been scored.
+  Those reviews were of the slow cuts; the crazy-edit finals carry their fixes but have not been scored.
 - Credits: 42 (6 stills at 2, 6 Kling O3 takes at 5; `mode: "pro"`, `sound: "off"`, 4 s). Balance 215.31. The slow
   recuts cost nothing.
 
