@@ -1,4 +1,4 @@
-{"fps": 24, "overlay": "edit/ov_pA2", "out": "edit/pA_slow2.mp4",
+{"fps": 24, "overlay": "edit/ov_pA2", "out": "edit/pA_final.mp4",
  "segments": [
   {"file": "takes/p1_c214.mp4", "ss": 0.6, "to": 3.9, "crop": [57, 60, 960, 1700], "kb": [1.0, 1.04], "center": [539, 1000]},
   {"image": "out/p1_still_203.png", "dur": 3.2, "kb": [1.0, 1.06], "center": [534, 300], "xf": 0.5},
