@@ -1,0 +1,10 @@
+{"fps": 24, "overlay": "edit/ov_pB", "out": "edit/pB_cut1.mp4",
+ "segments": [
+  {"file": "takes/p2_hook_flood.mp4", "ss": 0.0, "to": 2.0},
+  {"file": "takes/p2_c312.mp4", "ss": 0.3, "to": 1.8, "center": [745, 1340],
+   "pulses": [[0.0, 0.09, 5], [0.33, 0.06, 5], [1.0, 0.09, 5], [1.33, 0.06, 5]]},
+  {"image": "out/p2_still_302.png", "dur": 0.5, "crop": [183, 235, 760, 1351], "kb": [1.0, 1.05]},
+  {"image": "out/p2_still_302.png", "dur": 0.5, "crop": [668, 1200, 760, 1351], "kb": [1.0, 1.05]},
+  {"file": "takes/p2_c311.mp4", "ss": 2.0, "to": 3.5, "crop": [78, 60, 864, 1536], "punch": [0.05, 5]},
+  {"file": "takes/p2_c311.mp4", "ss": 0.8, "to": 3.6, "crop": [78, 0, 864, 1536], "reverse": true}
+ ]}

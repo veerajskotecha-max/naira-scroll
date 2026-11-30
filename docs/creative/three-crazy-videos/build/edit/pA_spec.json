@@ -1,0 +1,13 @@
+{"fps": 24, "overlay": "edit/ov_pA", "out": "edit/pA_cut1.mp4",
+ "segments": [
+  {"file": "takes/p1_c214.mp4", "ss": 0.8, "to": 2.8, "crop": [57, 60, 960, 1700], "pulses": [[1.0, 0.07, 6]]},
+  {"image": "out/p1_still_203.png", "dur": 0.5, "crop": [0, 194, 760, 1351], "kb": [1.0, 1.05], "center": [330, 900]},
+  {"image": "out/p1_still_203.png", "dur": 0.5, "crop": [380, 194, 760, 1351], "kb": [1.0, 1.05], "center": [330, 900]},
+  {"file": "takes/p1_c213.mp4", "ss": 2.5, "to": 3.5, "punch": [0.05, 5]},
+  {"file": "takes/p1_c212.mp4", "ss": 0.0, "to": 1.5, "punch": [0.06, 5]},
+  {"file": "takes/p1_c214.mp4", "ss": 0.0, "to": 0.25, "tile": 2, "tileflip": true},
+  {"file": "takes/p1_c214.mp4", "ss": 0.25, "to": 0.5, "tile": 3, "tileflip": true},
+  {"file": "takes/p1_c214.mp4", "ss": 0.5, "to": 0.75, "tile": 4, "tileflip": true},
+  {"file": "takes/p1_c214.mp4", "ss": 0.75, "to": 1.0, "tile": 6, "tileflip": true},
+  {"file": "takes/p1_c214.mp4", "ss": 1.25, "to": 4.0, "punch": [0.07, 6]}
+ ]}

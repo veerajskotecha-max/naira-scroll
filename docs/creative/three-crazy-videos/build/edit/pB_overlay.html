@@ -1,0 +1,95 @@
+<!doctype html><html><head><meta charset="utf-8"><title>Ab sab neela overlay (Aqua Heart Drops, product film)</title>
+<link rel="stylesheet" href="../../../ads-500/kit/fonts.css">
+<style>
+  /* Colour-coded to the piece: the aqua of its heart stone, a deep teal ink, and white for the clear stones. */
+  :root{--aqua:#49C3D7;--deep:#06303B;--mid:#0E7F96;--wht:#FAFDFE;--ink:#131012}
+  html,body{margin:0;width:1080px;height:1920px;overflow:hidden;background:transparent}
+  body{position:relative;font-family:"Jost",sans-serif;-webkit-font-smoothing:antialiased}
+  .full{position:absolute;inset:0;opacity:0}
+  .el{position:absolute;left:0;right:0;text-align:center;opacity:0;will-change:transform,opacity}
+  .hook{font-family:"Velista","Cormorant Garamond",serif;text-transform:uppercase;font-weight:400;line-height:.98;white-space:nowrap;
+        letter-spacing:.02em;font-variant-ligatures:none;font-feature-settings:"liga" 0,"dlig" 0,"calt" 0,"swsh" 0,"salt" 0}
+  .chip{font-family:"Jost";font-weight:600;font-size:42px;letter-spacing:.16em;text-transform:uppercase;line-height:1}
+  .chip span{display:inline-block;padding:20px 30px 19px;box-shadow:0 14px 34px rgba(4,40,50,.35)}
+  .beat{font-family:"Cormorant Garamond",serif;font-style:italic;font-weight:600;line-height:1}
+  .beat span{display:inline-block;background:var(--wht);color:var(--deep);padding:.06em .32em .14em;box-shadow:0 18px 40px rgba(4,40,50,.35)}
+  .ring{position:absolute;border:5px solid #fff;border-radius:50%;opacity:0;box-sizing:border-box}
+  #br{position:absolute;opacity:0;width:26px;border:5px solid var(--wht);border-right:none;filter:drop-shadow(0 2px 6px rgba(4,40,50,.6));transform-origin:50% 0}
+  #brl{position:absolute;opacity:0;font-family:"Jost";font-weight:600;font-size:40px;letter-spacing:.1em;background:var(--wht);color:var(--deep);padding:10px 16px 9px;box-shadow:0 10px 26px rgba(4,40,50,.4);white-space:nowrap}
+  #card{position:absolute;left:110px;top:270px;width:860px;box-sizing:border-box;opacity:0;background:var(--wht);color:var(--deep);
+        padding:24px 44px 24px 58px;box-shadow:0 30px 60px rgba(4,40,50,.4);border-left:16px solid var(--mid)}
+  #card .top{display:flex;justify-content:space-between;align-items:center;height:40px}
+  #card .top img{height:36px;display:block}
+  #card .top small{font-weight:500;font-size:26px;letter-spacing:.16em;text-transform:uppercase;color:var(--mid)}
+  #card .name{font-family:"Cormorant Garamond",serif;font-style:italic;font-weight:600;font-size:66px;line-height:1.02;margin:8px 0 0;white-space:nowrap}
+  #card .amt{font-weight:600;font-size:100px;line-height:1;margin:4px 0 12px;letter-spacing:-.01em;font-variant-numeric:lining-nums}
+  #card .amt .r{font-weight:500;font-size:.78em;margin-right:.04em}
+  #card .rule{height:3px;background:var(--aqua);margin:0 0 12px}
+  #card .offer{font-weight:600;font-size:34px;letter-spacing:.07em;text-transform:uppercase;line-height:1.25;white-space:nowrap}
+  #card .offer small{display:block;font-weight:500;font-size:30px;letter-spacing:.14em;color:var(--mid)}
+</style></head><body>
+<!-- hook: only the heart has colour, then the colour takes the whole set -->
+<div class="el hook" id="w1" data-fit="900" style="top:318px;font-size:200px;color:var(--ink)">Dil neela.</div>
+<div class="el hook" id="w2" data-fit="900" style="top:318px;font-size:200px;color:var(--deep)">Ab sab neela.</div>
+<!-- heartbeat on the macro -->
+<div class="ring" id="r1"></div><div class="ring" id="r2"></div><div class="ring" id="r3"></div><div class="ring" id="r4"></div>
+<div class="el hook" id="d1" style="top:262px;left:64px;right:auto;font-size:104px;transform-origin:0 50%"><span style="display:inline-block;background:var(--wht);color:var(--deep);padding:.14em .26em .04em;box-shadow:0 14px 34px rgba(4,40,50,.35)">Dhak.</span></div>
+<div class="el hook" id="d2" style="top:262px;left:478px;right:auto;font-size:104px;transform-origin:0 50%"><span style="display:inline-block;background:var(--wht);color:var(--deep);padding:.14em .26em .04em;box-shadow:0 14px 34px rgba(4,40,50,.35)">Dhak.</span></div>
+<!-- details -->
+<div class="el chip" id="c1" style="top:286px"><span style="background:var(--wht);color:var(--deep)">Clear cubic zirconia</span></div>
+<div class="el chip" id="c2" style="top:286px"><span style="background:var(--deep);color:var(--wht)">Heart-cut stone</span></div>
+<!-- the hearts swing -->
+<div class="el beat" id="b1" style="top:330px;font-size:124px"><span style="transform:rotate(-2deg)">Dil hilta hai.</span></div>
+<div id="br"></div><div id="brl">ABOUT 29 MM</div>
+<div class="full" id="fl" style="background:#fff"></div>
+<div class="full" id="wp" style="background:var(--mid)"></div>
+<div id="card">
+  <div class="top"><img src="logo_ink.png" alt=""><small>Silver tone · one pair</small></div>
+  <div class="name">Aqua Heart Drops</div>
+  <div class="amt"><span class="r">₹</span>1,299</div><div class="rule"></div>
+  <div class="offer">Code BUY3 · 20% off on 3<small>Cash on delivery</small></div>
+</div>
+<script src="fx.js"></script>
+<script>
+  // cuts: 0 (grey) | 0.5 flood starts, words change at 0.7 | 2.0 macro heartbeat | 3.5 | 4.0 | 4.5 swing | 6.0 card
+  const CARD = 6.0, HEART = [745, 1340], BEATS = [2.0, 2.33, 3.0, 3.33];
+  let fitted = false;
+  function fit() {
+    for (const el of document.querySelectorAll('[data-fit]')) {
+      const max = +el.dataset.fit; const r = document.createRange(); r.selectNodeContents(el);
+      const w = r.getBoundingClientRect().width; if (w > max) el.style.fontSize = (parseFloat(el.style.fontSize) * max / w) + 'px';
+    }
+    fitted = true;
+  }
+  function ring(id, t, at, r0, r1, dur) {            // a thin ring that grows out of the heart and fades
+    const el = FX.E(id), k = (t - at) / dur; if (k < 0 || k >= 1) { el.style.opacity = 0; return; }
+    const r = r0 + (r1 - r0) * FX.out3(k);
+    el.style.opacity = t >= 3.5 ? 0 : 0.9 * (1 - k); el.style.width = el.style.height = 2 * r + 'px';
+    el.style.left = (HEART[0] - r) + 'px'; el.style.top = (HEART[1] - r) + 'px';
+  }
+  function thump(id, t, a, b, beats) {               // a word that lands on a beat and kicks again on later beats
+    const el = FX.E(id), on = t >= a && t < b; el.style.opacity = on ? 1 : 0; if (!on) return;
+    let s = 1; for (const c of beats) { const k = (t - c) / 0.16; if (k >= 0 && k < 1) s = Math.max(s, 1 + 0.16 * (1 - FX.out3(k))); }
+    el.style.transform = `scale(${s})`;
+  }
+  window.setT = t => {
+    if (!fitted) fit();
+    FX.show('w1', t, 0, 0.7, 'cut');
+    FX.show('w2', t, 0.7, 2.0, 'pop', 0.14);
+    thump('d1', t, 2.0, 3.5, [2.0, 3.0]); thump('d2', t, 2.33, 3.5, [2.33, 3.33]);
+    BEATS.forEach((c, i) => ring('r' + (i + 1), t, c, 150, i % 2 ? 420 : 520, 0.42));
+    FX.show('c1', t, 3.5, 4.0, 'up', 0.12);
+    FX.show('c2', t, 4.0, 4.5, 'up', 0.12);
+    FX.show('b1', t, 4.5, 6.0, 'pop', 0.14);
+    const on = t >= 5.0 && t < 6.0, br = FX.E('br'), bl = FX.E('brl');
+    br.style.opacity = on ? 1 : 0; br.style.left = '196px'; br.style.top = '612px'; br.style.height = '738px';
+    br.style.transform = `scaleY(${on ? FX.out5((t - 5.0) / 0.22) : 0})`;
+    bl.style.opacity = on ? FX.clamp((t - 5.14) / 0.08) : 0; bl.style.left = '64px'; bl.style.top = '528px';
+    FX.flash('fl', t, [2.0, 3.5, 4.0, 4.5], 2, 24, 0.5);
+    FX.wipe('wp', t, CARD, 0.2, 1);
+    const s = FX.out3((t - CARD - 0.05) / 0.3), c = FX.E('card');
+    c.style.opacity = t >= CARD ? Math.min(1, s * 1.6) : 0;
+    c.style.transform = `translateY(${-(1 - s) * 30}px)`;
+  };
+  window.setT(0);
+</script></body></html>

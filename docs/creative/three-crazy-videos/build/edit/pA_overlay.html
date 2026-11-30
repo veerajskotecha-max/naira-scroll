@@ -1,0 +1,103 @@
+<!doctype html><html><head><meta charset="utf-8"><title>Dono overlay (Monochrome Enamel Hoops, product film)</title>
+<link rel="stylesheet" href="../../../ads-500/kit/fonts.css">
+<style>
+  /* Everything here is colour-coded to the piece: ink black, enamel white, and the gold of its rails. */
+  :root{--ink:#131012;--wht:#E9E6E9;--bone:#F4F0E8;--gold:#D9AE4A}
+  html,body{margin:0;width:1080px;height:1920px;overflow:hidden;background:transparent}
+  body{position:relative;font-family:"Jost",sans-serif;-webkit-font-smoothing:antialiased}
+  .full{position:absolute;inset:0;opacity:0}
+  .el{position:absolute;left:0;right:0;text-align:center;opacity:0;will-change:transform,opacity}
+  .hook{font-family:"Velista","Cormorant Garamond",serif;text-transform:uppercase;font-weight:400;line-height:.95;white-space:nowrap;
+        letter-spacing:.02em;font-variant-ligatures:none;font-feature-settings:"liga" 0,"dlig" 0,"calt" 0,"swsh" 0,"salt" 0}
+  /* the two halves of the frame: anything inside .L shows only on the black side of the set, .R only on the white side */
+  .L,.R{position:absolute;inset:0}
+  .L{clip-path:inset(0 calc(100% - var(--seam)) 0 0)} .R{clip-path:inset(0 0 0 var(--seam))}
+  .chip{font-family:"Jost";font-weight:600;font-size:46px;letter-spacing:.16em;text-transform:uppercase;line-height:1}
+  .chip span{display:inline-block;padding:20px 30px 19px;border:3px solid var(--gold);box-shadow:0 14px 34px rgba(0,0,0,.35)}
+  .beat{font-family:"Cormorant Garamond",serif;font-style:italic;font-weight:600;line-height:1}
+  .beat span{display:inline-block;background:var(--bone);color:var(--ink);padding:.06em .32em .14em;box-shadow:0 18px 40px rgba(0,0,0,.4)}
+  /* 20 mm bracket beside the hoop */
+  #br{position:absolute;opacity:0;width:26px;border:5px solid var(--gold);border-right:none;filter:drop-shadow(0 2px 6px rgba(0,0,0,.7));transform-origin:50% 0}
+  #brl{position:absolute;opacity:0;font-family:"Jost";font-weight:600;font-size:40px;letter-spacing:.1em;white-space:nowrap;background:var(--gold);color:var(--ink);padding:10px 16px 9px;box-shadow:0 10px 26px rgba(0,0,0,.45)}
+  /* price card: one card, drawn twice, inverted at the seam of the set */
+  .card{position:absolute;left:90px;top:272px;width:900px;box-sizing:border-box;padding:28px 44px 28px;border:3px solid var(--gold)}
+  .card.a{background:var(--bone);color:var(--ink)} .card.b{background:var(--ink);color:var(--bone)}
+  .card .top{display:flex;justify-content:space-between;align-items:center;height:40px}
+  .card .top img{height:36px;display:block}
+  .card .top small{font-weight:500;font-size:26px;letter-spacing:.16em;text-transform:uppercase}
+  .card .name{font-family:"Cormorant Garamond",serif;font-style:italic;font-weight:600;font-size:66px;line-height:1.05;margin:12px 0 0;white-space:nowrap}
+  .card .amt{font-weight:600;font-size:112px;line-height:1;margin:6px 0 14px;letter-spacing:-.01em;font-variant-numeric:lining-nums}
+  .card .amt .r{font-weight:500;font-size:.78em;margin-right:.04em}
+  .card .rule{height:3px;background:var(--gold);margin:0 0 14px}
+  .card .offer{font-weight:600;font-size:36px;letter-spacing:.07em;text-transform:uppercase;line-height:1.25;white-space:nowrap}
+  .card .offer small{display:block;font-weight:500;font-size:32px;letter-spacing:.14em}
+</style></head><body>
+<!-- hook: the set goes all black, all white, then both -->
+<div class="full" id="pk" style="left:539px;background:var(--ink)"></div>
+<div class="full" id="pw" style="right:541px;background:var(--wht)"></div>
+<div class="el hook" id="w1" data-fit="900" style="top:330px;font-size:250px;color:var(--bone)">Kaala?</div>
+<div class="el hook" id="w2" data-fit="900" style="top:330px;font-size:250px;color:var(--ink)">Safed?</div>
+<div class="L" style="--seam:539px"><div class="el hook" id="w3a" data-fit="900" style="top:310px;font-size:300px;color:var(--bone)">Dono.</div></div>
+<div class="R" style="--seam:539px"><div class="el hook" id="w3b" data-fit="900" style="top:310px;font-size:300px;color:var(--ink)">Dono.</div></div>
+<!-- details -->
+<div class="el chip" id="c1" style="top:286px"><span style="background:var(--ink);color:var(--bone)">Black enamel</span></div>
+<div class="el chip" id="c2" style="top:286px"><span style="background:var(--wht);color:var(--ink)">White enamel</span></div>
+<div class="el chip" id="c3" style="top:286px"><span style="background:var(--gold);color:var(--ink);border-color:var(--ink)">Gold-tone rails</span></div>
+<!-- checkerboard -->
+<div class="el beat" id="b1" style="top:296px;font-size:104px"><span style="transform:rotate(-2deg)">Har rang ke saath.</span></div>
+<div id="br"></div><div id="brl">ABOUT 20 MM</div>
+<div class="full" id="fl" style="background:#fff"></div>
+<!-- price card, inverted at the seam -->
+<div id="cardwrap" style="position:absolute;inset:0;opacity:0">
+  <div class="L" style="--seam:537px"><div class="card a">
+    <div class="top"><img src="logo_ink.png" alt=""><small>Gold tone · one pair</small></div>
+    <div class="name">Monochrome Enamel Hoops</div>
+    <div class="amt"><span class="r">₹</span>999</div><div class="rule"></div>
+    <div class="offer">Code BUY3 · 20% off on 3<small>Cash on delivery</small></div></div></div>
+  <div class="R" style="--seam:537px"><div class="card b">
+    <div class="top"><img src="logo_white.png" alt=""><small>Gold tone · one pair</small></div>
+    <div class="name">Monochrome Enamel Hoops</div>
+    <div class="amt"><span class="r">₹</span>999</div><div class="rule"></div>
+    <div class="offer">Code BUY3 · 20% off on 3<small>Cash on delivery</small></div></div></div>
+</div>
+<script src="fx.js"></script>
+<script>
+  const P = new URLSearchParams(location.search);
+  // cuts: 0 | 0.5 | 1.0 | 2.0 | 2.5 | 3.0 | 4.0 | 5.5 (tiles 5.5, 5.75, 6.0, 6.25) | 6.5 card
+  const CARD = 6.5;
+  // bracket follows the left hoop on the checkerboard: [time, x, top, bottom] at the start and end of that shot
+  const BR = { a: [4.0, +(P.get('bx0') || 150), +(P.get('by0') || 713), +(P.get('bb0') || 1145)],
+               b: [5.5, +(P.get('bx1') || 150), +(P.get('by1') || 713), +(P.get('bb1') || 1145)] };
+  let fitted = false;
+  function fit() { // shrink any headline wider than its data-fit
+    for (const el of document.querySelectorAll('[data-fit]')) {
+      const max = +el.dataset.fit; const r = document.createRange(); r.selectNodeContents(el);
+      const w = r.getBoundingClientRect().width; if (w > max) el.style.fontSize = (parseFloat(el.style.fontSize) * max / w) + 'px';
+    }
+    fitted = true;
+  }
+  window.setT = t => {
+    if (!fitted) fit();
+    FX.E('pk').style.opacity = t < 0.5 ? 1 : 0;
+    FX.E('pw').style.opacity = t >= 0.5 && t < 1.0 ? 1 : 0;
+    FX.show('w1', t, 0, 0.5, 'cut');
+    FX.show('w2', t, 0.5, 1.0, 'pop', 0.1);
+    FX.show('w3a', t, 1.0, 2.0, 'pop', 0.14); FX.show('w3b', t, 1.0, 2.0, 'pop', 0.14);
+    FX.show('c1', t, 2.0, 2.5, 'up', 0.12);
+    FX.show('c2', t, 2.5, 3.0, 'up', 0.12);
+    FX.show('c3', t, 3.0, 4.0, 'up', 0.12);
+    FX.show('b1', t, 4.0, 5.5, 'pop', 0.14);
+    // bracket: draws down from the top of the hoop at 4.5, label after it
+    const on = t >= 4.5 && t < 5.5, u = FX.clamp((t - BR.a[0]) / (BR.b[0] - BR.a[0]));
+    const x = BR.a[1] + (BR.b[1] - BR.a[1]) * u, y0 = BR.a[2] + (BR.b[2] - BR.a[2]) * u, y1 = BR.a[3] + (BR.b[3] - BR.a[3]) * u;
+    const br = FX.E('br'), bl = FX.E('brl');
+    br.style.opacity = on ? 1 : 0; br.style.left = x + 'px'; br.style.top = y0 + 'px'; br.style.height = (y1 - y0 - 10) + 'px';
+    br.style.transform = `scaleY(${on ? FX.out5((t - 4.5) / 0.2) : 0})`;
+    bl.style.opacity = on ? FX.clamp((t - 4.62) / 0.08) : 0; bl.style.left = (x - 90) + 'px'; bl.style.top = (y0 - 84) + 'px';
+    FX.flash('fl', t, [1.0, 2.0, 4.0, 5.5, 5.75, 6.0, 6.25, 6.5], 2, 24, 0.55);
+    const s = FX.out3((t - CARD) / 0.3), c = FX.E('cardwrap');
+    c.style.opacity = t >= CARD ? Math.min(1, 0.2 + s * 1.4) : 0;
+    c.style.transform = `translateY(${-(1 - s) * 30}px)`;
+  };
+  window.setT(0);
+</script></body></html>

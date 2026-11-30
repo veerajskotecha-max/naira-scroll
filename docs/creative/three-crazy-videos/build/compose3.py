@@ -9,6 +9,11 @@
 #                         "punch": [amount, frames]?,   # scale punch at the head of the shot, e.g. [0.08, 6]
 #                         "mirror": "h"|"v"?,           # flip
 #                         "vf": "extra ffmpeg filters"? # e.g. huesaturation=hue=120:colors=c+b for a set-colour swap
+#                         "kb": [z0, z1]?,              # slow zoom across the shot
+#                         "pulses": [[t, amount, frames], ..]?,  # scale punches at times inside the shot (a heartbeat)
+#                         "center": [cx, cy]?,          # what punch / pulses / kb zoom towards (output px, default 540,960)
+#                         "tile": n?, "tileflip": bool? # the shot repeated n x n, alternate tiles mirrored
+#                         "image": "still.png", "dur": 0.5  # instead of file/ss/to: hold a still
 #                        }]}
 import json, os, shutil, subprocess, sys, tempfile
 
@@ -29,16 +34,40 @@ try:
         vf += [f"fps={fps}", "scale=1080:1920:flags=lanczos", "setsar=1"]
         if g.get("mirror"):
             vf.append("hflip" if g["mirror"] == "h" else "vflip")
+        cx, cy = g.get("center", [540, 960])
+        zoom = lambda k: (f"scale=w='2*trunc(540*{k})':h='2*trunc(960*{k})':eval=frame:flags=bicubic,"
+                          f"crop=1080:1920:'(iw-1080)*{cx}/1080':'(ih-1920)*{cy}/1920'")
         if g.get("punch"):
             a, n = g["punch"]
-            k = f"(1+{a}*max(0,1-n/{n}))"
-            vf.append(f"scale=w='2*trunc(540*{k})':h='2*trunc(960*{k})':eval=frame:flags=bicubic,crop=1080:1920")
+            vf.append(zoom(f"(1+{a}*max(0,1-n/{n}))"))
+        if g.get("pulses"):
+            terms = "+".join(f"{a}*between(n,{round(t * fps)},{round(t * fps) + nn})*(1-(n-{round(t * fps)})/{nn})"
+                             for t, a, nn in g["pulses"])
+            vf.append(zoom(f"(1+{terms})"))
         if g.get("vf"):
             vf.append(g["vf"])
+        if g.get("kb"):  # slow continuous zoom across the whole shot (e.g. [1.0, 1.06]); for stills and clips
+            z0, z1 = g["kb"]
+            nfr = max(1, round((g.get("dur") or (g["to"] - g["ss"]) / (g.get("speed") or 1)) * fps))
+            k = f"({z0}+({z1}-{z0})*min(1,n/{nfr}))"
+            vf.append(zoom(k))
+        if g.get("tile"):  # n x n copies of the shot; with tileflip every other tile is mirrored
+            n = g["tile"]; w, h = 1080 // n, 1920 // n
+            cells = [(r, c) for r in range(n) for c in range(n)]
+            chain = [f"scale={w}:{h}:flags=lanczos,split={n * n}" + "".join(f"[t{j}]" for j in range(n * n))]
+            for j, (r, c) in enumerate(cells):
+                chain.append(f"[t{j}]{'hflip' if g.get('tileflip') and (r + c) % 2 else 'null'}[u{j}]")
+            chain.append("".join(f"[u{j}]" for j in range(n * n)) + f"xstack=inputs={n * n}:layout=" +
+                         "|".join(f"{c * w}_{r * h}" for r, c in cells))
+            vf = [",".join(vf) + "," + chain[0] + ";" + ";".join(chain[1:])]
         p = f"{tmp}/p{i}.mp4"
-        subprocess.run(["ffmpeg", "-v", "error", "-y", "-ss", str(g["ss"]), "-to", str(g["to"]), "-i", g["file"],
+        if g.get("image"):  # a still held for `dur` seconds (crop / punch / kb / vf all apply)
+            src = ["-loop", "1", "-framerate", str(fps), "-t", str(g["dur"]), "-i", g["image"]]
+        else:
+            src = ["-ss", str(g["ss"]), "-to", str(g["to"]), "-i", g["file"]]
+        subprocess.run(["ffmpeg", "-v", "error", "-y"] + src + [
                         "-vf", ",".join(vf), "-an", "-c:v", "libx264", "-crf", "12", "-preset", "medium",
-                        "-pix_fmt", "yuv420p", p], check=True)
+                        "-pix_fmt", "yuv420p", "-r", str(fps), p], check=True)
         parts.append(p)
     lst = f"{tmp}/list.txt"
     open(lst, "w").write("".join(f"file '{p}'\n" for p in parts))
