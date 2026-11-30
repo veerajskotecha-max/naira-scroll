@@ -1,7 +1,8 @@
 # Cuts one fast multi-shot product film. Native 24 fps, hard cuts, per-segment effects, the overlay frames (from
 # overlay.cjs at the same fps) on top, optional sound bed. Temp files are removed at the end.
 # Usage: python3 -I compose3.py spec.json
-#   spec = {"fps": 24, "overlay": "dir", "out": "file.mp4", "audio": "bed.wav"?,
+#        python3 -I compose3.py spec.json body   -> writes <out>_body.mp4, the picture without type
+#   spec = {"fps": 24, "overlay": "dir", "out": "file.mp4", "audio": "bed.wav"?, "grain": 3?, "crf": 16?,
 #           "segments": [{"file": .., "ss": .., "to": ..,
 #                         "crop": [x, y, w, h]?,        # punch-in on the source (source pixels)
 #                         "speed": 1.5?,                # speed-up only (>1); slow-downs would duplicate frames
@@ -9,7 +10,7 @@
 #                         "punch": [amount, frames]?,   # scale punch at the head of the shot, e.g. [0.08, 6]
 #                         "mirror": "h"|"v"?,           # flip
 #                         "vf": "extra ffmpeg filters"? # e.g. huesaturation=hue=120:colors=c+b for a set-colour swap
-#                         "kb": [z0, z1]?,              # slow zoom across the shot
+#                         "kb": [z0, z1]?, "kbdur": s?, # slow eased zoom (supersampled); finishes after kbdur, then holds
 #                         "pulses": [[t, amount, frames], ..]?,  # scale punches at times inside the shot (a heartbeat)
 #                         "center": [cx, cy]?,          # what punch / pulses / kb zoom towards (output px, default 540,960)
 #                         "tile": n?, "tileflip": bool? # the shot repeated n x n, alternate tiles mirrored
@@ -47,11 +48,17 @@ try:
             vf.append(zoom(f"(1+{terms})"))
         if g.get("vf"):
             vf.append(g["vf"])
-        if g.get("kb"):  # slow continuous zoom across the whole shot (e.g. [1.0, 1.06]); for stills and clips
+        if g.get("kb"):  # slow zoom, eased in and out; done at 3x size and scaled down so it glides instead of ticking
             z0, z1 = g["kb"]
-            nfr = max(1, round((g.get("dur") or (g["to"] - g["ss"]) / (g.get("speed") or 1)) * fps))
-            k = f"({z0}+({z1}-{z0})*min(1,n/{nfr}))"
-            vf.append(zoom(k))
+            total = g.get("dur") or (g["to"] - g["ss"]) / (g.get("speed") or 1)
+            nfr = max(1, round(g.get("kbdur", total) * fps))      # the zoom finishes after kbdur seconds, then holds
+            u = f"min(1,n/{nfr})"
+            k = f"({z0}+({z1}-{z0})*({u}*{u}*(3-2*{u})))"
+            SSF = 3
+            vf.append(f"scale={1080 * SSF}:{1920 * SSF}:flags=lanczos,"
+                      f"scale=w='2*trunc({540 * SSF}*{k})':h='2*trunc({960 * SSF}*{k})':eval=frame:flags=bicubic,"
+                      f"crop={1080 * SSF}:{1920 * SSF}:'(iw-{1080 * SSF})*{cx}/1080':'(ih-{1920 * SSF})*{cy}/1920',"
+                      f"scale=1080:1920:flags=lanczos")
         if g.get("tile"):  # n x n copies of the shot; with tileflip every other tile is mirrored
             n = g["tile"]; w, h = 1080 // n, 1920 // n
             cells = [(r, c) for r in range(n) for c in range(n)]
@@ -104,13 +111,19 @@ try:
         subprocess.run(cmdx + ["-filter_complex", ";".join(fcx), "-map", f"[x{len(bfiles) - 1}]", "-r", str(fps), "-c:v", "libx264",
                                "-crf", "10", "-preset", "medium", "-pix_fmt", "yuv420p", body], check=True)
         print("shot starts (s):", starts, "length:", round(at, 3))
+    if len(sys.argv) > 2 and sys.argv[2] == "body":   # picture only, for measuring before the type is drawn
+        shutil.copy(body, S["out"].replace(".mp4", "_body.mp4"))
+        print(S["out"].replace(".mp4", "_body.mp4"))
+        sys.exit(0)
     cmd = ["ffmpeg", "-v", "error", "-y", "-i", body, "-framerate", str(fps), "-i", os.path.join(S["overlay"], "%04d.png")]
-    fc = "[0:v][1:v]overlay=0:0:shortest=1,format=yuv420p[o]"
+    # "grain": fine moving grain under the type, so stills and moving takes share one living texture
+    gr = f"noise=c0s={S['grain']}:c0f=t+u," if S.get("grain") else ""
+    fc = f"[0:v]{gr}null[b];[b][1:v]overlay=0:0:shortest=1,format=yuv420p[o]"
     maps = ["-map", "[o]"]
     if S.get("audio"):
         cmd += ["-i", S["audio"]]
         maps += ["-map", "2:a", "-c:a", "aac", "-b:a", "192k", "-shortest"]
-    cmd += ["-filter_complex", fc] + maps + ["-r", str(fps), "-c:v", "libx264", "-crf", "16", "-preset", "slow",
+    cmd += ["-filter_complex", fc] + maps + ["-r", str(fps), "-c:v", "libx264", "-crf", str(S.get("crf", 16)), "-preset", "slow",
                                              "-pix_fmt", "yuv420p", "-movflags", "+faststart", S["out"]]
     subprocess.run(cmd, check=True)
     print(S["out"])

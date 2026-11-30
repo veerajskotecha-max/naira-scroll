@@ -1,0 +1,59 @@
+<!doctype html><html><head><meta charset="utf-8"><title>Black or white? Both. (Monochrome Enamel Hoops, final)</title>
+<link rel="stylesheet" href="../../../ads-500/kit/fonts.css">
+<style>
+  /* Slow, classic cut. Two voices only: Cormorant Garamond italic for sentences, Jost capitals for card data.
+     Words that sit on the black of the set are enamel white, words on its white are ink. No letter is ever cut:
+     a line either breaks at a word space on the seam, or (the one word "Both.") is split exactly on the seam, whose
+     position is measured from the picture for every frame (pA3_seam.js). */
+  :root{--ink:#131012;--bone:#F4F0E8;--gold:#C29A38}
+  html,body{margin:0;width:1080px;height:1920px;overflow:hidden;background:transparent}
+  body{position:relative;font-family:"Jost",sans-serif;-webkit-font-smoothing:antialiased}
+  .it{font-family:"Cormorant Garamond",serif;font-style:italic;font-weight:500;line-height:1.04;letter-spacing:.005em;white-space:nowrap}
+  .lft{position:absolute;text-align:right;color:var(--bone);opacity:0}   /* ends just left of the seam */
+  .rgt{position:absolute;text-align:left;color:var(--ink);opacity:0}     /* starts just right of the seam */
+  .L,.R{position:absolute;inset:0}
+  .L{clip-path:inset(0 calc(100% - var(--seam)) 0 0);color:var(--bone)} .R{clip-path:inset(0 0 0 var(--seam));color:var(--ink)}
+  .mid{position:absolute;left:0;right:0;text-align:center;opacity:0}
+  #tag{position:absolute;left:0;right:0;top:286px;text-align:center;opacity:0}
+  #tag span{display:inline-block;background:var(--bone);color:var(--ink);font-size:64px;line-height:1.08;padding:26px 46px 30px;
+            outline:1.5px solid var(--gold);outline-offset:-10px;box-shadow:0 10px 28px rgba(0,0,0,.22)}
+  #card{position:absolute;left:120px;top:272px;width:840px;box-sizing:border-box;padding:26px 30px 24px;text-align:center;opacity:0;
+        background:var(--bone);color:var(--ink);outline:1.5px solid var(--gold);outline-offset:-10px;box-shadow:0 10px 28px rgba(0,0,0,.22)}
+  #card img{height:32px;display:block;margin:0 auto 8px}
+  #card .name{font-size:66px;line-height:1.05}
+  #card .sub{font-weight:400;font-size:24px;letter-spacing:.26em;text-transform:uppercase;margin:8px 0 12px;white-space:nowrap}
+  #card .rule{height:1.5px;background:var(--gold);width:200px;margin:0 auto 8px}
+  #card .amt{font-weight:500;font-size:94px;line-height:1;letter-spacing:-.01em;font-variant-numeric:lining-nums;margin-bottom:8px}
+  #card .amt .r{font-weight:400;font-size:.78em;margin-right:.04em}
+  #card .offer{font-weight:500;font-size:31px;letter-spacing:.14em;text-transform:uppercase;line-height:1.2;white-space:nowrap}
+  #card .cod{font-weight:400;font-size:25px;letter-spacing:.3em;text-transform:uppercase;margin-top:6px;white-space:nowrap}
+</style></head><body>
+<!-- hook, on the split set (seam x 542.6): the line breaks at the word space on the seam -->
+<div class="it lft" id="c1a" style="top:300px;right:569px;font-size:128px">Black or</div>
+<div class="it rgt" id="c1b" style="top:300px;left:574px;font-size:128px">white?</div>
+<div class="L" id="bL"><div class="it mid" id="c2a" style="top:278px;font-size:176px">Both.</div></div>
+<div class="R" id="bR"><div class="it mid" id="c2b" style="top:278px;font-size:176px">Both.</div></div>
+<!-- macro (seam x 537.2) -->
+<div class="it lft" id="c3a" style="top:276px;right:571px;font-size:64px">One black stripe,</div>
+<div class="it rgt" id="c3b" style="top:276px;left:566px;font-size:64px">one white.</div>
+<!-- chequered floor -->
+<div id="tag"><span class="it">With a crisp white shirt,<br>or all black.</span></div>
+<div id="card"><img src="logo_ink.png" alt="">
+  <div class="name it">Monochrome Enamel Hoops</div><div class="sub">Gold tone · one pair · about 20 mm</div><div class="rule"></div>
+  <div class="amt"><span class="r">₹</span>999</div>
+  <div class="offer">Code BUY3 · 20% off on 3</div><div class="cod">Cash on delivery</div></div>
+<script src="fx.js"></script>
+<script src="pA3_seam.js"></script>
+<script>
+  // shots: split set 0 | dissolve 2.92-3.65 | macro to 7.3 | cut: detail to 10.1 | dissolve 9.38-10.1 | chequered floor to 16.6
+  window.setT = t => {
+    const f = Math.min(SEAM.length - 1, Math.max(0, Math.round(t * 24))), sx = SEAM[f] + 'px';
+    FX.E('bL').style.setProperty('--seam', sx); FX.E('bR').style.setProperty('--seam', sx);
+    FX.words('c1a', t, -1, 1.25, { fout: 0.3 }); FX.words('c1b', t, -1, 1.25, { fout: 0.3 });
+    FX.soft('c2a', t, 1.35, 2.85, 0.4, 0.3, 14); FX.soft('c2b', t, 1.35, 2.85, 0.4, 0.3, 14);
+    FX.soft('c3a', t, 3.85, 6.9, 0.4, 0.4, 12); FX.soft('c3b', t, 3.85, 6.9, 0.4, 0.4, 12);
+    FX.soft('tag', t, 10.3, 13.2, 0.5, 0.4, 12);
+    FX.soft('card', t, 13.35, 99, 0.7, 0.4, 18);
+  };
+  window.setT(0);
+</script></body></html>

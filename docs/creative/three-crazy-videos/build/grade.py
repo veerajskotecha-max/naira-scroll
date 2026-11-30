@@ -7,18 +7,31 @@ import subprocess, sys
 import cv2, numpy as np
 
 src, out = sys.argv[1], sys.argv[2]
-dh = float(sys.argv[3]) if len(sys.argv) > 3 else 20.0
+dh = float(sys.argv[3]) if len(sys.argv) > 3 else 18.0
 sm = float(sys.argv[4]) if len(sys.argv) > 4 else 0.62
+
+
+def sstep(x, a, b):
+    t = np.clip((x - a) / (b - a), 0, 1)
+    return t * t * (3 - 2 * t)
 
 
 def grade(bgr):
     hsv = cv2.cvtColor(bgr.astype(np.float32) / 255, cv2.COLOR_BGR2HSV)          # H 0..360, S 0..1, V 0..1
     h, s, v = hsv[..., 0], hsv[..., 1], hsv[..., 2]
     w = np.clip((h - 150) / 20, 0, 1) * np.clip((250 - h) / 20, 0, 1)             # 1 inside 170..230 deg, soft edges
-    hsv[..., 0] = h + dh * w
-    hsv[..., 1] = s * (1 - (1 - sm) * w)
+    col = sstep(s, 0.10, 0.22)                                                    # clear stones and metal are not rotated
+    hsv[..., 0] = h + dh * w * col
+    s2 = s * (1 - (1 - sm) * w) * (1 - 0.45 * w * (1 - col))                      # the faint cast in clear stones is eased
+    # the set (more saturated than the pale stone) is taken down a step and deepened, so the stone is the bluest
+    # thing in the frame; SET_KEY is where the stone ends and the set begins, measured after the first step
+    m = sstep(s2, SET_KEY[0], SET_KEY[1]) * w
+    hsv[..., 1] = s2 * (1 - m * (1 - SET_SAT))
+    hsv[..., 2] = v * (1 - m * (1 - SET_VAL))
     return np.clip(cv2.cvtColor(hsv, cv2.COLOR_HSV2BGR) * 255 + 0.5, 0, 255).astype(np.uint8)
 
+
+SET_KEY, SET_SAT, SET_VAL = (0.30, 0.37), 0.72, 0.86
 
 if src.lower().endswith(".png"):
     cv2.imwrite(out, grade(cv2.imread(src)))

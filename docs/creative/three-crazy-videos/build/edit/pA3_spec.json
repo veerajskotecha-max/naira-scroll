@@ -1,0 +1,9 @@
+{"fps": 24, "overlay": "edit/ov_pA3", "out": "edit/pA_final.mp4", "grain": 3, "crf": 20,
+ "segments": [
+  {"file": "takes/p1_c214.mp4", "ss": 0.0, "to": 3.65, "crop": [57, 60, 960, 1700], "vf": "curves=all='0/0 0.78/0.78 1/0.95'"},
+  {"file": "takes/p1_c213.mp4", "ss": 0.0, "to": 2.5, "xf": 0.75},
+  {"file": "takes/p1_c213.mp4", "ss": 0.6, "to": 2.5, "reverse": true},
+  {"image": "out/p1_still_203_c.png", "dur": 2.8, "crop": [330, 900, 760, 1351], "kb": [1.0, 1.05]},
+  {"image": "out/p1_still_202.png", "dur": 7.25, "kb": [1.0, 1.08], "kbdur": 3.6, "center": [540, 200],
+   "vf": "colorchannelmixer=gg=1.03:bb=1.08,hue=s=0.94", "xf": 0.75}
+ ]}

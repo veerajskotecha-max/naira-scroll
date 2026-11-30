@@ -15,6 +15,13 @@ a = [x for x in a if not ("=" in x and "," not in x)]
 src, out, dur, hold, fl = a[0], a[1], float(a[2]), float(a[3]), float(a[4])
 spots = [tuple(float(v) for v in s.split(",")) for s in a[5:]]
 W, H, FPS = 1080, 1920, 24
+FEATHER = float(opts.get("feather", 620))
+
+
+def sstep(x):
+    x = np.clip(x, 0, 1)
+    return x * x * (3 - 2 * x)
+
 n = round(dur * FPS)
 vf = (f"crop={opts['crop']}," if "crop" in opts else "") + f"fps={FPS},scale={W}:{H}:flags=lanczos"
 inp = ["-loop", "1", "-framerate", str(FPS), "-t", str(dur), "-i", src] if src.lower().endswith(".png") else \
@@ -50,10 +57,10 @@ for i, f in enumerate(fr):
     t = i / FPS
     k = np.clip((t - hold) / fl, 0, 1)
     k = k * k * (3 - 2 * k)                                # slow start, slow finish
-    edge = k * (far + 140)                                 # how far the colour has reached
-    m = np.maximum(sm if still else stone_mask(f), np.clip((edge - cdist) / 110, 0, 1))[..., None]   # soft 110 px edge
+    edge = k * (far + FEATHER)                             # how far the colour has reached
+    m = np.maximum(sm if still else stone_mask(f), sstep((edge - cdist) / FEATHER))[..., None]   # a wide soft bloom, no edge
     g = (f.astype(np.float32) @ np.array([0.299, 0.587, 0.114], np.float32))[..., None]
-    grey = np.repeat(g * 0.97 + 4, 3, axis=2)
+    grey = np.repeat(255 * (g / 255) ** 0.8, 3, axis=2)   # a pale pearl grey, not a flat mid grey
     enc.stdin.write(np.clip(grey * (1 - m) + f.astype(np.float32) * m, 0, 255).astype(np.uint8).tobytes())
 enc.stdin.close(); enc.wait()
 print(out, len(fr), "frames")

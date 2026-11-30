@@ -24,18 +24,27 @@ to the piece, then for those to be elegant, classic, slower and captioned in Eng
 
 | Film | Piece | Finished film | Length |
 |---|---|---|---|
-| BLACK OR WHITE? | Monochrome Enamel Hoops, ₹999 | `build/edit/pA_final.mp4` | 13.5 s |
-| ONE BLUE HEART | Aqua Heart Drops, ₹1,299 | `build/edit/pB_final.mp4` | 12.1 s |
+| BLACK OR WHITE? | Monochrome Enamel Hoops, ₹999 | `build/edit/pA_final.mp4` | 16.6 s |
+| ONLY THE HEARTS ARE BLUE | Aqua Heart Drops, ₹1,299 | `build/edit/pB_final.mp4` | 16.5 s |
 
-- Captions. Hoops: "Black or white? / Both. / Black enamel. White enamel. Gold-tone rails. / With a crisp white shirt,
-  or all black." Aqua: "One blue heart, / and the world follows. / A heart-cut stone, in pale blue. / An arc of clear
-  cubic zirconia." Every line is backed by the listing.
-- Build: `build/edit/pA2_overlay.html` + `pA2_spec.json`, `pB2_overlay.html` + `pB2_spec.json`, cut with
-  `build/compose3.py` (24 fps, slow zoom per shot, `xf` soft dissolves). `build/flood.py` makes the grey-to-colour
-  opening of the aqua film from a still; `build/grade.py` brings the aqua pictures to the real stone's colour.
-- The first, fast cuts (Hinglish chips, half-second cuts, tile mosaic, heartbeat zoom) are kept as
-  `build/edit/pA_cut1.mp4` and `pB_cut1.mp4` with `pA_overlay.html` / `pB_overlay.html`; the owner rejected their captions.
-- Credits: 42 (6 stills at 2, 6 Kling O3 takes at 5; `mode: "pro"`, `sound: "off"`, 4 s). Balance 215.31.
+Review page: https://claude.ai/artifact/MnTQNFxmec6CFTqQW3scFP (private to the owner).
+
+- Captions. Hoops: "Black or white? / Both. / One black stripe, one white. / With a crisp white shirt, or all black."
+  Aqua: "Only the hearts are blue, / until everything is. / A heart-cut stone, in pale blue. / An arc of clear cubic
+  zirconia." Every line is backed by the listing.
+- Build: `build/edit/pA3_overlay.html` + `pA3_spec.json` (+ `pA3_seam.js`, the measured seam of the set), and
+  `pB3_overlay.html` + `pB3_spec.json`, cut with `build/compose3.py` (24 fps, eased zooms rendered at 3x so stills
+  glide, `xf` soft dissolves, fine grain, `body` pass for measuring the picture before type is drawn).
+  `build/flood.py` makes the grey-to-colour opening of the aqua film from a still; `build/grade.py` brings the aqua
+  pictures to the real stone's colour and takes the set a step quieter than the stone.
+- Earlier cuts kept for the record: the fast Hinglish cuts `pA_cut1.mp4` / `pB_cut1.mp4` (`pA_overlay.html`,
+  `pB_overlay.html`) and the first slow overlays `pA2_*` / `pB2_*`. The owner rejected the Hinglish captions
+  ("Dil hilta hai" in particular) and asked for slower, classic, English.
+- Reviews: two rounds of three independent lenses (AI tells, product fidelity, craft). Round 1 on the fast cuts:
+  hoops 7, aqua 5. Round 2 on the first slow cuts: hoops 6.5 to 7.5, aqua 6 to 8, no fidelity blocker; its fixes
+  (type cut by the seam, split price card, stepped zooms, captions too brief, set bluer than the stone) are in the finals.
+- Credits: 42 (6 stills at 2, 6 Kling O3 takes at 5; `mode: "pro"`, `sound: "off"`, 4 s). Balance 215.31. The slow
+  recuts cost nothing.
 
 Lessons from this round:
 
@@ -46,7 +55,10 @@ Lessons from this round:
 - The image model drew the pale blue heart as turquoise (hue 189, saturation 0.6) and built the set in the same
   colour. The listing photos measure hue 209, saturation 0.2 to 0.25. `grade.py` shifts the cyan-blue range only.
 - Mirrored tiles show an earring of the opposite hand, which the pair does not contain. Never flip the piece.
-- Any caption that crosses the seam of a two-colour set is drawn twice and clipped on the seam, so it stays legible.
+- A caption on a two-colour set breaks at a word space on the seam (white words on the black side, ink on the white
+  side). Splitting letters on the seam only works for one large word, and only with the seam measured per frame.
+- Captions need their own clock: 36 or more frames fully visible for a sentence, clear of every dissolve.
+- A zoom on a still done at output size moves in whole-pixel steps and reads as a slideshow; do it at 3x and scale down.
 
 ## What is where
 
