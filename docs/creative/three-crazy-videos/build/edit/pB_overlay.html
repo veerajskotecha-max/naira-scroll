@@ -42,7 +42,8 @@
 <div class="el beat" id="b1" style="top:330px;font-size:124px"><span style="transform:rotate(-2deg)">Dil hilta hai.</span></div>
 <div id="br"></div><div id="brl">ABOUT 29 MM</div>
 <div class="full" id="fl" style="background:#fff"></div>
-<div class="full" id="wp" style="background:var(--mid)"></div>
+<!-- heart iris: a deep-aqua field with a heart-shaped hole that closes on the old shot and opens on the new one -->
+<svg id="iris" width="1080" height="1920" viewBox="0 0 1080 1920" style="position:absolute;inset:0;opacity:0"><path id="irisp" fill="#0E7F96" fill-rule="evenodd"/></svg>
 <div id="card">
   <div class="top"><img src="logo_ink.png" alt=""><small>Silver tone · one pair</small></div>
   <div class="name">Aqua Heart Drops</div>
@@ -72,6 +73,18 @@
     let s = 1; for (const c of beats) { const k = (t - c) / 0.16; if (k >= 0 && k < 1) s = Math.max(s, 1 + 0.16 * (1 - FX.out3(k))); }
     el.style.transform = `scale(${s})`;
   }
+  function iris(t, cuts) {                             // [cut time, centre x, centre y]: closes over 5 frames, opens over 7
+    const sv = FX.E('iris'); let size = null, c = null;
+    for (const q of cuts) {
+      const d = t - q[0];
+      if (d >= -5 / 24 && d < 0) { size = 3300 * Math.pow(-d / (5 / 24), 2.2); c = q; }
+      else if (d >= 0 && d < 7 / 24) { size = 3300 * Math.pow(d / (7 / 24), 2.2); c = q; }
+    }
+    if (size === null) { sv.style.opacity = 0; return; }
+    const [, x, y] = c, k = size, P = (a, b) => `${(x + a * k).toFixed(1)} ${(y + b * k).toFixed(1)}`;
+    const heart = k < 1 ? '' : `M${P(0, 0.9)}C${P(-1.4, -0.1)} ${P(-0.9, -1.1)} ${P(0, -0.45)}C${P(0.9, -1.1)} ${P(1.4, -0.1)} ${P(0, 0.9)}Z`;
+    FX.E('irisp').setAttribute('d', 'M0 0H1080V1920H0Z' + heart); sv.style.opacity = 1;
+  }
   window.setT = t => {
     if (!fitted) fit();
     FX.show('w1', t, 0, 0.7, 'cut');
@@ -85,8 +98,8 @@
     br.style.opacity = on ? 1 : 0; br.style.left = '196px'; br.style.top = '612px'; br.style.height = '738px';
     br.style.transform = `scaleY(${on ? FX.out5((t - 5.0) / 0.22) : 0})`;
     bl.style.opacity = on ? FX.clamp((t - 5.14) / 0.08) : 0; bl.style.left = '64px'; bl.style.top = '528px';
-    FX.flash('fl', t, [2.0, 3.5, 4.0, 4.5], 2, 24, 0.5);
-    FX.wipe('wp', t, CARD, 0.2, 1);
+    FX.flash('fl', t, [2.0, 3.5, 4.0], 2, 24, 0.5);
+    iris(t, [[4.5, 548, 1090], [CARD, 540, 1010]]);
     const s = FX.out3((t - CARD - 0.05) / 0.3), c = FX.E('card');
     c.style.opacity = t >= CARD ? Math.min(1, s * 1.6) : 0;
     c.style.transform = `translateY(${-(1 - s) * 30}px)`;

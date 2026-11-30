@@ -1,0 +1,71 @@
+<!doctype html><html><head><meta charset="utf-8"><title>Black or white? Both. (Monochrome Enamel Hoops, slow cut)</title>
+<link rel="stylesheet" href="../../../ads-500/kit/fonts.css">
+<style>
+  /* Slow, classic cut. Type is colour-coded to the piece: enamel white on the black of the set, ink on its white,
+     gold for the fine lines. Lines that cross the seam of the set change colour exactly on it. */
+  :root{--ink:#131012;--bone:#F4F0E8;--gold:#D2A94A}
+  html,body{margin:0;width:1080px;height:1920px;overflow:hidden;background:transparent}
+  body{position:relative;font-family:"Jost",sans-serif;-webkit-font-smoothing:antialiased}
+  .L,.R{position:absolute;inset:0}
+  .L{clip-path:inset(0 calc(100% - var(--seam)) 0 0);color:var(--bone);text-shadow:0 2px 20px rgba(0,0,0,.5)} .R{clip-path:inset(0 0 0 var(--seam));color:var(--ink)}
+  .line{position:absolute;left:0;right:0;text-align:center;opacity:0;font-family:"Cormorant Garamond",serif;font-style:italic;font-weight:500;
+        line-height:1.04;letter-spacing:.005em;white-space:nowrap}
+  /* a jeweller's tag for the one line that sits on the chequered floor */
+  #tag{position:absolute;left:0;right:0;top:284px;text-align:center;opacity:0}
+  #tag span{display:inline-block;background:var(--bone);color:var(--ink);font-family:"Cormorant Garamond",serif;font-style:italic;font-weight:500;
+            font-size:64px;line-height:1.08;padding:26px 46px 30px;outline:1.5px solid var(--gold);outline-offset:-10px;box-shadow:0 22px 50px rgba(0,0,0,.38)}
+  #br{position:absolute;opacity:0;width:22px;border:3px solid #C29A38;border-right:none;filter:drop-shadow(0 1px 4px rgba(0,0,0,.7));transform-origin:50% 0}
+  #brl{position:absolute;opacity:0;font-weight:400;font-size:27px;letter-spacing:.3em;text-transform:uppercase;white-space:nowrap;
+       background:var(--bone);color:var(--ink);padding:9px 14px 8px 18px;box-shadow:0 8px 22px rgba(0,0,0,.4)}
+  /* price card: one centred card, drawn twice and inverted on the seam */
+  .card{position:absolute;left:120px;top:272px;width:840px;box-sizing:border-box;padding:26px 30px 24px;text-align:center;outline:1.5px solid var(--gold);outline-offset:-10px}
+  .card.a{background:var(--bone);color:var(--ink)} .card.b{background:var(--ink);color:var(--bone)}
+  .card img{height:32px;display:block;margin:0 auto 8px}
+  .card .name{font-family:"Cormorant Garamond",serif;font-style:italic;font-weight:500;font-size:66px;line-height:1.05;white-space:nowrap}
+  .card .sub{font-weight:400;font-size:24px;letter-spacing:.3em;text-transform:uppercase;margin:8px 0 12px;white-space:nowrap}
+  .card .rule{height:1.5px;background:var(--gold);width:200px;margin:0 auto 8px}
+  .card .amt{font-weight:600;font-size:94px;line-height:1;letter-spacing:-.01em;font-variant-numeric:lining-nums;margin-bottom:8px}
+  .card .amt .r{font-weight:500;font-size:.78em;margin-right:.04em}
+  .card .offer{font-weight:500;font-size:31px;letter-spacing:.14em;text-transform:uppercase;line-height:1.2;white-space:nowrap}
+  .card .cod{font-weight:400;font-size:25px;letter-spacing:.3em;text-transform:uppercase;margin-top:6px;white-space:nowrap}
+</style></head><body>
+<div class="L" style="--seam:539px"><div class="line" id="c1a" style="top:300px;font-size:128px">Black or white?</div>
+  <div class="line" id="c2a" style="top:278px;font-size:176px">Both.</div></div>
+<div class="R" style="--seam:539px"><div class="line" id="c1b" style="top:300px;font-size:128px">Black or white?</div>
+  <div class="line" id="c2b" style="top:278px;font-size:176px">Both.</div></div>
+<div class="L" style="--seam:534px"><div class="line" id="c3a" style="top:272px;font-size:52px;letter-spacing:.012em">Black enamel. White enamel. Gold-tone rails.</div></div>
+<div class="R" style="--seam:534px"><div class="line" id="c3b" style="top:272px;font-size:52px;letter-spacing:.012em">Black enamel. White enamel. Gold-tone rails.</div></div>
+<div id="tag"><span>With a crisp white shirt,<br>or all black.</span></div>
+<div id="br"></div><div id="brl">about 20 mm</div>
+<div id="cardwrap" style="position:absolute;inset:0;opacity:0">
+  <div class="L" style="--seam:537px;color:inherit"><div class="card a"><img src="logo_ink.png" alt="">
+    <div class="name">Monochrome Enamel Hoops</div><div class="sub">Gold tone · one pair</div><div class="rule"></div>
+    <div class="amt"><span class="r">₹</span>999</div>
+    <div class="offer">Code BUY3 · 20% off on 3</div><div class="cod">Cash on delivery</div></div></div>
+  <div class="R" style="--seam:537px;color:inherit"><div class="card b"><img src="logo_white.png" alt="">
+    <div class="name">Monochrome Enamel Hoops</div><div class="sub">Gold tone · one pair</div><div class="rule"></div>
+    <div class="amt"><span class="r">₹</span>999</div>
+    <div class="offer">Code BUY3 · 20% off on 3</div><div class="cod">Cash on delivery</div></div></div>
+</div>
+<script src="fx.js"></script>
+<script>
+  // shots (0.5 s dissolves): wide 0 | macro 2.8 | detail 5.5 | chequered floor 7.0 | card plate 9.5 | end 13.5
+  const FLOOR = [7.0, 3.0, 1.0, 1.05, 350, 930];           // start, length, zoom from, zoom to, zoom centre (matches the spec)
+  window.setT = t => {
+    for (const s of 'ab') {
+      FX.words('c1' + s, t, -1, 1.6);
+      FX.words('c2' + s, t, 1.8, 3.05, { fin: 0.7 });
+      FX.words('c3' + s, t, 3.5, 5.65, { stagger: 0.09 });
+    }
+    FX.soft('tag', t, 7.4, 9.6, 0.6, 0.4, 14);
+    // bracket beside the left hoop (y 702-1161 on the still), following the slow zoom of that shot
+    const k = FLOOR[2] + (FLOOR[3] - FLOOR[2]) * FX.clamp((t - FLOOR[0]) / FLOOR[1]);
+    const Y = y => FLOOR[5] + (y - FLOOR[5]) * k, X = x => FLOOR[4] + (x - FLOOR[4]) * k;
+    const on = t >= 8.0 && t < 9.6, br = FX.E('br'), bl = FX.E('brl'), o = on ? FX.clamp((9.6 - t) / 0.4) : 0;
+    br.style.opacity = o; br.style.left = (X(150) - 22) + 'px'; br.style.top = Y(704) + 'px'; br.style.height = (Y(1160) - Y(704) - 4) + 'px';
+    br.style.transform = `scaleY(${on ? FX.out3((t - 8.0) / 0.5) : 0})`;
+    bl.style.opacity = on ? FX.clamp((t - 8.4) / 0.3) * o : 0; bl.style.left = '64px'; bl.style.top = (Y(704) - 74) + 'px';
+    FX.soft('cardwrap', t, 9.9, 99, 0.7, 0.4, 22);
+  };
+  window.setT(0);
+</script></body></html>

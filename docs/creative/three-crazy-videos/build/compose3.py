@@ -13,6 +13,7 @@
 #                         "pulses": [[t, amount, frames], ..]?,  # scale punches at times inside the shot (a heartbeat)
 #                         "center": [cx, cy]?,          # what punch / pulses / kb zoom towards (output px, default 540,960)
 #                         "tile": n?, "tileflip": bool? # the shot repeated n x n, alternate tiles mirrored
+#                         "xf": 0.5?,                   # soft dissolve (seconds) from the previous shot instead of a hard cut
 #                         "image": "still.png", "dur": 0.5  # instead of file/ss/to: hold a still
 #                        }]}
 import json, os, shutil, subprocess, sys, tempfile
@@ -69,10 +70,40 @@ try:
                         "-vf", ",".join(vf), "-an", "-c:v", "libx264", "-crf", "12", "-preset", "medium",
                         "-pix_fmt", "yuv420p", "-r", str(fps), p], check=True)
         parts.append(p)
-    lst = f"{tmp}/list.txt"
-    open(lst, "w").write("".join(f"file '{p}'\n" for p in parts))
+    # Segments join with hard cuts unless a segment carries "xf": seconds of soft dissolve from the shot before it.
+    blocks = []                                   # [[xf, [parts]], ...]; parts inside a block are hard-cut together
+    for g, p in zip(S["segments"], parts):
+        if not blocks or g.get("xf"):
+            blocks.append([g.get("xf", 0), [p]])
+        else:
+            blocks[-1][1].append(p)
+    bfiles = []
+    for k, (xf, ps) in enumerate(blocks):
+        lst = f"{tmp}/list{k}.txt"
+        open(lst, "w").write("".join(f"file '{p}'\n" for p in ps))
+        bf = f"{tmp}/block{k}.mp4"
+        subprocess.run(["ffmpeg", "-v", "error", "-y", "-f", "concat", "-safe", "0", "-i", lst, "-c", "copy", bf], check=True)
+        bfiles.append(bf)
     body = f"{tmp}/body.mp4"
-    subprocess.run(["ffmpeg", "-v", "error", "-y", "-f", "concat", "-safe", "0", "-i", lst, "-c", "copy", body], check=True)
+    if len(bfiles) == 1:
+        body = bfiles[0]
+    else:
+        def frames(f):
+            return int(subprocess.run(["ffprobe", "-v", "error", "-count_frames", "-select_streams", "v:0", "-show_entries",
+                                       "stream=nb_read_frames", "-of", "csv=p=0", f], capture_output=True, text=True, check=True).stdout.strip())
+        cmdx, fcx, at, starts = ["ffmpeg", "-v", "error", "-y"], [], 0.0, [0.0]
+        for f in bfiles:
+            cmdx += ["-i", f]
+        at = frames(bfiles[0]) / fps
+        for k in range(1, len(bfiles)):
+            xf = blocks[k][0]
+            off = at - xf
+            starts.append(round(off, 3))
+            fcx.append(f"[{'0:v' if k == 1 else f'x{k - 1}'}][{k}:v]xfade=transition=fade:duration={xf}:offset={off:.4f}[x{k}]")
+            at = off + frames(bfiles[k]) / fps
+        subprocess.run(cmdx + ["-filter_complex", ";".join(fcx), "-map", f"[x{len(bfiles) - 1}]", "-r", str(fps), "-c:v", "libx264",
+                               "-crf", "10", "-preset", "medium", "-pix_fmt", "yuv420p", body], check=True)
+        print("shot starts (s):", starts, "length:", round(at, 3))
     cmd = ["ffmpeg", "-v", "error", "-y", "-i", body, "-framerate", str(fps), "-i", os.path.join(S["overlay"], "%04d.png")]
     fc = "[0:v][1:v]overlay=0:0:shortest=1,format=yuv420p[o]"
     maps = ["-map", "[o]"]

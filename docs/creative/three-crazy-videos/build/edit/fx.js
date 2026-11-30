@@ -44,5 +44,30 @@ const FX = (() => {
     ln.style.opacity = on ? 1 : 0; ln.style.transform = `scaleX(${on ? k : 0})`;
     lb.style.opacity = on ? clamp((t - a - dur * 0.6) / 0.1) : 0;
   }
-  return { E, clamp, out3, out5, back, show, flash, wipe, callout };
+  // Soft, word-by-word reveal for the slow films: each word drifts up out of a blur, a beat after the one before it.
+  // Give a < 0 to have the line already settled on frame 0.
+  function words(id, t, a, b, o = {}) {
+    const el = E(id); if (!el) return;
+    if (!el.dataset.split) {
+      const walk = n => { for (const c of [...n.childNodes]) {
+        if (c.nodeType === 3) { const f = document.createDocumentFragment();
+          c.nodeValue.split(/(\s+)/).forEach(w => { if (!w) return;
+            if (/^\s+$/.test(w)) f.appendChild(document.createTextNode(' '));
+            else { const sp = document.createElement('span'); sp.className = 'w'; sp.style.display = 'inline-block'; sp.textContent = w; f.appendChild(sp); } });
+          n.replaceChild(f, c); }
+        else if (c.nodeType === 1 && c.tagName !== 'BR') walk(c); } };
+      walk(el); el.dataset.split = 1;
+    }
+    const stag = o.stagger ?? 0.11, fin = o.fin ?? 0.55, fout = o.fout ?? 0.4, on = t >= a && t < b;
+    el.style.opacity = on ? 1 : 0; if (!on) return;
+    const out = clamp((b - t) / fout);
+    el.querySelectorAll('.w').forEach((w, i) => { const k = out3((t - a - i * stag) / fin);
+      w.style.opacity = k * out; w.style.transform = `translateY(${(1 - k) * 16}px)`; w.style.filter = k < 0.999 ? `blur(${(1 - k) * 7}px)` : 'none'; });
+  }
+  // Whole element fades and settles (cards, plaques, hairlines).
+  function soft(id, t, a, b, fin = 0.5, fout = 0.4, rise = 18) {
+    const el = E(id); if (!el) return; const on = t >= a && t < b; el.style.opacity = on ? out3((t - a) / fin) * clamp((b - t) / fout) : 0;
+    el.style.transform = on ? `translateY(${(1 - out3((t - a) / fin)) * rise}px)` : 'none';
+  }
+  return { E, clamp, out3, out5, back, show, flash, wipe, callout, words, soft };
 })();
