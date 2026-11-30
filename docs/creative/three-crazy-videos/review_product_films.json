@@ -1004,5 +1004,264 @@
    ],
    "overall": "Neither film is ready to ship; both need one more edit pass and neither needs regeneration. Film A scores 7/10 and film B 6/10.\n\n**Product truth** is the strong point in both.\n- **Hoops:** construction and counts match the listing in every shot, and gold hue and chroma measure within about 3 degrees and 5 units of the listing.\n- **Aqua Heart Drops:** construction and counts match, and the clear stones are neutral. The heart's hue is right, but in the stills it is 15-19 L* paler than the listing, and once the set turns blue the backdrop is bluer than the heart.\n\n**Requested fixes still open:**\n- **(5) Ghosted doubles:** not fixed in any of the five dissolves. Every one is still a long cross-dissolve between a wide and a macro framing. Cutting each to 6 frames fixes it.\n- **(7) Dust speck:** still on the white enamel in A's detail still.\n- **(3) Caption hold:** A's first two captions are fully on for 24 and about 22 frames, under the 30-frame bar. All of B's captions pass.\n- **(6) Heart as the bluest thing:** fails in B from 3.3 s on. The neutral clear stones and the clean bloom edge are confirmed.\n- **(4) Zoom glide:** no whole-pixel ticking anywhere; zooms move in 0.13-0.37 px steps. B's first half second still has runs of identical frames because the zoom is so slow, and B reads close to a slideshow: only 17% of it is live footage.\n- **(1) Caption clearance:** no caption overlaps the product, but B's caption 3 closes to about 14 px from the prongs and A's caption 3 sits 22-27 px from the post.\n\n**Confirmed in both:** seam lettering in A is intact, both price cards are single-tone with an intact logo and 2.88 s and 2.96 s fully on screen, and no caption fades through a dissolve.\n\n**AI/fake read:** A's only synthetic-looking moment is the hard-edged disc in the light sweep at 2.0-2.9 s. B's macro take looks real; its stills look like clean recolours of the listing photo. Both films open nearly static for about 1.75 s and end on a frozen plate of about 3.5 s.\n\nThe scratch folder is deleted and nothing in the repo was changed."
   }
+ ],
+ "round4_crazy_edit_first_cut": [
+  {
+   "films": [
+    {
+     "film": "A. Monochrome Enamel Hoops (pA_final.mp4, 13.1 s)",
+     "score": 8.5,
+     "ship": true,
+     "verdict": "Ship. Nothing in it looks AI-made and the product is true to the listing in every shot. One moment looks composited (the light sweep on \"Both.\"); fix it if a re-export happens anyway, it is the gap between 8.5 and 9.5. Checked: one black and one white stripe between three gold rails, ribbed gold inside, post up-right, in every shot. All 58 mosaic half-tiles (8 + 18 + 32) are un-mirrored: correlation with the un-flipped hoop is 0.57 or higher, with the flipped hoop 0.32 or lower, and the swap pattern alternates correctly in all three grids. Panels are colour-matched to the set (black 18,16,17 vs 17,17,17; white 215,213,214 vs 213,213,213) and no hoop is clipped (16 px and 33 px clear of the panel edges). Flashing peaks at 2.4 hard changes per second (mosaic), under the limit of three.",
+     "keep": [
+      "The Black? / White? / Both. three-beat with colour-matched panels and the split-colour caption on the seam",
+      "The three macro shots at 3.0-6.25 s: they read as real photography (micro-scratches on the gold, natural depth of field) and match the listing",
+      "Chequered floor cutting into the chequered mosaic: this is what stops the mosaic reading as an app template",
+      "The halves-swap in the mosaic with no mirrored hoop",
+      "The stripe wipe in the hoop's own order (gold, black, gold, white, gold), 0.58 s each time",
+      "Price card layout and wording",
+      "Pace: shots of 0.8 to 2.1 s, mosaic steps of 0.42 s"
+     ],
+     "issues": [
+      {
+       "t": "1.7-2.6 s (\"Both.\")",
+       "severity": "major",
+       "what": "Impossible light. The sweep lifts the black backdrop behind the left hoop from luma 19 to 188 and back, while the hoop's black enamel stays at 58-60 throughout and the floor does not change. It also lifts the black plate's noise into silver speckle, so the backdrop briefly looks like glitter foil. This is the only place in the film that looks composited.",
+       "edit_fixable": true,
+       "fix": "Either delete the sweep and keep the zoom pulse, or: cut the overlay to about 35-40% so the backdrop peaks at luma 90 or less, blur or denoise the overlay so no speckle shows, and add a matching glint on the hoops (a soft 40-60 px diagonal highlight masked to the rails and enamel, screen blend at 15-25%, travelling left to right over the same 0.9 s)."
+      },
+      {
+       "t": "8.35-9.6 s (mosaic) and 0-0.8 s",
+       "severity": "minor",
+       "what": "Tight clearances. In the 4x4 grid the first hoop of rows 2 and 4 and the last hoop of rows 1 and 3 sit 3-5 px from the frame edge, and hoops touch the tile seams, so spacing looks uneven and a phone's rounded corners may clip them. In \"Black?\" the hoop's tail is 16 px from the panel edge.",
+       "edit_fixable": true,
+       "fix": "Scale each half-tile's picture to about 90% around its hoop before tiling so every hoop has at least 12 px clearance at 4x4; keep the swap and keep every hoop un-mirrored. In \"Black?\" move the panel edge 20-24 px to the right."
+      },
+      {
+       "t": "2.75-3.3 s and 9.4-9.9 s (stripe wipe)",
+       "severity": "minor",
+       "what": "The gold bars are a flat mustard (208,170,73) next to photoreal gold, which is the one slightly cheap-graphic note in the wipe.",
+       "edit_fixable": true,
+       "fix": "Give the gold bars a vertical metallic gradient (about #B8892E to #E9CF86 to #C79A3B) with a thin highlight line, or fill them from a blurred sample of the gold rail in the 3.0-4.0 s macro. Keep timing and bar order."
+      },
+      {
+       "t": "0.8-1.6 s (\"White?\")",
+       "severity": "minor",
+       "what": "The white set and panel measure 213-215, so \"White?\" sits on light grey.",
+       "edit_fixable": true,
+       "fix": "Raise the white point on the white plate and its panel together to about 238-242; check the white enamel does not clip."
+      }
+     ]
+    },
+    {
+     "film": "B. Aqua Heart Drops (pB_final.mp4, 11.2 s)",
+     "score": 7.5,
+     "ship": false,
+     "verdict": "Do not ship yet; one edit pass away, no new footage needed. The product is true: the pack shot is the listing composition recoloured (round stones on the outer edge, baguettes on the inner wall, heart point down, post), nothing is mirrored in any of the 4 + 9 + 16 tiles, and nothing warps. Heart colour is on target wherever it is coloured: hue 205-210 against the listing's 208-209; opening hearts 152,171,190 against the listing's 153,172,189 (difference about 1.5); macro 110,138,162 against the listing macro 121,142,163 (about 3); price card 121,150,176 against the listing 126,147,167 (about 4). Two things hold it back: the opening hearts are mostly grey under a caption saying they are blue, and the heart-shaped wipe reads as a stock transition. Flashing is well under three per second.",
+     "keep": [
+      "The listing-true pack shot on the block, used for the opening, the mosaic and the price card",
+      "The grey-to-blue flood and the two-line caption \"Only the hearts are blue, / until everything is.\"",
+      "The heart macro with four heartbeat pulses and \"Heart-cut. / Pale blue.\" landing on the first two",
+      "The arc macro at 5.0-6.3 s: photographic, correct prong settings",
+      "Price card layout and wording",
+      "The heart stone's hue throughout"
+     ],
+     "issues": [
+      {
+       "t": "0-0.9 s (opening)",
+       "severity": "major",
+       "what": "The hook under-delivers on its own line. Only 26% of each heart's silhouette is blue (listing 41% by the same measure, 91% after the flood); the lower-left of each stone is neutral grey (179,180,181), so the hearts look half clear and the blue barely shows against the grey set.",
+       "edit_fixable": true,
+       "fix": "Redraw the selective-colour matte as the full heart silhouette inside the prongs on both stones, feather 3-4 px, and inside it tint the clear window toward the listing blue (hue 208-210, saturation 0.15-0.25) so at least 40% of the silhouette reads blue with a median near 153,172,189. Do not go past saturation 0.25."
+      },
+      {
+       "t": "2.9-3.3 s and 7.45-7.8 s (heart wipe)",
+       "severity": "major",
+       "what": "Reads as an app template. A clean vector heart on a flat blue (63,116,168) that appears nowhere else in the film (set blue is 135,170,198); it closes on the frame centre (540,1142), not on a stone, and it is used twice in 11 seconds.",
+       "edit_fixable": true,
+       "fix": "Use it once, at 3.0 s. Trace the heart shape from the actual stone in the pack plate; close onto the left stone (about x 370, y 1255) and open from the macro's stone (about x 780, y 1480); fill with a blurred copy of the set plate or the caption navy instead of the flat blue. Go to the price card at 7.55 s with a hard cut or a short colour flood."
+      },
+      {
+       "t": "6.3-7.55 s (mosaic)",
+       "severity": "minor",
+       "what": "Plain multiply grid of identical tiles. Each tile carries its own background gradient, so seams show as a faint grid; it has no idea behind it, unlike film A's chequer.",
+       "edit_fixable": true,
+       "fix": "Alternate tiles between the grey-with-blue-hearts plate and the all-blue plate, chequer style, and finish the 4x4 all blue; this repeats the film's own idea. At minimum flatten the background gradient per tile so no seams show."
+      },
+      {
+       "t": "3.0-5.0 s and 7.8-11.1 s (macro and price card)",
+       "severity": "minor",
+       "what": "The stone is slightly more saturated than the listing (0.31-0.32 against 0.22-0.23) and on the price card it nearly matches the block behind it (121,150,176 against 128,157,182), so the hero stone does not separate.",
+       "edit_fixable": true,
+       "fix": "Mask the hearts, pull saturation down about 20% and lift luminance about 8%; or darken the block 6-8% in a soft vignette behind the hearts. Keep the hue at 207-210."
+      },
+      {
+       "t": "0.9-1.9 s (blue flood)",
+       "severity": "minor",
+       "what": "The flood spreads as a very soft cloud, which looks slightly airbrushed in the middle frames (1.2-1.4 s).",
+       "edit_fixable": true,
+       "fix": "Tighten the feather on the radial matte to about 60 px, or drive the spread with a luminance matte so it crosses the block face first and the wall second. Optional."
+      }
+     ]
+    }
+   ],
+   "overall": "Neither film looks AI-made: no warping, no pasted-on product, and the piece matches the listing in every shot and every mosaic tile of both films. Film A can ship; its one composited-looking moment is the light sweep on \"Both.\", worth fixing in the edit. Film B needs one more edit pass before shipping: colour the whole heart in the opening, and rework the heart wipe so it stops reading as a stock transition. Every fix is edit-only. Severity scale used: blocker = cannot ship; major = visible to a critical owner, fix in this pass; minor = polish. Judged from all frames (every frame extracted, contact sheets at every third frame, full-size views at cuts and wipes) plus pixel measurements; not watched as playback, so motion was assessed from frame differences. Scratch folder deleted; nothing in the repo was changed."
+  },
+  {
+   "films": [
+    {
+     "film": "A. Monochrome Enamel Hoops (/home/user/naira-scroll/docs/creative/three-crazy-videos/build/edit/pA_final.mp4)",
+     "score": 7.5,
+     "ship": true,
+     "verdict": "Ship. This is the edit the owner liked at a calmer pace: 11 cuts in 13.1 s, body shots 0.8 to 1.4 s, every effect coded to the piece, captions in clean English, nothing that reads as AI. No blockers. Three majors hold it at 7.5: the card small print is too small for a phone, two plaques sit on the hoop, and the first 1.6 s is two frozen frames. All three are edit-only, so take them in the same re-render as film B. House rules pass: no exclamation marks, no banned words, metal only as gold tone, one price, no care claims. All text is inside y 274-686 and at least 120 px from the sides. Card is fully on screen 3.1 s (75 frames).",
+     "keep": [
+      "Three-beat hook Black? / White? / Both. at 0.8 s per beat, with Both. split bone and ink exactly on the set seam plus flash, zoom pulse and light sweep at 1.6 s",
+      "Stripe wipe in the hoop's own band (gold, black, gold, bone, gold) at 3.0 and 9.6 s",
+      "The idea of three plaques in the piece's three colours, and the line 'With a crisp white shirt, or all black.' (43 frames, clear of the product by about 215 px)",
+      "Halves-swapped mosaic that reads as a chequerboard; every hoop opens the same way, none mirrored",
+      "Price card hierarchy (name, Rs 999 at 94 px, offer, COD) and its 3.1 s hold; card clears the hoop post by about 70 px",
+      "Product truth: one black and one white stripe between gold rails, post visible, same order in every shot; macros look like real macro photography"
+     ],
+     "issues": [
+      {
+       "t": "9.8-13.1 s",
+       "severity": "major",
+       "what": "Price card small print is too small for a phone. 'GOLD TONE · ONE PAIR · ABOUT 20 MM' is 24 px, 'CASH ON DELIVERY' 25 px, 'CODE BUY3 · 20% OFF ON 3' 31 px. Cap height of the 24-25 px lines is about 17 px, roughly 1 mm on a 6 inch screen. COD and the offer are the conversion lines for India.",
+       "edit_fixable": true,
+       "fix": "In pA4_overlay.html set #card .sub to 30px (letter-spacing .18em), .offer to 40px, .cod to 33px (letter-spacing .22em); widen #card to left:90px width:900px. Card grows about 40 px taller and still clears the post (card bottom about 726, post tip about 756); if tight, drop the logo to 38 px."
+      },
+      {
+       "t": "3.3-4.0 s and 4.08-5.0 s",
+       "severity": "major",
+       "what": "The 'Black enamel' and 'White enamel' plaques sit directly on the hoop (x 337-742, y 286-398 over the enamel band and both rails). The black plaque on black enamel hides the highlight of the feature it names. 'Gold-tone rails' is fine: about 46 px clear of the hoop.",
+       "edit_fixable": true,
+       "fix": "Re-frame the two macro stills about 18% wider and lower so the top 430 px is set, not hoop, and keep the plaques at top:286. If that costs sharpness, dock each plaque on set: bottom-left over the floor at about x 60-420, y 1140-1250, text 58 px."
+      },
+      {
+       "t": "0-1.6 s",
+       "severity": "major",
+       "what": "The hook is two frozen frames. Measured motion between frames 5 and 17 is 0.23 and between 25 and 37 is 0.18 on a 0-255 scale, i.e. grain only. Frame 0 is also dark (mean luma 35) with the right half a flat panel and the hoop at about 35% of frame width. The flip at 0.8 s is strong, but nothing moves before it.",
+       "edit_fixable": true,
+       "fix": "In pA4_spec.json segment 1 change pulses to [[0.0,0.05,6],[0.8,0.05,6],[1.6,0.06,6]]. The pulse centre x 543 is on the seam, so the panels stay aligned. Optionally add a 3% push over 0-1.6 s and re-measure SEAM."
+      },
+      {
+       "t": "3.12-4.0 s and 4.08-5.0 s",
+       "severity": "minor",
+       "what": "Two-word labels are short. 'Black enamel' is 21 frames, of which only 16 are clean (frames 80-95); the first 5 are behind the exiting wipe. 'White enamel' is 22 frames. Both are under 24. The others pass: Black? 20, White? 19, Both. 29, Gold-tone rails 28.",
+       "edit_fixable": true,
+       "fix": "Make detail shots 2 and 3 1.25 s and 1.15 s and take the 0.4 s from the floor shot (2.1 to 1.7 s; the tag still gets about 35 frames). Start l1 at 3.33 when the last bar has left."
+      },
+      {
+       "t": "9.18-9.6 s",
+       "severity": "minor",
+       "what": "The 4x4 mosaic, the peak of the multiply effect, is clean for only 3 frames (221-223). The wipe starts dropping at frame 224 and fully covers by 228.",
+       "edit_fixable": true,
+       "fix": "Re-cut the mosaic to 8.25 / 8.67 / 9.08 / 9.6 so the 4x4 runs from frame 218 and gets 6 clean frames before the first bar."
+      },
+      {
+       "t": "0-1.6 s",
+       "severity": "minor",
+       "what": "The panels do not match the set, so each reads as a flat box. Black panel is RGB 18,16,17 against a floor of 34-40 beside it; white panel is 215,213,214 against a warmer 207,204,201. The hoop and its reflection also sit about 12 px from the panel edge.",
+       "edit_fixable": true,
+       "fix": "Fill each panel with a vertical gradient sampled from the picture column next to the seam, or add a 2 px gold hairline on the seam for 0-1.6 s so the split looks designed."
+      },
+      {
+       "t": "3.3-5.0 s",
+       "severity": "minor",
+       "what": "Detail stills 1 and 2 are frozen after the 5-frame punch (0.02-0.1 frame-to-frame motion) and read as a slideshow. White enamel is lilac in the black-enamel macro (229,228,242) against neutral in the hero (214,210,208).",
+       "edit_fixable": true,
+       "fix": "Add kb [1.0,1.035] to segments 2 and 3 after the punch. Drop bb=1.06 to 1.0 on segment 2 and to 1.02 on segment 3."
+      },
+      {
+       "t": "6.25-8.35 s",
+       "severity": "minor",
+       "what": "The floor shot is the slowest beat at 2.1 s on a still with a slow push, and the most rendered-looking frame in the film. It passes, but it is where the energy dips.",
+       "edit_fixable": true,
+       "fix": "Trim to 1.7 s as above and add one 4% pulse when the tag lands at 6.45 s."
+      },
+      {
+       "t": "9.8-13.1 s",
+       "severity": "minor",
+       "what": "The card says 'ABOUT 20 MM' with no dimension word (film B says 'LONG'). The end hold is 3.5 s with only a 3% drift.",
+       "edit_fixable": true,
+       "fix": "Change to 'ABOUT 20 MM TALL'. Optionally repeat the 1.6 s light sweep once at about 11.0 s."
+      }
+     ]
+    },
+    {
+     "film": "B. Aqua Heart Drops (/home/user/naira-scroll/docs/creative/three-crazy-videos/build/edit/pB_final.mp4)",
+     "score": 6.5,
+     "ship": false,
+     "verdict": "Do not ship yet. No blocker, and it is three edit-only fixes away. The middle 4.5 s is lively and the captions are the most elegant of the two films, but the hook does not show what it says: the hearts are 6% saturated on a flat grey frame, so 'Only the hearts are blue,' is barely true at phone size. 'Pale blue.' runs into the top stone's prongs on the last two heartbeats, which looks like a mistake. The card small print is 22 px. Pace leans slow: the 3.0 s opener plus the 3.6 s card are 59% of the runtime, so the owner may say 'slow' again. House rules pass (no exclamation marks, no banned words, silver tone, cubic zirconia, one price). All text is inside y 272-636; the tightest side margin is 71 px. Card is fully on screen 3.1 s (74 frames). Does not look AI-made.",
+     "keep": [
+      "The line pair 'Only the hearts are blue,' / 'until everything is.' in Cormorant italic",
+      "The blue bloom spreading out from the hearts, 0.9-1.9 s",
+      "Heart-shaped iris wipe at 3.0 and 7.55 s",
+      "Heartbeat double pulse on the heart macro with the words landing on the beats (the idea; fix the collision)",
+      "Macro and arc stills: prongs, facets and baguettes look like real macro photography and match the listing",
+      "Card layout and price size; card clears the earrings by about 54 px"
+     ],
+     "issues": [
+      {
+       "t": "0-0.9 s (frame 0)",
+       "severity": "major",
+       "what": "The hook premise is not visible. In the grey phase the hearts measure RGB 170,175,181, saturation 0.06, against the grey block 186,186,186. Frame 0 is very flat (luma std 23.7 against 46.9 for film A) and nothing happens until the bloom at 0.9 s except a 2% per second drift. Weakest thumb-stop of the two films.",
+       "edit_fixable": true,
+       "fix": "Re-render the flood take with the heart mask left at full colour from frame 0 (at least the 0.26 saturation they have in the blue phase; 0.32-0.35 is still pale blue). Darken the grey grade so the set sits near 45% luma. Start the bloom at 0.6 s. Add a double heartbeat on the hearts at 0.2 and 0.5 s (4% and 3%, 6 frames)."
+      },
+      {
+       "t": "3.6-4.8 s (frames 88-89, 104-108, 111-115)",
+       "severity": "major",
+       "what": "'Pale blue.' (baseline about y 447) collides with the product. At rest it is only about 25 px above the top stone's prongs. On the 3.6 s pulse it nearly touches; on the 4.3 and 4.6 s pulses the stone rises about 70 px and the prongs sit behind the letters 'e b'.",
+       "edit_fixable": true,
+       "fix": "In pB4_overlay.html use one line slot, one word per beat pair: h1 'Heart-cut.' at top:270 from 3.3 to 4.28 (kicks at 3.3 and 3.6); h2 'Pale blue.' at the same top:270 from 4.3 to 4.95 (kicks at 4.3 and 4.6). That is 24 and 16 frames, and the slot bottom at about 347 stays 60 px clear at pulse peak."
+      },
+      {
+       "t": "7.8-11.1 s",
+       "severity": "major",
+       "what": "Price card small print is too small for a phone: 'SILVER TONE · ONE PAIR · ABOUT 29 MM LONG' 22 px, 'CASH ON DELIVERY' 22 px, 'CODE BUY3 · 20% OFF ON 3' 28 px. Smaller than film A's.",
+       "edit_fixable": true,
+       "fix": "Set #card .sub to 28px (letter-spacing .14em), .offer to 38px, .cod to 32px (letter-spacing .22em), .amt to 90px; card left:90px width:900px. Then shift the picture down about 30 px or cap the card at y 660 so it still clears the earring tops at about 690."
+      },
+      {
+       "t": "0-3.0 s and 7.55-11.1 s",
+       "severity": "minor",
+       "what": "Pace leans slow at the ends. The opener is one shot for 3.0 s and the card hold is 3.6 s (32% of the film) with a 3% drift.",
+       "edit_fixable": true,
+       "fix": "With the bloom at 0.6 s, run c1 0-1.05, c2 1.35-2.45, iris at 2.5 s. Trim the card segment to 3.1 s (total about 10.1 s) and add one soft double heartbeat on the hearts at about 8.5 and 8.8 s under the card."
+      },
+      {
+       "t": "5.1-6.3 s",
+       "severity": "minor",
+       "what": "'Clear cubic zirconia.' is the smallest caption in either film: 72 px thin italic, 52 px tall overall, about 28 px x-height. The arc shot under it is frozen for 25 frames after the punch (0.02-0.08 motion).",
+       "edit_fixable": true,
+       "fix": "Set c4 to 90px (about 650 px wide at left:70, still 88 px clear of the top stone). Add kb [1.0,1.05] along the arc to segment 3."
+      },
+      {
+       "t": "1.83-2.83 s",
+       "severity": "minor",
+       "what": "'until everything is.' is exactly 24 frames, of which 3 are pop-in, so 21 settled. It sits on the floor of the sentence rule. The other lines pass: Only the hearts are blue, 30 frames (26 at full), Heart-cut. 39, Pale blue. 32, Clear cubic zirconia. 29.",
+       "edit_fixable": true,
+       "fix": "Give it 27 frames or more: start at 1.7 s in the current cut, or use the 1.35-2.45 timing above."
+      },
+      {
+       "t": "6.3-7.55 s",
+       "severity": "minor",
+       "what": "The mosaic is a plain repeat of one picture, the least 'crazy' effect in either film, and the 4x4 is clean for only 5 frames (172-176) before the iris closes.",
+       "edit_fixable": true,
+       "fix": "Alternate tiles between the grey grade and the blue grade (the film's own idea, as film A swaps halves). Cut 10 / 9 / 12 frames so the 4x4 gets 7 clean frames."
+      },
+      {
+       "t": "1.9 s onward",
+       "severity": "minor",
+       "what": "On the all-blue set the hearts (saturation 0.26) are less blue than the block (0.30), so the hero stone looks nearly clear, most of all under the card.",
+       "edit_fixable": true,
+       "fix": "Lower the set saturation 10-15% or lift the heart mask to about 0.33 in the blue phase, keeping it pale."
+      }
+     ]
+    }
+   ],
+   "overall": "Film A ships at 7.5; film B does not yet, at 6.5. Neither has a blocker, neither looks AI-made, and every issue is fixable in the edit with no new generation.\n\n**Pace.** A is in the wanted middle: body shots 0.8 to 1.4 s, one 2.1 s lull on the floor shot, and a hook that is two frozen frames. B is lively from 3.0 to 7.55 s but spends 59% of its runtime in the 3.0 s opener and the 3.6 s card, so it risks \"slow\" again.\n\n**Frame 0.** A stops the thumb reasonably well: gold on black with a one-word question, then a hard flip at 0.8 s. B does not: a flat grey frame where the hearts are only 6% saturated, so the line on screen is barely true.\n\n**Captions.** All are elegant English and pass the house rules. All text sits inside y 270-1250 and at least 60 px from the sides. Both price cards are fully on screen 3.1 s. Short ones: A's \"Black enamel\" (16 clean frames) and \"White enamel\" (22); B's \"until everything is.\" sits exactly on 24.\n\n**Text on product.** A's two enamel plaques sit on the hoop by design. B's \"Pale blue.\" runs into the prongs on the 4.3 and 4.6 s pulses, which is unintended.\n\n**Shared major.** The card small print is 22-25 px in both films; raise it to 28-40 px.\n\nThree changes that would most improve each film:\n\nA:\n1. Put motion into the first 1.6 s with pulses at 0.0 and 0.8 s centred on the seam.\n2. Enlarge the card small print and add \"TALL\".\n3. Get the two enamel plaques off the hoop and give them 24 clean frames by taking 0.4 s from the floor shot; let the 4x4 mosaic hold 6 frames before the wipe.\n\nB:\n1. Rebuild the hook: hearts at full blue from frame 0, a darker grey, bloom from 0.6 s, a double heartbeat at 0.2 and 0.5 s.\n2. Show \"Heart-cut.\" then \"Pale blue.\" one at a time in a single line slot so nothing touches the stone.\n3. Enlarge the card small print, trim the opener to 2.5 s and the card to 3.1 s, and alternate grey and blue tiles in the mosaic.\n\nNot checked: the prices against the live store, and playback on a real phone (judged from frames; the films are silent). I read the specs and overlays at /home/user/naira-scroll/docs/creative/three-crazy-videos/build/edit/ (pA4_spec.json, pA4_overlay.html, pB4_spec.json, pB4_overlay.html) for timings only. Nothing in the repo was edited, and the scratch folder /tmp/claude-0/verify_crazy_adcraft is deleted."
+  }
  ]
 }

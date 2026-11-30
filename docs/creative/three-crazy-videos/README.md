@@ -24,8 +24,8 @@ to the piece, then for those to be elegant, classic, slower and captioned in Eng
 
 | Film | Piece | Finished film | Length |
 |---|---|---|---|
-| BLACK? WHITE? BOTH. | Monochrome Enamel Hoops, ₹999 | `build/edit/pA_final.mp4` | 13.1 s |
-| ONLY THE HEARTS ARE BLUE | Aqua Heart Drops, ₹1,299 | `build/edit/pB_final.mp4` | 11.2 s |
+| BLACK? WHITE? BOTH. | Monochrome Enamel Hoops, ₹999 | `build/edit/pA_final.mp4` | 13.3 s |
+| ONLY THE HEARTS ARE BLUE | Aqua Heart Drops, ₹1,299 | `build/edit/pB_final.mp4` | 10.2 s |
 
 Review page: https://claude.ai/artifact/MnTQNFxmec6CFTqQW3scFP (private to the owner).
 
@@ -35,9 +35,14 @@ Review page: https://claude.ai/artifact/MnTQNFxmec6CFTqQW3scFP (private to the o
   of the hoop's own stripes, three detail punch-ins with plaques (Black enamel / White enamel / Gold-tone rails), the
   chequered floor ("With a crisp white shirt, or all black."), a 2x2 / 3x3 / 4x4 mosaic whose alternate tiles swap
   halves (no mirrored hoop), price card.
-- Aqua: grey set with only the hearts in colour and a blue bloom ("Only the hearts are blue, / until everything is."),
-  a heart-shaped wipe, zoom pulses on the stone with "Heart-cut." and "Pale blue." landing on the beats, the arc detail
-  ("Clear cubic zirconia."), the pair multiplied 2x2 / 3x3 / 4x4, price card. Every line is backed by the listing.
+- Aqua: deep grey set with only the hearts in colour, two heartbeats and a blue bloom ("Only the hearts are blue, /
+  until everything is."), one heart-shaped wipe out of the stone, zoom pulses on the macro with "Heart-cut." then
+  "Pale blue." in one slot, the arc detail ("Clear cubic zirconia."), a chequer mosaic of the grey and blue plates
+  ending all blue, price card. Every line is backed by the listing.
+- Round 4 review, on the first crazy-edit cut: hoops 7.5 to 8.5 (ship), aqua 6.5 to 7.5 (not yet). Its fixes are in
+  the finals: the composited-looking light sweep is gone (hook is the sharp still with zoom pulses), plaques moved off
+  the hoop, larger card small print, hearts fully blue in the grey opening (mask taken from the ungraded still), heart
+  wipe used once and anchored on the stones, a caption that hit the stones on the heartbeat moved to one slot.
 - Build: `build/edit/pA4_overlay.html` + `pA4_spec.json` (+ `pA4_seam.js`, the measured seam of the set), and
   `pB4_overlay.html` + `pB4_spec.json`, cut with `build/compose3.py` (24 fps; zoompan punches, pulses and slow zooms
   about a stated centre; mosaic; fine grain; `body` pass for measuring the picture before type is drawn).
@@ -51,7 +56,7 @@ Review page: https://claude.ai/artifact/MnTQNFxmec6CFTqQW3scFP (private to the o
   Round 3 on the next cut: hoops 7 to 7.5, aqua 6 to 6.5; no fidelity fault in any round. Every edit fix they
   asked for is in the finals: type cut by the seam, split price card, stepped zooms, long dissolves that doubled the
   piece (now 6-frame soft cuts or hard cuts), captions too brief, dust on the enamel, a heart paler than its set.
-  Those reviews were of the slow cuts; the crazy-edit finals carry their fixes but have not been scored.
+  Rounds 1 to 3 were of earlier cuts; the crazy-edit finals carry round 4's fixes and have not been re-scored.
 - Credits: 42 (6 stills at 2, 6 Kling O3 takes at 5; `mode: "pro"`, `sound: "off"`, 4 s). Balance 215.31. The slow
   recuts cost nothing.
 

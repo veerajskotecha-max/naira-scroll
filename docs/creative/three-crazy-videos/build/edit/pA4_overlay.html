@@ -3,7 +3,7 @@
 <style>
   /* The crazy edit at a calmer pace. Everything is coded to the piece: ink black, enamel white and the gold of its
      rails. Sentences are Cormorant Garamond italic; card data is Jost capitals. */
-  :root{--ink:#131112;--wht:#D8D6D8;--bone:#F4F0E8;--gold:#D2A94A}
+  :root{--ink:#131112;--wht:#D8D6D8;--bone:#F4F0E8;--gold:#D2A94A;--goldbar:linear-gradient(180deg,#B8892E 0%,#E9CF86 42%,#D9B45A 55%,#C79A3B 100%)}
   html,body{margin:0;width:1080px;height:1920px;overflow:hidden;background:transparent}
   body{position:relative;font-family:"Jost",sans-serif;-webkit-font-smoothing:antialiased}
   .it{font-family:"Cormorant Garamond",serif;font-style:italic;font-weight:500;line-height:1.04;letter-spacing:.005em;white-space:nowrap}
@@ -17,44 +17,45 @@
             outline:1.5px solid var(--gold);outline-offset:-10px;box-shadow:0 10px 28px rgba(0,0,0,.22)}
   /* stripe wipe: the hoop's own band, gold | black | gold | white | gold, dropped across the frame */
   .bar{position:absolute;top:0;height:1920px;transform:translateY(-1930px)}
-  #card{position:absolute;left:120px;top:272px;width:840px;box-sizing:border-box;padding:26px 30px 24px;text-align:center;opacity:0;
+  #card{position:absolute;left:90px;top:270px;width:900px;box-sizing:border-box;padding:22px 30px 22px;text-align:center;opacity:0;
         background:var(--bone);color:var(--ink);outline:1.5px solid var(--gold);outline-offset:-10px;box-shadow:0 10px 28px rgba(0,0,0,.22)}
-  #card img{height:44px;display:block;margin:0 auto 4px}
+  #card img{height:38px;display:block;margin:0 auto 4px}
   #card .name{font-size:66px;line-height:1.05}
-  #card .sub{font-weight:400;font-size:24px;letter-spacing:.26em;text-transform:uppercase;margin:8px 0 12px;white-space:nowrap}
+  #card .sub{font-weight:400;font-size:30px;letter-spacing:.18em;text-transform:uppercase;margin:8px 0 12px;white-space:nowrap}
   #card .rule{height:1.5px;background:var(--gold);width:200px;margin:0 auto 8px}
   #card .amt{font-weight:500;font-size:94px;line-height:1;letter-spacing:-.01em;font-variant-numeric:lining-nums;margin-bottom:8px}
   #card .amt .r{font-weight:400;font-size:.78em;margin-right:.04em}
-  #card .offer{font-weight:500;font-size:31px;letter-spacing:.14em;text-transform:uppercase;line-height:1.2;white-space:nowrap}
-  #card .cod{font-weight:400;font-size:25px;letter-spacing:.3em;text-transform:uppercase;margin-top:6px;white-space:nowrap}
+  #card .offer{font-weight:500;font-size:40px;letter-spacing:.1em;text-transform:uppercase;line-height:1.2;white-space:nowrap}
+  #card .cod{font-weight:400;font-size:33px;letter-spacing:.22em;text-transform:uppercase;margin-top:6px;white-space:nowrap}
 </style></head><body>
 <!-- hook: the set goes all black, then all white, then both -->
-<div class="full" id="pk" style="left:541px;background:var(--ink)"></div>
-<div class="full" id="pw" style="right:532px;background:var(--wht)"></div>
+<div class="full" id="pk" style="left:541px;background:#1B1618"></div>
+<div class="full" id="pw" style="right:537px;background:#F5F5F5"></div>
+<div class="full" id="hl" style="left:540px;right:537px;background:linear-gradient(180deg,#B8892E,#E9CF86 45%,#C79A3B)"></div>
 <div class="it mid" id="w1" style="top:290px;font-size:200px;color:var(--bone)">Black?</div>
 <div class="it mid" id="w2" style="top:290px;font-size:200px;color:var(--ink)">White?</div>
 <div class="L" id="bL"><div class="it mid" id="w3a" style="top:278px;font-size:216px">Both.</div></div>
 <div class="R" id="bR"><div class="it mid" id="w3b" style="top:278px;font-size:216px">Both.</div></div>
 <!-- details -->
-<div class="it mid lab" id="l1" style="top:286px"><span style="background:var(--ink);color:var(--bone)">Black enamel</span></div>
-<div class="it mid lab" id="l2" style="top:286px"><span style="background:var(--bone);color:var(--ink)">White enamel</span></div>
+<div class="it mid lab" id="l1" style="top:600px;left:64px;right:auto;text-align:left"><span style="background:var(--ink);color:var(--bone)">Black enamel</span></div>
+<div class="it mid lab" id="l2" style="top:286px;left:48px;right:auto;text-align:left"><span style="background:var(--bone);color:var(--ink)">White enamel</span></div>
 <div class="it mid lab" id="l3" style="top:286px"><span style="background:var(--gold);color:var(--ink);outline-color:var(--ink)">Gold-tone rails</span></div>
 <div class="it mid" id="tag" style="top:286px"><span>With a crisp white shirt,<br>or all black.</span></div>
 <div class="full" id="fl" style="background:#fff"></div>
 <div id="bars" style="position:absolute;inset:0;overflow:hidden">
-  <div class="bar" style="left:0;width:140px;background:var(--gold)"></div><div class="bar" style="left:140px;width:330px;background:var(--ink)"></div>
-  <div class="bar" style="left:470px;width:140px;background:var(--gold)"></div><div class="bar" style="left:610px;width:330px;background:var(--bone)"></div>
-  <div class="bar" style="left:940px;width:140px;background:var(--gold)"></div></div>
+  <div class="bar" style="left:0;width:140px;background:var(--goldbar)"></div><div class="bar" style="left:140px;width:330px;background:var(--ink)"></div>
+  <div class="bar" style="left:470px;width:140px;background:var(--goldbar)"></div><div class="bar" style="left:610px;width:330px;background:var(--bone)"></div>
+  <div class="bar" style="left:940px;width:140px;background:var(--goldbar)"></div></div>
 <div id="card"><img src="logo_ink.png" alt="">
-  <div class="name it">Monochrome Enamel Hoops</div><div class="sub">Gold tone · one pair · about 20 mm</div><div class="rule"></div>
+  <div class="name it">Monochrome Enamel Hoops</div><div class="sub">Gold tone · one pair · about 20 mm tall</div><div class="rule"></div>
   <div class="amt"><span class="r">₹</span>999</div>
   <div class="offer">Code BUY3 · 20% off on 3</div><div class="cod">Cash on delivery</div></div>
 <script src="fx.js"></script>
 <script src="pA4_seam.js"></script>
 <script>
-  // cuts (s): 0 black | 0.8 white | 1.6 both | 3.0 black enamel | 4.0 white enamel | 5.0 rails | 6.25 floor |
-  //           8.35 mosaic 2x2 | 8.77 3x3 | 9.18 4x4 | 9.6 price card | 13.1 end
-  const WIPES = [3.0, 9.6], bars = [...document.querySelectorAll('.bar')];
+  // cuts (s): 0 black | 0.8 white | 1.6 both | 3.0 black enamel | 4.25 white enamel | 5.4 rails | 6.65 floor |
+  //           8.35 mosaic 2x2 | 8.77 3x3 | 9.18 4x4 | 9.77 price card | 13.27 end
+  const WIPES = [3.0, 9.7667], bars = [...document.querySelectorAll('.bar')];
   function wipe(t) {                     // each bar drops in a frame after the last, all closed on the cut, then drops out
     bars.forEach((b, i) => { let y = -1930;
       for (const c of WIPES) { const a = c - (7 - i) / 24, o = c + (1 + i) / 24;
@@ -67,16 +68,17 @@
     FX.E('bL').style.setProperty('--seam', sx); FX.E('bR').style.setProperty('--seam', sx);
     FX.E('pk').style.opacity = t < 0.8 ? 1 : 0;
     FX.E('pw').style.opacity = t >= 0.8 && t < 1.6 ? 1 : 0;
+    FX.E('hl').style.opacity = t < 1.6 ? 1 : 0;
     FX.show('w1', t, 0, 0.8, 'cut');
     FX.show('w2', t, 0.8, 1.6, 'pop', 0.14);
     FX.show('w3a', t, 1.6, 2.8, 'pop', 0.16); FX.show('w3b', t, 1.6, 2.8, 'pop', 0.16);
-    FX.show('l1', t, 3.12, 4.0, 'up', 0.16);
-    FX.show('l2', t, 4.08, 5.0, 'up', 0.16);
-    FX.show('l3', t, 5.08, 6.25, 'up', 0.16);
-    FX.soft('tag', t, 6.45, 8.3, 0.25, 0.2, 14);
+    FX.show('l1', t, 3.33, 4.25, 'up', 0.16);
+    FX.show('l2', t, 4.33, 5.4, 'up', 0.16);
+    FX.show('l3', t, 5.48, 6.65, 'up', 0.16);
+    FX.soft('tag', t, 6.85, 8.33, 0.22, 0.12, 14);
     FX.flash('fl', t, [1.6], 2, 24, 0.3);
     wipe(t);
-    FX.soft('card', t, 9.8, 99, 0.4, 0.4, 26);
+    FX.soft('card', t, 9.97, 99, 0.4, 0.4, 26);
   };
   window.setT(0);
 </script></body></html>

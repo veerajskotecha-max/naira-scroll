@@ -2,6 +2,7 @@
 # outward over the whole set. Pure edit effect on a still or a clip: a desaturated copy is blended back to the
 # original through a soft circle that grows from each stone.
 # Usage: python3 -I flood.py in.(png|mp4) out.mp4 <dur_s> <hold_s> <flood_s> x,y,r [x,y,r ...] [crop=x:y:w:h] [ss=0]
+#        [feather=620] [grey=0.8] [maskfrom=other.png]
 #   dur: length of the result; hold: time in grey before the flood; flood: how long the colour takes to spread;
 #   x,y,r: centre and radius (px, at 1080x1920) of a circle that contains one stone. Inside it the stone is found
 #   by its lower saturation than the set behind it, and its whole outline (dark facets and claws included) is filled.
@@ -16,6 +17,7 @@ src, out, dur, hold, fl = a[0], a[1], float(a[2]), float(a[3]), float(a[4])
 spots = [tuple(float(v) for v in s.split(",")) for s in a[5:]]
 W, H, FPS = 1080, 1920, 24
 FEATHER = float(opts.get("feather", 620))
+GAMMA = float(opts.get("grey", 0.8))
 
 
 def sstep(x):
@@ -52,15 +54,20 @@ enc = subprocess.Popen(["ffmpeg", "-v", "error", "-y", "-f", "rawvideo", "-pix_f
                         "-i", "-", "-an", "-c:v", "libx264", "-crf", "8", "-preset", "medium", "-pix_fmt", "yuv420p", out],
                        stdin=subprocess.PIPE)
 still = src.lower().endswith(".png")
-sm = stone_mask(fr[0]) if still else None
+if "maskfrom" in opts:   # find the stone on another version of the same picture (e.g. before a grade that brought the set close to it)
+    mraw = subprocess.run(["ffmpeg", "-v", "error", "-i", opts["maskfrom"], "-vf", vf.replace(f"fps={FPS},", ""), "-frames:v", "1",
+                           "-f", "rawvideo", "-pix_fmt", "rgb24", "-"], capture_output=True, check=True).stdout
+    sm = stone_mask(np.frombuffer(mraw, np.uint8).reshape(H, W, 3))
+else:
+    sm = stone_mask(fr[0]) if still else None
 for i, f in enumerate(fr):
     t = i / FPS
     k = np.clip((t - hold) / fl, 0, 1)
     k = k * k * (3 - 2 * k)                                # slow start, slow finish
     edge = k * (far + FEATHER)                             # how far the colour has reached
-    m = np.maximum(sm if still else stone_mask(f), sstep((edge - cdist) / FEATHER))[..., None]   # a wide soft bloom, no edge
+    m = np.maximum(sm if sm is not None else stone_mask(f), sstep((edge - cdist) / FEATHER))[..., None]   # a wide soft bloom, no edge
     g = (f.astype(np.float32) @ np.array([0.299, 0.587, 0.114], np.float32))[..., None]
-    grey = np.repeat(255 * (g / 255) ** 0.8, 3, axis=2)   # a pale pearl grey, not a flat mid grey
+    grey = np.repeat(255 * (g / 255) ** GAMMA, 3, axis=2)  # grey=0.8 a pale pearl, grey=1.9 a deep grey the stones glow against
     enc.stdin.write(np.clip(grey * (1 - m) + f.astype(np.float32) * m, 0, 255).astype(np.uint8).tobytes())
 enc.stdin.close(); enc.wait()
 print(out, len(fr), "frames")

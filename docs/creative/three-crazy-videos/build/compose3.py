@@ -71,9 +71,13 @@ try:
             if alt:
                 # alternate tiles: with tileswap the two halves of the frame trade places (done at full size, a few
                 # pixels inside the seam, so no sliver or colour fringe shows) - a chequer with no mirrored piece
-                sw = ("split[a][b];[a]crop=530:1920:550:0[r];[b]crop=530:1920:0:0[l];[r][l]hstack" if g.get("tileswap") else "hflip")
+                # both kinds of tile get a little extra wall at their sides (smeared from the edge) so no piece sits
+                # hard against a tile seam or the edge of the frame
+                sw = ("split[a][b];[a]crop=530:1920:550:0[r];[b]crop=530:1920:0:0[l];[r][l]hstack,"
+                      "pad=iw+60:ih:30:0,fillborders=left=30:right=30:mode=smear" if g.get("tileswap") else "hflip")
+                nm = "pad=iw+40:ih:20:0,fillborders=left=20:right=20:mode=smear," if g.get("tileswap") else ""
                 chain.append(f"split=2[n0][s0];[s0]{sw},scale={w}:{h}:flags=lanczos,split={len(alt)}" + "".join(f"[u{j}]" for j in alt))
-                chain.append(f"[n0]scale={w}:{h}:flags=lanczos,split={len(std)}" + "".join(f"[u{j}]" for j in std))
+                chain.append(f"[n0]{nm}scale={w}:{h}:flags=lanczos,split={len(std)}" + "".join(f"[u{j}]" for j in std))
             else:
                 chain.append(f"scale={w}:{h}:flags=lanczos,split={n * n}" + "".join(f"[u{j}]" for j in range(n * n)))
             chain.append("".join(f"[u{j}]" for j in range(n * n)) + f"xstack=inputs={n * n}:layout=" +

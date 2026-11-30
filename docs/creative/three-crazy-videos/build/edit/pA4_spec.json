@@ -1,15 +1,15 @@
 {"fps": 24, "overlay": "edit/ov_pA4", "out": "edit/pA_final.mp4", "grain": 3, "crf": 20,
  "segments": [
-  {"file": "takes/p1_c214.mp4", "ss": 0.2, "to": 3.2, "crop": [57, 60, 960, 1700], "vf": "curves=all='0/0 0.75/0.75 1/0.9'",
-   "pulses": [[1.6, 0.06, 6]], "center": [543, 1000]},
-  {"image": "out/p1_still_203_c.png", "dur": 1.0, "crop": [0, 1150, 760, 1351], "punch": [0.05, 5],
-   "vf": "colorchannelmixer=rr=0.98:bb=1.06,curves=all='0/0 0.5/0.535 1/1',hue=s=0.94"},
-  {"image": "out/p1_still_203_c.png", "dur": 1.0, "crop": [330, 900, 760, 1351], "punch": [0.05, 5],
-   "vf": "colorchannelmixer=rr=0.98:bb=1.06,curves=all='0/0 0.5/0.535 1/1',hue=s=0.94"},
+  {"image": "out/p1_still_201.png", "dur": 3.0, "crop": [80, 84, 1351, 2392], "vf": "curves=all='0/0 0.84/0.94 1/1'",
+   "pulses": [[0.0, 0.05, 6], [0.8, 0.05, 6], [1.6, 0.06, 6]], "kb": [1.0, 1.04], "center": [543, 1000]},
+  {"image": "out/p1_still_203_c.png", "dur": 1.25, "pre": "pad=iw+200:ih:200:0,fillborders=left=200:mode=smear", "crop": [0, 1150, 760, 1351],
+   "punch": [0.05, 5], "kb": [1.0, 1.035], "vf": "colorchannelmixer=rr=0.98,curves=all='0/0 0.5/0.535 1/1',hue=s=0.94"},
+  {"image": "out/p1_still_203_c.png", "dur": 1.15, "crop": [330, 900, 760, 1351], "punch": [0.05, 5], "kb": [1.0, 1.035],
+   "vf": "colorchannelmixer=rr=0.98:bb=1.02,curves=all='0/0 0.5/0.535 1/1',hue=s=0.94"},
   {"file": "takes/p1_c213.mp4", "ss": 0.0, "to": 1.25, "pre": "pad=iw:ih+60:0:60,fillborders=top=60:mode=smear", "crop": [0, 0, 1080, 1912], "punch": [0.05, 5]},
-  {"image": "out/p1_still_202.png", "dur": 2.1, "kb": [1.0, 1.06], "center": [540, 200], "vf": "colorchannelmixer=gg=1.03:bb=1.08,hue=s=0.94"},
-  {"file": "takes/p1_c214.mp4", "ss": 0.0, "to": 0.4167, "crop": [59, 60, 960, 1700], "tile": 2, "tileswap": true, "punch": [0.04, 4]},
-  {"file": "takes/p1_c214.mp4", "ss": 0.4167, "to": 0.8334, "crop": [59, 60, 960, 1700], "tile": 3, "tileswap": true, "punch": [0.04, 4]},
-  {"file": "takes/p1_c214.mp4", "ss": 0.8334, "to": 1.25, "crop": [59, 60, 960, 1700], "tile": 4, "tileswap": true, "punch": [0.04, 4]},
-  {"image": "out/p1_still_201.png", "dur": 3.5, "crop": [80, 84, 1351, 2392], "kb": [1.0, 1.03], "center": [543, 1000]}
+  {"image": "out/p1_still_202.png", "dur": 1.7, "pulses": [[0.2, 0.04, 6]], "kb": [1.0, 1.06], "center": [540, 200], "vf": "colorchannelmixer=gg=1.03:bb=1.08,hue=s=0.94"},
+  {"image": "out/p1_still_201.png", "dur": 0.4167, "crop": [84, 84, 1351, 2392], "vf": "curves=all='0/0 0.84/0.94 1/1'", "tile": 2, "tileswap": true, "punch": [0.04, 4]},
+  {"image": "out/p1_still_201.png", "dur": 0.4167, "crop": [84, 84, 1351, 2392], "vf": "curves=all='0/0 0.84/0.94 1/1'", "tile": 3, "tileswap": true, "punch": [0.04, 4]},
+  {"image": "out/p1_still_201.png", "dur": 0.5833, "crop": [84, 84, 1351, 2392], "vf": "curves=all='0/0 0.84/0.94 1/1'", "tile": 4, "tileswap": true, "punch": [0.04, 4]},
+  {"image": "out/p1_still_201.png", "dur": 3.5, "crop": [80, 84, 1351, 2392], "vf": "curves=all='0/0 0.84/0.94 1/1'", "kb": [1.0, 1.03], "center": [543, 1000]}
  ]}
