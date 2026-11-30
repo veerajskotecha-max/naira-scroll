@@ -11,7 +11,8 @@
   .lft{position:absolute;left:70px;text-align:left;opacity:0;color:var(--navy)}
   #card{position:absolute;left:130px;top:270px;width:820px;box-sizing:border-box;padding:20px 26px 20px;text-align:center;opacity:0;
         background:var(--wht);color:var(--navy);outline:1.5px solid var(--pale);outline-offset:-9px;box-shadow:0 10px 28px rgba(16,48,79,.18)}
-  #card img{height:28px;display:block;margin:0 auto 6px}
+  #card img{height:44px;display:block;margin:0 auto 4px}
+  #card .rule{height:1.5px;background:var(--pale);width:200px;margin:0 auto 8px}
   #card .name{font-size:60px;line-height:1.05}
   #card .sub{font-weight:400;font-size:22px;letter-spacing:.22em;text-transform:uppercase;margin:6px 0 8px;white-space:nowrap}
   #card .amt{font-weight:500;font-size:80px;line-height:1;letter-spacing:-.01em;font-variant-numeric:lining-nums;margin-bottom:8px}
@@ -21,21 +22,21 @@
 </style></head><body>
 <div class="it mid" id="c1" style="top:288px;font-size:124px;color:var(--ink)">Only the hearts<br>are blue,</div>
 <div class="it mid" id="c2" style="top:330px;font-size:118px;color:var(--navy)">until everything is.</div>
-<div class="it lft" id="c3" style="top:270px;font-size:54px;line-height:1.06">A heart-cut stone,<br>in pale blue.</div>
-<div class="it lft" id="c4" style="top:296px;font-size:64px">An arc of clear cubic zirconia.</div>
+<div class="it lft" id="c3" style="top:272px;font-size:58px;line-height:1.06">A heart-cut stone,<br>in pale blue.</div>
+<div class="it lft" id="c4" style="top:296px;font-size:58px">An arc of clear cubic zirconia.</div>
 <div id="card"><img src="logo_ink.png" alt="">
-  <div class="name it">Aqua Heart Drops</div><div class="sub">Silver tone · one pair · about 29 mm long</div>
+  <div class="name it">Aqua Heart Drops</div><div class="sub">Silver tone · one pair · about 29 mm long</div><div class="rule"></div>
   <div class="amt"><span class="r">₹</span>1,299</div>
   <div class="offer">Code BUY3 · 20% off on 3</div><div class="cod">Cash on delivery</div></div>
 <script src="fx.js"></script>
 <script>
-  // shots: grey to blue 0 (colour blooms 1.5-3.3) | dissolve 5.2-5.95 | heart macro | dissolve 8.8-9.55 | arc | dissolve 12.3-13.05 | card plate to 16.5
+  // shots: grey to blue 0 (colour blooms 1.1-2.9) | soft cut 4.85-5.1 | heart macro to 8.0 | cut: arc to 11.2 | soft cut 10.95-11.2 | card plate to 15.4
   window.setT = t => {
-    FX.words('c1', t, -1, 2.0);
-    FX.words('c2', t, 2.75, 5.1, { fin: 0.5, stagger: 0.06 });
-    FX.soft('c3', t, 6.15, 8.65, 0.4, 0.4, 12);
-    FX.soft('c4', t, 9.75, 12.2, 0.4, 0.4, 12);
-    FX.soft('card', t, 13.1, 99, 0.7, 0.4, 18);
+    FX.words('c1', t, -1, 1.7);
+    FX.words('c2', t, 2.35, 4.75, { fin: 0.5, stagger: 0.06 });
+    FX.soft('c3', t, 5.3, 7.8, 0.4, 0.4, 12);
+    FX.soft('c4', t, 8.3, 10.8, 0.4, 0.4, 12);
+    FX.soft('card', t, 11.3, 99, 0.7, 0.4, 18);
   };
   window.setT(0);
 </script></body></html>

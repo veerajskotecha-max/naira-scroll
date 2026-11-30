@@ -1,9 +1,11 @@
 {"fps": 24, "overlay": "edit/ov_pA3", "out": "edit/pA_final.mp4", "grain": 3, "crf": 20,
  "segments": [
-  {"file": "takes/p1_c214.mp4", "ss": 0.0, "to": 3.65, "crop": [57, 60, 960, 1700], "vf": "curves=all='0/0 0.78/0.78 1/0.95'"},
-  {"file": "takes/p1_c213.mp4", "ss": 0.0, "to": 2.5, "xf": 0.75},
-  {"file": "takes/p1_c213.mp4", "ss": 0.6, "to": 2.5, "reverse": true},
-  {"image": "out/p1_still_203_c.png", "dur": 2.8, "crop": [330, 900, 760, 1351], "kb": [1.0, 1.05]},
-  {"image": "out/p1_still_202.png", "dur": 7.25, "kb": [1.0, 1.08], "kbdur": 3.6, "center": [540, 200],
-   "vf": "colorchannelmixer=gg=1.03:bb=1.08,hue=s=0.94", "xf": 0.75}
+  {"file": "takes/p1_c214.mp4", "ss": 0.0, "to": 3.25, "crop": [57, 60, 960, 1700], "vf": "curves=all='0/0 0.75/0.75 1/0.9'",
+   "kb": [1.0, 1.03], "center": [543, 1000]},
+  {"file": "takes/p1_c213.mp4", "ss": 0.0, "to": 2.5, "pre": "pad=iw:ih+60:0:60,fillborders=top=60:mode=smear", "crop": [0, 0, 1080, 1912], "xf": 0.25},
+  {"file": "takes/p1_c213.mp4", "ss": 0.6, "to": 2.5, "pre": "pad=iw:ih+60:0:60,fillborders=top=60:mode=smear", "crop": [0, 0, 1080, 1912], "reverse": true},
+  {"image": "out/p1_still_203_c.png", "dur": 2.8, "crop": [330, 900, 760, 1351], "kb": [1.0, 1.05],
+   "vf": "colorchannelmixer=rr=0.98:bb=1.06,curves=all='0/0 0.5/0.535 1/1',hue=s=0.94"},
+  {"image": "out/p1_still_202.png", "dur": 7.05, "kb": [1.0, 1.08], "center": [540, 200],
+   "vf": "colorchannelmixer=gg=1.03:bb=1.08,hue=s=0.94", "xf": 0.25}
  ]}

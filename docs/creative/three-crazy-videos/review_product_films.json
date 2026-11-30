@@ -730,5 +730,279 @@
    ],
    "overall": "Both films are a real step toward elegant and classic, but neither is ready: A scores 6.5 and B scores 6, each with one blocker. Every issue listed can be fixed in the edit without new footage, and with those fixes both should land around 8.\n\nThe files named in the task (pA_slow2.mp4, pB_slow2.mp4) no longer exist. Commit f776b6d renamed them to pA_final.mp4 and pB_final.mp4 in /home/user/naira-scroll/docs/creative/three-crazy-videos/build/edit/ with identical content, and the durations match (13.5 s and 12.08 s), so I reviewed those.\n\n**What works:** the pictures now read as studio photography, the colour worlds are product-led, the Cormorant Garamond italic and Jost pairing is right, frame 0 carries a settled caption in both, and both price cards are complete and on screen 3.6 s. House rules pass in both; the one wobble is the hyphenated \"Gold-tone\" in film A.\n\n**What still reads as template-made:** the type craft and timing.\n- **Shots got slower, captions did not.** Fully visible frames, counted from the rendered overlay frames:\n\n| Film | Caption | Full frames |\n|---|---|---|\n| A | \"Black or white?\" | 30 |\n| A | \"Both.\" | 8 |\n| A | enamel line | 26 |\n| A | shirt tag | 34 |\n| A | \"about 20 mm\" | 13 |\n| A | price card | 74 |\n| B | \"One blue heart,\" | 33 |\n| B | \"and the world follows.\" | 4 |\n| B | heart-cut line | 28 |\n| B | cubic zirconia line | 11 |\n| B | price card | 74 |\n\n- **Film A blocker:** the colour-split type is fixed at x 534-539 while the set's seam drifts from 542 to 563, so letters are cut and one caption reads \"White e amel.\" The card also inherits a stray text shadow.\n- **Film B blocker:** the title line \"and the world follows.\" is fully visible for 4 frames.\n- **Film B, other majors:** two captions sit over the blurred second earring, the card is 20 px above the earrings, the set is twice as saturated as the heart stone, and \"One blue heart\" is said over two hearts.\n\n**Top three for A:**\n1. Register the split type to the seam per frame and make the card one clean bone card.\n2. Retime to about 16 s so \"Both.\" and every sentence hold, with shots 2 and 3 as one continuous push.\n3. Replace the 52 px spec line with \"One stripe of each, in enamel.\" at 72 px and move \"about 20 mm\" onto the card.\n\n**Top three for B:**\n1. Retime to about 15.5 s with a slower flood, so every line holds 36 frames or more.\n2. Left-align the macro captions on clean blue without the glow, and shorten the card.\n3. Grade the set only to a dustier blue near #7B92A8, and change the hook to \"Two blue hearts,\" or \"Only the hearts are blue, / until everything is.\"\n\nThe live store price was not checked; the cards match the ₹999 and ₹1,299 given in the brief. Nothing in the repo was edited and the scratch folders are deleted. The files to change are pA2_overlay.html, pB2_overlay.html, fx.js, pA2_spec.json and pB2_spec.json in build/edit/, plus flood.py and grade.py in build/."
   }
+ ],
+ "round3_first_finals": [
+  {
+   "films": [
+    {
+     "film": "A - Monochrome Enamel Hoops (pA_final.mp4)",
+     "score": 7.5,
+     "ship": false,
+     "verdict": "Do not ship yet; one edit pass away. Frame 0 is strong, the seam captions are clean, the copy is on-brief and passes every house rule, and the card is tasteful. It fails one fix the last round asked for: the two hook captions are fully on screen for only 24 and 22 frames, not 30. The rest is polish.",
+     "fixes_confirmed": [
+      "1 (seam): no letter cut or lost. 'Black or | white?' breaks at the word space; 'Both.' splits between the o and the t on the seam and holds through the light sweep (checked f36-f64).",
+      "1 (touching): no caption touches the product, but the third caption clears the gold post by only 7-24 px (see issues).",
+      "2: single cream card with gold keyline, NAIRA logo intact, fully on for 65 frames (2.71 s, f334-398), body at y 272-676 and x 120-959, 58 px above the nearest post tip.",
+      "3 (dissolves): no caption fades through a dissolve. 'Both.' is gone by f69 and the dissolve starts at f70; caption 3 starts at f93, after the dissolve ends at f88; the tag starts at f248, after f242.",
+      "4: both stills move every frame in steps of half a pixel or less while zooming, with no identical-frame runs and no whole-pixel ticking; 44% of the film is live takes.",
+      "5: both dissolves join different framings and the black/white seam stays registered through the first one; no same-framing double.",
+      "7: white enamel is clean across the detail shot (f176-242); the largest local dip is 16/255 and is a soft reflection, not a speck."
+     ],
+     "fixes_not_confirmed": [
+      "3 (30 frames): 'Black or white?' is fully visible for 24 frames (f0-23) and 'Both.' for 22 frames (f40-61). Caption 3 (57 frames) and the tag (51 frames) pass."
+     ],
+     "issues": [
+      {
+       "t": "0.00-2.88 s",
+       "severity": "major",
+       "what": "Hook captions are under the 30-frame bar: 'Black or white?' is solid for 1.0 s and starts fading at f24; 'Both.' is solid for 0.92 s. A viewer whose eye lands late misses the question, and the pace is quicker than the slow brief.",
+       "edit_fixable": true,
+       "fix": "In pA3_spec.json set segment 1 'to' from 3.65 to 4.04 (take p1_c214 is 97 frames, so 9 are spare). Re-time the overlay: hook full f0-30, fade out f31-35; 'Both.' fade in f37-42, full f43-73, fade out f74-78; the dissolve then runs f79-97. Move every later overlay cue +9 frames. The film becomes about 17.0 s."
+      },
+      {
+       "t": "3.88-6.92 s",
+       "severity": "minor",
+       "what": "'One black stripe, one white.' sits 7-24 px above the gold post for its whole run (minimum 7 px at f112-114), with the post tip level with the baseline. It is also the smallest type in the film (cap height about 34 px), so it reads as squeezed between the safe-band top and the hoop.",
+       "edit_fixable": true,
+       "fix": "On both p1_c213 segments (forward and reversed) add pad=iw:ih+40:0:40,fillborders=top=40:mode=smear,crop=iw:ih-40:0:0 so the hoop sits 40 px lower; the backdrop at the top is flat black/white and the seam does not move. Clearance becomes about 47-64 px. Keep the caption at y 282."
+      },
+      {
+       "t": "13.35-16.6 s",
+       "severity": "minor",
+       "what": "The price card is fully on for 2.71 s, which passes the 2.5 s bar but is short for five lines; the code line will be missed on a first view. The film ends on a cut.",
+       "edit_fixable": true,
+       "fix": "Set the last still's 'dur' from 7.25 to 8.0 so the card is fully on for about 3.5 s."
+      },
+      {
+       "t": "13.35-16.6 s",
+       "severity": "minor",
+       "what": "The NAIRA logo on the card is about 34 px tall and 145 px wide. It is the only brand mark in the film and is unreadable at feed size.",
+       "edit_fixable": true,
+       "fix": "In pA3_overlay.html scale the logo to about 52 px tall and take the extra height out of the padding above it, so the card bottom stays at y 676."
+      },
+      {
+       "t": "12.8-16.6 s",
+       "severity": "minor",
+       "what": "The zoom on the chequered still ends at about f307; the last 3.8 s is a frozen plate with grain under the card.",
+       "edit_fixable": true,
+       "fix": "Set 'kbdur' from 3.6 to the full still duration so the 1.0 to 1.08 push runs to the last frame. The post tip is then about 41 px under the card when it appears (58 px now); check that on the frames."
+      },
+      {
+       "t": "5.4 s",
+       "severity": "minor",
+       "what": "The macro take is reversed at f130, so the same glint crosses the enamel at f114-117 and again mirrored at f143-144. The reversal lands on a quiet frame, so there is no bounce; it reads as a light passing back.",
+       "edit_fixable": true,
+       "fix": "No action unless the owner notices. If so, cut to the detail still at f141 and finish caption 3 by f136."
+      }
+     ]
+    },
+    {
+     "film": "B - Aqua Heart Drops (pB_final.mp4)",
+     "score": 6.5,
+     "ship": false,
+     "verdict": "Do not ship yet. The copy, caption timing, card, bloom and stone colour are right, but two things the last round asked for are still visible: the same arc doubled inside the second dissolve, and the third caption nearly sitting on the stones. Both are fixable in the edit.",
+     "fixes_confirmed": [
+      "2: single white card with pale keyline, NAIRA logo intact, fully on for 68 frames (2.83 s, f328-395), body at y 270-612 and x 130-949, 75 px above the earring tops.",
+      "3: every caption is fully visible for at least 30 frames (39, 36, 44 and 42) and none fades through a dissolve (caption 2 gone by f122, dissolve from f125; caption 3 f148-207 sits between f143 and f211; caption 4 f235-292 between f229 and f295; card from f315).",
+      "4 (glide): the hook zoom moves in quarter-pixel steps with no whole-pixel ticks, and the arc still moves every frame. The card plate does not move at all (see issues).",
+      "6 (hue, neutral stones, mask edge): heart hue 207-211 degrees against the listing's 208-210; heart saturation 18-20% against the listing median of 19-24%; clear stones 1-6% saturation; no visible mask edge or halo at native size across the bloom (f44-70)."
+     ],
+     "fixes_not_confirmed": [
+      "1 (touching): caption 3 clears the arc's prongs by 48 px at f148, 10 px at f198 (its last fully visible frame) and 2 px at f206-207 while it fades.",
+      "5: the dissolve at 8.8-9.55 s shows the same arc twice at two scales, with doubled prongs, stones and post (f214-225).",
+      "6 (bluest thing in frame): true only in the grey phase. After the bloom the set is bluer than the stone (set 28% saturation, chroma 15; heart 18-20%, chroma 10-11)."
+     ],
+     "issues": [
+      {
+       "t": "8.8-9.55 s (f211-229)",
+       "severity": "major",
+       "what": "Ghosted double: the heart macro take dissolves into a tighter still of the same arc at the same angle, so for about 12 frames there are two sets of prongs and stones and a doubled post. It reads as double vision, not a scene change.",
+       "edit_fixable": true,
+       "fix": "Make it a hard cut, as film A does at 7.3 s. In pB3_spec.json delete segment 3 (the 0.5 s reversed tail that only feeds this dissolve), remove 'xf' from the arc still and set its 'dur' to 4.05. The cut lands at 9.0 s; the caption 4 cue (9.75 s) and the last dissolve (12.3 s) do not move."
+      },
+      {
+       "t": "6.17-8.67 s (f148-207)",
+       "severity": "major",
+       "what": "'A heart-cut stone, in pale blue.' is nearly hit by the product: the arc drifts up about 0.8 px per frame, so the prongs close from 48 px to 10 px under the second line by f198 and to 2 px during the fade.",
+       "edit_fixable": true,
+       "fix": "Lower the macro take about 54 px on screen: pad the source 48 px at the top with a smeared fill (pad=iw:ih+48:0:48,fillborders=top=48:mode=smear) before the existing crop [30,0,964,1707]. Clearance is then at least 56 px on every frame; check the top band on the last frames. Do not move the caption to the lower left: I tested x 68-415, y 1085-1210 and surface reflections run through it."
+      },
+      {
+       "t": "6.17-12.2 s",
+       "severity": "minor",
+       "what": "Captions 3 and 4 share a role but differ in size (cap height about 30 px against 36 px). Both are thin navy italic on mid blue at about 4.9:1 and are the smallest type in either film; caption 3 starts 8 px inside the side margin.",
+       "edit_fixable": true,
+       "fix": "Set both at one size with font-size at least 56 px, in Cormorant Medium or SemiBold Italic, left edge at x 68. Apply after the 54 px shift above so the taller block still clears the stones."
+      },
+      {
+       "t": "13.05-16.5 s",
+       "severity": "minor",
+       "what": "The card plate is completely static for 3.4 s (0.03 px per frame, the grain floor), after a still with a 4% push. Only 3.8 s of the film is a live take, so the back half leans towards a slideshow.",
+       "edit_fixable": true,
+       "fix": "Add 'kb': [1.0, 1.03] and 'center': [540, 620] to the card-plate segment, so the earrings ease away from the card and not towards it."
+      },
+      {
+       "t": "2.5 s to end",
+       "severity": "minor",
+       "what": "After the bloom the heart is the palest blue in frame, not the bluest. This is accurate to the listing but undersells the stone against a set at 28% saturation.",
+       "edit_fixable": true,
+       "fix": "On the flood take's end state and the card plate, use the existing heart matte to pull the set to about 20% saturation, or lift the heart to about 24%. The moving macro take would need a tracked matte; leave it."
+      },
+      {
+       "t": "0-1.5 s",
+       "severity": "minor",
+       "what": "Frame 0 is a quiet grey near-still; the caption carries the hook and the colour payoff does not start until 1.5 s.",
+       "edit_fixable": true,
+       "fix": "Optional: set the flood take's 'ss' from 0.0 to 0.4 so the bloom starts at about 1.1 s, run caption 1 at 0-1.6 s (full f0-30), and move every later cue 0.4 s earlier."
+      },
+      {
+       "t": "13.1-16.5 s",
+       "severity": "minor",
+       "what": "Card details: the NAIRA logo is about 34 px tall; the card is fully on for 2.83 s for five lines; this card has no hairline rule between the spec line and the price, while film A's has one.",
+       "edit_fixable": true,
+       "fix": "Scale the logo to about 52 px tall within the same card height, set the card plate's 'dur' from 4.2 to 4.9, and add the rule here or remove it from A so the two cards match."
+      }
+     ]
+    }
+   ],
+   "overall": "Neither film should ship as is; both are one edit pass away, and nothing needs a reshoot or a new take.\n\nFilm A (7.5/10) fails one requested fix: the hook captions are fully on for 24 and 22 frames, not 30. The source take has 9 spare frames, so a re-time closes it.\n\nFilm B (6.5/10) fails two: the second dissolve still shows the same arc doubled (f214-225), and the third caption ends 2-10 px from the stones.\n\nWhat holds up in both: the copy passes every house rule (no exclamation marks, no banned words, gold tone / silver tone only, no waterproof or tarnish claims). All captions and cards sit inside y 270-1250 with at least 60 px side margins. The cards are single-tone with the logo intact and on for more than 2.5 s. The zooms glide with no whole-pixel ticking. The seam captions in A are clean, the bloom in B shows no mask edge, the heart hue matches the listing, and the dust speck is gone.\n\nShared polish for both films: enlarge the card logo, hold the card nearer 3.5 s, and keep the last plate moving instead of freezing.\n\nNot checked: the live store price. I took Rs 999 and Rs 1,299 from the brief.\n\nThe scratch folder /tmp/claude-0/verify_final_craft is deleted and nothing in the repo was changed."
+  },
+  {
+   "films": [
+    {
+     "film": "A — Monochrome Enamel Hoops (/home/user/naira-scroll/docs/creative/three-crazy-videos/build/edit/pA_final.mp4)",
+     "score": 7,
+     "ship": false,
+     "verdict": "Do not ship yet: one more edit pass, no regeneration needed. The product is true to the listing in every shot: exactly one black and one white stripe between three gold rails, notched post, ribbed inner channel, one pair. Gold measures Lab hue 74-78 deg and chroma 41-47 against the listing's 75-76 deg and 41.6; black and white enamel are neutral. Three of the requested fixes are still open: both dissolves still show the small pair ghosted inside the big hoop, the dust speck is still on the white enamel, and the first two captions are fully on for only 24 and about 22 frames. Remaining AI/fake tells are mild: a hard-edged disc of light in the sweep, a locked-off opening, and a cream cast on the detail still.",
+     "fixes_confirmed": [
+      "(1) Seam: no letter cut or lost. 'Black or | white?' breaks at the word space; 'Both.' splits between o and t exactly on the seam with both halves intact. No caption overlaps the product, though 'one white.' sits only 22-27 px from the post tip.",
+      "(2) Price card: single cream tone (RGB 243,240,231) with a thin gold rule, NAIRA logo intact, fully on from frame 330 to the end = 69 frames (2.88 s), 56 px clear of the post tip.",
+      "(3) partly: 'One black stripe, one white.' is fully on for 57 frames and the tag for 55 frames; no caption fades through a dissolve ('Both.' is gone at frame 69, the dissolve starts at frame 70).",
+      "(4) Zooms on stills glide: no whole-pixel ticking. Detail still steps 0.74-1.11 px per frame at the frame edge (0.37 px quantum); chequer still 1.05-1.55 px per frame (0.2 px quantum). Caveats are listed as issues.",
+      "(6) Not applicable to this film."
+     ],
+     "fixes_not_confirmed": [
+      "(3) 'Black or white?' is at full opacity for 24 frames (f0-f23, then a 6-frame fade); 'Both.' for about 22 frames (f39/40-f61), the last 10 of them at 86-91% contrast because the light sweep passes behind 'Bo'. Both are under the 30-frame bar.",
+      "(5) Both dissolves still show a ghosted double. At 3.29 s (frame 79) the small pair sits inside the large macro hoop, giving four hoop images in frame; at 9.71 s (frame 233) the giant detail hoop lies over the chequer pair. Each ghost is visible for about 12-14 frames.",
+      "(7) The dust speck is still on the white enamel through the whole detail still: a dark dot about 3 px wide at roughly (428,1019) at 7.5 s, (435,1034) at 8.33 s and (444,1058) at 9.25 s."
+     ],
+     "issues": [
+      {
+       "t": "2.92-3.65 and 9.38-10.10",
+       "severity": "major",
+       "what": "Cross-dissolves between wide and macro framings superimpose the same hoop at two sizes for 12-14 frames each. The translucent overlap reads as glass hoops or a double exposure, and it was an explicit fix request.",
+       "edit_fixable": true,
+       "fix": "Shorten both dissolves to 6 frames (0.25 s) centred on 3.29 s and 9.75 s, or use hard cuts as at 7.3 s. A 6-frame dissolve reads as a soft cut and leaves no legible ghost."
+      },
+      {
+       "t": "7.33-10.10",
+       "severity": "minor",
+       "what": "A dust speck about 3 px wide and roughly 25 levels darker than the enamel remains on the white stripe in the detail still.",
+       "edit_fixable": true,
+       "fix": "Heal or clone the speck in the source still (it lands at about (435,1034) in the 8.33 s frame), then re-render the zoom."
+      },
+      {
+       "t": "0.00-2.85",
+       "severity": "minor",
+       "what": "Captions 1 and 2 are fully visible for 24 and about 22 frames against the 30-frame requirement.",
+       "edit_fixable": true,
+       "fix": "Hold 'Black or white?' at 100% through frame 29 and fade over frames 30-33. Fade 'Both.' in over frames 34-37, hold at 100% for frames 38-67, fade over frames 68-71. Move the first dissolve to start at frame 72 (3.00 s) or later; this fits once the dissolve is shortened to 6 frames."
+      },
+      {
+       "t": "7.33-10.10",
+       "severity": "minor",
+       "what": "The detail still keeps the listing photo's warm cast: white enamel measures Lab (77.5, +4.1, +5.7), against (86.1, +2.4, 0.0) in the macro before it and (91.2, +1.8, -1.2) on the chequer floor after. The enamel jumps from white to cream and back, about 10 delta-E, at the cuts. Gold is also about 7% more saturated here.",
+       "edit_fixable": true,
+       "fix": "Grade the still only: lift highlights about +8 L* and pull b* by about -5 (blue gain roughly +6%, red -2%) so the enamel lands near RGB (221,214,215); reduce saturation about 6%."
+      },
+      {
+       "t": "0.00-1.75",
+       "severity": "minor",
+       "what": "The opening take is locked off with no measurable motion (0.00 px per frame camera motion; frame-to-frame change 0.2-0.5 of 255) until the light sweep starts at 1.8 s. The first 1.75 s reads as a still with captions.",
+       "edit_fixable": true,
+       "fix": "Slip the take about 1 s earlier so the sweep begins by 0.75 s, or add a 100% to 103% push-in across 0-3.65 s rendered with sub-pixel sampling."
+      },
+      {
+       "t": "7.33-7.46 and 12.9-16.6",
+       "severity": "minor",
+       "what": "The first three frames after the hard cut are near-identical because the zoom eases in from zero. The chequer zoom stops at frame 309 (12.9 s), so the last 3.7 s is a frozen frame under the tag and card.",
+       "edit_fixable": true,
+       "fix": "Start the detail zoom at full speed on the first frame after the cut (linear, no ease-in). Keep the chequer push-in running at about 0.3 px per frame at the frame edge to the last frame."
+      },
+      {
+       "t": "3.85-6.90",
+       "severity": "minor",
+       "what": "The full stop of 'one white.' sits 22-27 px from the gold post, which rises to the caption baseline. It does not touch, but it is crowded: about half a cap-height.",
+       "edit_fixable": true,
+       "fix": "Raise caption 3 by 30 px (to about y 256-316) so the baseline clears the post tip (top at y 327-343)."
+      },
+      {
+       "t": "2.0-2.9",
+       "severity": "minor",
+       "what": "The light sweep throws a hard-edged disc of light on the white wall and a glittery sheen on the black half. It is the one moment that looks synthetic.",
+       "edit_fixable": true,
+       "fix": "Roll off highlights on the white half during the sweep (clamp at about 235) so the disc edge drops out. Changing the sweep itself would need a new take."
+      }
+     ]
+    },
+    {
+     "film": "B — Aqua Heart Drops (/home/user/naira-scroll/docs/creative/three-crazy-videos/build/edit/pB_final.mp4)",
+     "score": 6,
+     "ship": false,
+     "verdict": "Do not ship yet. Construction is true to the listing in every shot: silver C arc, five round brilliants visible per earring from the front, three upright baguettes at the inner end, heart hanging point down on a jump ring in a three-prong setting, one pair. Clear stones are neutral and the bloom has no mask edge. Four things hold it back. The heart is not the bluest thing once the set turns blue, and it is 15-19 L* paler than the listing in the stills. Four of five shots are stills, so the film reads close to a slideshow. All three dissolves show ghosted doubles. Caption 3 ends up about 14 px from the prongs.",
+     "fixes_confirmed": [
+      "(1) No caption overlaps the product (the seam part does not apply). See the not-confirmed note on caption 3's clearance.",
+      "(2) Price card: single white tone (RGB 252,253,255) with a pale blue rule, NAIRA logo intact, fully on from frame 325 to the end = 71 frames (2.96 s), 76 px clear of the top prong.",
+      "(3) Every caption is fully on for at least 38 frames (39, about 38, 45, 43) and none fades through a dissolve: the captions end at frames 123, 208 and 293, and the dissolves start at about frames 125, 211 and 295.",
+      "(4) partly: no whole-pixel ticking. The arc still steps 0.2-0.67 px per frame at the frame edge with no repeated frames.",
+      "(6) partly: clear stones stay neutral, Lab chroma 1.3-3.4 in every shot (listing 1.8-4.2). The grey-to-blue bloom at 1.8-3.3 s has a soft feathered front and no visible mask edge or halo around the earrings. Heart hue matches the listing exactly (Lab hue 257-258 deg against 257) and so does chroma (14.5-15.5 against 13-14). In the grey opening the heart is the only colour in frame."
+     ],
+     "fixes_not_confirmed": [
+      "(6) The heart is not the bluest thing in frame from 3.3 s on. At 4.17 s the heart is Lab (76.1, -3.2, -14.8), chroma 15.1; the block is chroma 15.3 and the backdrop chroma 16.4, both darker. The macro at 7.08 s is the same: heart 11.6-14.3 against surface 14.8 and backdrop 16.6. In the stills the heart is also 15-19 L* lighter than the listing (L 75-81 against 57-62), so it reads as an icy stone on a bluer set.",
+      "(4) Shot 1 has runs of identical frames in the first half second (frames 2-4, 5-6, 7-8, 10-12, and 124-125 before the dissolve). Its zoom is only 0.2-0.4 px per frame at the frame edge, 0.8% over the first 1.5 s. Only 5.95-8.8 s (17% of the runtime) is live footage, and the card plate is frozen from 13.05 s to the end, so the film still reads close to a slideshow.",
+      "(5) All three dissolves show ghosted doubles. At 5.58 s the small pair and the block's edge sit inside the macro earring; at 9.12 s two scales of the arc overlap; at 12.67 s giant translucent stones lie over the card-plate pair.",
+      "(1) borderline: 'A heart-cut stone, in pale blue.' does not touch the piece, but the push-in lifts the top prongs toward it. Clearance falls from 53 px at 6.25 s to about 14 px at 8.25 s, while the caption is still at 100%, and under 10 px during the fade."
+     ],
+     "issues": [
+      {
+       "t": "3.3-16.5",
+       "severity": "major",
+       "what": "The heart is paler and no more saturated than the set. Heart Lab (76, -3, -15) against backdrop (66, -5, -16) and block (69, -6, -14). The listing heart is (57-62, -3, -13.5) and its body (53, -4, -17).",
+       "edit_fixable": true,
+       "fix": "Desaturate the block, backdrop and surface about 35% to chroma near 10, for example backdrop about RGB (150,170,186). With a heart-only mask (static on the stills, a slow track on the 5.95-8.8 take), darken the heart about 12 L* and add about 20% saturation to land near Lab (63, -4, -17), about RGB (125,155,180). Keep clear stones and metal outside the mask."
+      },
+      {
+       "t": "0.0-1.5, 8.8-16.5",
+       "severity": "major",
+       "what": "Slideshow feel. Four of five shots are stills. The opening is effectively static, with duplicate frames at 2-4, 5-6, 7-8 and 10-12 and 0.8% zoom in 1.5 s, and the card plate is a dead freeze for 3.45 s.",
+       "edit_fixable": true,
+       "fix": "Re-render the shot 1 and card-plate zooms at float precision at 1 px per frame or more at the frame edge (about 2.5% per second), linear from frame 0 with no ease from zero, and keep a slow drift under the card to the last frame. Replacing the arc still with a moving take would help most, but that needs generation."
+      },
+      {
+       "t": "5.20-5.95, 8.80-9.55, 12.30-13.05",
+       "severity": "major",
+       "what": "18-frame cross-dissolves superimpose the wide pair on the macro. Hearts are doubled and the block edge shows as a glass slab.",
+       "edit_fixable": true,
+       "fix": "Shorten each dissolve to 6 frames, centred at 5.58, 9.17 and 12.67 s, or use hard cuts."
+      },
+      {
+       "t": "6.15-8.65",
+       "severity": "major",
+       "what": "Caption 3 is nearly kissed by the product: about 14 px between the descender of 'pale' and the top prong balls at 8.25 s, closing further during the fade.",
+       "edit_fixable": true,
+       "fix": "Tighten the leading and raise the block about 35 px so its bottom sits at y 345 or higher, and start the fade at frame 187 (7.79 s) instead of 199. That keeps 33 full frames and at least 55 px of clearance."
+      },
+      {
+       "t": "9.55-12.3",
+       "severity": "minor",
+       "what": "One round stone in the arc still carries a faint lilac cast (Lab a* +1.9, b* -2.8, chroma 3.4). It is numerically neutral but reads slightly pink against the blue set.",
+       "edit_fixable": true,
+       "fix": "Optional: pull magenta about 2 points in the stone highlights on this still only."
+      }
+     ]
+    }
+   ],
+   "overall": "Neither film is ready to ship; both need one more edit pass and neither needs regeneration. Film A scores 7/10 and film B 6/10.\n\n**Product truth** is the strong point in both.\n- **Hoops:** construction and counts match the listing in every shot, and gold hue and chroma measure within about 3 degrees and 5 units of the listing.\n- **Aqua Heart Drops:** construction and counts match, and the clear stones are neutral. The heart's hue is right, but in the stills it is 15-19 L* paler than the listing, and once the set turns blue the backdrop is bluer than the heart.\n\n**Requested fixes still open:**\n- **(5) Ghosted doubles:** not fixed in any of the five dissolves. Every one is still a long cross-dissolve between a wide and a macro framing. Cutting each to 6 frames fixes it.\n- **(7) Dust speck:** still on the white enamel in A's detail still.\n- **(3) Caption hold:** A's first two captions are fully on for 24 and about 22 frames, under the 30-frame bar. All of B's captions pass.\n- **(6) Heart as the bluest thing:** fails in B from 3.3 s on. The neutral clear stones and the clean bloom edge are confirmed.\n- **(4) Zoom glide:** no whole-pixel ticking anywhere; zooms move in 0.13-0.37 px steps. B's first half second still has runs of identical frames because the zoom is so slow, and B reads close to a slideshow: only 17% of it is live footage.\n- **(1) Caption clearance:** no caption overlaps the product, but B's caption 3 closes to about 14 px from the prongs and A's caption 3 sits 22-27 px from the post.\n\n**Confirmed in both:** seam lettering in A is intact, both price cards are single-tone with an intact logo and 2.88 s and 2.96 s fully on screen, and no caption fades through a dissolve.\n\n**AI/fake read:** A's only synthetic-looking moment is the hard-edged disc in the light sweep at 2.0-2.9 s. B's macro take looks real; its stills look like clean recolours of the listing photo. Both films open nearly static for about 1.75 s and end on a frozen plate of about 3.5 s.\n\nThe scratch folder is deleted and nothing in the repo was changed."
+  }
  ]
 }

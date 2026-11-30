@@ -10,7 +10,8 @@
 #                         "punch": [amount, frames]?,   # scale punch at the head of the shot, e.g. [0.08, 6]
 #                         "mirror": "h"|"v"?,           # flip
 #                         "vf": "extra ffmpeg filters"? # e.g. huesaturation=hue=120:colors=c+b for a set-colour swap
-#                         "kb": [z0, z1]?, "kbdur": s?, # slow eased zoom (supersampled); finishes after kbdur, then holds
+#                         "kb": [z0, z1]?, "kbdur": s?, "ease": bool?  # slow steady zoom (supersampled); stops after kbdur
+#                         "pre": "filters"?,            # applied to the source before the crop
 #                         "pulses": [[t, amount, frames], ..]?,  # scale punches at times inside the shot (a heartbeat)
 #                         "center": [cx, cy]?,          # what punch / pulses / kb zoom towards (output px, default 540,960)
 #                         "tile": n?, "tileflip": bool? # the shot repeated n x n, alternate tiles mirrored
@@ -26,6 +27,8 @@ parts = []
 try:
     for i, g in enumerate(S["segments"]):
         vf = []
+        if g.get("pre"):   # filters on the untouched source, before the crop (e.g. pad the top to lower the picture)
+            vf.append(g["pre"])
         if g.get("crop"):
             x, y, w, h = g["crop"]
             vf.append(f"crop={w}:{h}:{x}:{y}")
@@ -37,28 +40,27 @@ try:
         if g.get("mirror"):
             vf.append("hflip" if g["mirror"] == "h" else "vflip")
         cx, cy = g.get("center", [540, 960])
-        zoom = lambda k: (f"scale=w='2*trunc(540*{k})':h='2*trunc(960*{k})':eval=frame:flags=bicubic,"
-                          f"crop=1080:1920:'(iw-1080)*{cx}/1080':'(ih-1920)*{cy}/1920'")
+        # every zoom goes through zoompan, which keeps the frame size fixed and zooms about (cx, cy); the earlier
+        # scale-then-crop version silently anchored the zoom at the top-left corner
+        zp = lambda k: (f"zoompan=z='{k}':x='(iw-iw/zoom)*{cx}/1080':y='(ih-ih/zoom)*{cy}/1920'"
+                        f":d=1:s=1080x1920:fps={fps}")
         if g.get("punch"):
             a, n = g["punch"]
-            vf.append(zoom(f"(1+{a}*max(0,1-n/{n}))"))
+            vf.append(zp(f"1+{a}*max(0,1-in/{n})"))
         if g.get("pulses"):
-            terms = "+".join(f"{a}*between(n,{round(t * fps)},{round(t * fps) + nn})*(1-(n-{round(t * fps)})/{nn})"
+            terms = "+".join(f"{a}*between(in,{round(t * fps)},{round(t * fps) + nn})*(1-(in-{round(t * fps)})/{nn})"
                              for t, a, nn in g["pulses"])
-            vf.append(zoom(f"(1+{terms})"))
+            vf.append(zp(f"1+{terms}"))
         if g.get("vf"):
             vf.append(g["vf"])
-        if g.get("kb"):  # slow zoom, eased in and out; done at 3x size and scaled down so it glides instead of ticking
+        if g.get("kb"):  # slow zoom; done at 3x size and scaled down so it glides instead of ticking
             z0, z1 = g["kb"]
             total = g.get("dur") or (g["to"] - g["ss"]) / (g.get("speed") or 1)
             nfr = max(1, round(g.get("kbdur", total) * fps))      # the zoom finishes after kbdur seconds, then holds
-            u = f"min(1,n/{nfr})"
-            k = f"({z0}+({z1}-{z0})*({u}*{u}*(3-2*{u})))"
+            u = f"min(1,in/{nfr})"
+            e = f"({u}*{u}*(3-2*{u}))" if g.get("ease") else u    # steady drift by default; "ease": true for a soft start and stop
             SSF = 3
-            vf.append(f"scale={1080 * SSF}:{1920 * SSF}:flags=lanczos,"
-                      f"scale=w='2*trunc({540 * SSF}*{k})':h='2*trunc({960 * SSF}*{k})':eval=frame:flags=bicubic,"
-                      f"crop={1080 * SSF}:{1920 * SSF}:'(iw-{1080 * SSF})*{cx}/1080':'(ih-{1920 * SSF})*{cy}/1920',"
-                      f"scale=1080:1920:flags=lanczos")
+            vf.append(f"scale={1080 * SSF}:{1920 * SSF}:flags=lanczos," + zp(f"{z0}+({z1}-{z0})*{e}"))
         if g.get("tile"):  # n x n copies of the shot; with tileflip every other tile is mirrored
             n = g["tile"]; w, h = 1080 // n, 1920 // n
             cells = [(r, c) for r in range(n) for c in range(n)]

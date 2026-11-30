@@ -24,8 +24,8 @@ to the piece, then for those to be elegant, classic, slower and captioned in Eng
 
 | Film | Piece | Finished film | Length |
 |---|---|---|---|
-| BLACK OR WHITE? | Monochrome Enamel Hoops, ₹999 | `build/edit/pA_final.mp4` | 16.6 s |
-| ONLY THE HEARTS ARE BLUE | Aqua Heart Drops, ₹1,299 | `build/edit/pB_final.mp4` | 16.5 s |
+| BLACK OR WHITE? | Monochrome Enamel Hoops, ₹999 | `build/edit/pA_final.mp4` | 17.0 s |
+| ONLY THE HEARTS ARE BLUE | Aqua Heart Drops, ₹1,299 | `build/edit/pB_final.mp4` | 15.5 s |
 
 Review page: https://claude.ai/artifact/MnTQNFxmec6CFTqQW3scFP (private to the owner).
 
@@ -40,9 +40,12 @@ Review page: https://claude.ai/artifact/MnTQNFxmec6CFTqQW3scFP (private to the o
 - Earlier cuts kept for the record: the fast Hinglish cuts `pA_cut1.mp4` / `pB_cut1.mp4` (`pA_overlay.html`,
   `pB_overlay.html`) and the first slow overlays `pA2_*` / `pB2_*`. The owner rejected the Hinglish captions
   ("Dil hilta hai" in particular) and asked for slower, classic, English.
-- Reviews: two rounds of three independent lenses (AI tells, product fidelity, craft). Round 1 on the fast cuts:
-  hoops 7, aqua 5. Round 2 on the first slow cuts: hoops 6.5 to 7.5, aqua 6 to 8, no fidelity blocker; its fixes
-  (type cut by the seam, split price card, stepped zooms, captions too brief, set bluer than the stone) are in the finals.
+- Reviews (`review_product_films.json`): three rounds of independent lenses (AI tells, product fidelity, craft).
+  Round 1 on the fast cuts: hoops 7, aqua 5. Round 2 on the first slow cuts: hoops 6.5 to 7.5, aqua 6 to 8.
+  Round 3 on the next cut: hoops 7 to 7.5, aqua 6 to 6.5; no fidelity fault in any round. Every edit fix they
+  asked for is in the finals: type cut by the seam, split price card, stepped zooms, long dissolves that doubled the
+  piece (now 6-frame soft cuts or hard cuts), captions too brief, dust on the enamel, a heart paler than its set.
+  The finals themselves have not been scored.
 - Credits: 42 (6 stills at 2, 6 Kling O3 takes at 5; `mode: "pro"`, `sound: "off"`, 4 s). Balance 215.31. The slow
   recuts cost nothing.
 
@@ -59,6 +62,10 @@ Lessons from this round:
   side). Splitting letters on the seam only works for one large word, and only with the seam measured per frame.
 - Captions need their own clock: 36 or more frames fully visible for a sentence, clear of every dissolve.
 - A zoom on a still done at output size moves in whole-pixel steps and reads as a slideshow; do it at 3x and scale down.
+- ffmpeg `scale` with `eval=frame` followed by `crop` anchors the zoom at the top-left corner whatever centre is
+  asked for (crop keeps its first-frame size). compose3 now zooms with `zoompan`; check a zoom by measuring a fixed
+  edge in the picture.
+- A long cross-dissolve between two scales of the same piece shows it doubled. Use a 6-frame soft cut or a hard cut.
 
 ## What is where
 
