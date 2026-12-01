@@ -78,6 +78,54 @@ Lessons from this round:
   edge in the picture.
 - A long cross-dissolve between two scales of the same piece shows it doubled. Use a 6-frame soft cut or a hard cut.
 
+## Four more product films (1 Dec 2026)
+
+The owner approved the two crazy-edit films ("These 2 were good") and asked for two more on other in-stock pieces, then
+for the same two pieces as black-background reels "where we disassemble and assemble it", like the Prism Rivière reel.
+
+| Film | Piece | Finished film | Length |
+|---|---|---|---|
+| C. IN ONE WAVE (deep green set) | Verdant Eternity Band, ₹1,049 | `build/edit/pC_final.mp4` | 13.3 s |
+| D. THEN ONE OF MINT (ivory and mint sets) | Mint Pear Drop Earrings, ₹1,049 | `build/edit/pD_final.mp4` | 13.0 s |
+| E. EVERY STONE, ITS OWN SEAT (black, take-apart) | Verdant Eternity Band | `build/edit/pE_final.mp4` | 12.8 s |
+| F. FOUR STONES, ONE FINE FRAME (black, take-apart) | Mint Pear Drop Earrings | `build/edit/pF_final.mp4` | 13.8 s |
+
+Review page (all six product films): https://claude.ai/artifact/MnTQNFxmec6CFTqQW3scFP (private to the owner).
+
+- **C** is all stills. A wave-edged band, scalloped with a row of pavé dots, carries "Green." / "And clear." / "In one
+  wave." (the second beat cuts closer on the wave), then rolls down the frame as the wipe; three close-ups with
+  plaques, a tag, a chequer mosaic of the block and gloss set-ups, price card. `pC_overlay.html` + `pC_spec.json`.
+- **D** counts "One. Two. Three." over the clear stones on an ivory plate, then the mint plate blooms out of the mint
+  stone through a pear-shaped mask (`build/bloom.py`: two pixel-aligned stills, nothing painted), "Then one of mint.";
+  pear wipe, heartbeat on the stone, claws, the pair with the listing's styling tip, a chequer of both plates
+  (`build/mosaic.py`), price card. The ivory plate is an edit of the mint plate with one change (the set).
+- **E and F** follow the Prism Rivière reel's grammar on pure black: hook sentence with the live price, a close beat,
+  the piece comes apart, punch-ins with dot-and-line callouts name the parts, it goes back together, price card.
+  How the take-apart is made: a whole still on black; a taken-apart still that is an edit of it with one change (the
+  stones lifted out, the metal on the same pixels); one Kling O3 take with the whole still as first frame and the
+  taken-apart still as last frame; the reassembly is that take reversed. Stills that sit next to the take are scaled
+  to its geometry (`scale=1080:1910,pad=1080:1912:0:1`) so cuts do not jump. Black lets the edit move and resize the
+  piece with plain black padding. `pE_overlay.html` + `pE_spec.json`, `pF_overlay.html` + `pF_spec.json`.
+- New tools: `build/bloom.py`, `build/mosaic.py`, `build/padfill.py` (adds wall beside a still with real texture,
+  not a smear). `build/compose3.py` now turns every overlay frame to RGBA before laying it on: a mixed sequence made
+  ffmpeg drop one frame and double the next at every full-screen wipe (the approved films carry that hitch).
+
+Lessons from this round:
+
+- An "edit image 1, the one change that matters" prompt keeps a piece on the same pixels (0 px shift measured), which
+  makes two-plate devices possible: a set-colour change, and a whole / taken-apart pair for a first-and-last-frame take.
+- Kling O3 moves rigid stones cleanly between a first and last frame when the prompt says the metal does not move and
+  each stone "keeps its shape, facets, size and colour"; no morphing in either take.
+- Light-pass takes are a gamble: one grew small glints (replaced by the still after review), one grew star flares,
+  one grew stars and a light shaft. Prefer the still with an edit zoom.
+- A pair generated straight onto black came out with a glow twice. Editing the verified pair still ("replace the set
+  with pure black") gave a clean edge first time.
+- On black, check the post or clasp position against the listing before building the taken-apart view: the first
+  single earring had its post under the wrong stone.
+- ffmpeg's `pad` silently centres the picture when the offset does not fit; crop first if the piece has to sit low.
+- Credits on 1 Dec: 24 for C and D (7 stills, 2 takes), 47 off the balance for E and F (9 stills and 3 takes, 33 at
+  quoted prices; the two first-and-last-frame takes seem to be charged 12 each). Balance 144.31.
+
 ## What is where
 
 - `refs/` - listing photos used as references.
