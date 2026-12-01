@@ -1,0 +1,151 @@
+{
+ "fps": 24,
+ "overlay": "edit/ov_pE2",
+ "out": "edit/pE2_final.mp4",
+ "grain": 2,
+ "crf": 19,
+ "segments": [
+  {
+   "image": "out/p5_still_601.png",
+   "dur": 1.75,
+   "pre": "pad=1520:2927:0:239:black,crop=1520:2688:0:0",
+   "punch": [
+    0.06,
+    6
+   ],
+   "kb": [
+    1.0,
+    1.1
+   ],
+   "center": [
+    545,
+    606
+   ],
+   "vf": "colorlevels=rimin=0.025:gimin=0.025:bimin=0.025"
+  },
+  {
+   "image": "out/p5_still_601.png",
+   "dur": 1.375,
+   "pre": "pad=1520:3088:0:400:black",
+   "crop": [
+    134,
+    250,
+    1013,
+    1801
+   ],
+   "punch": [
+    0.25,
+    5
+   ],
+   "kb": [
+    1.0,
+    1.05
+   ],
+   "center": [
+    600,
+    1250
+   ],
+   "vf": "colorlevels=rimin=0.025:gimin=0.025:bimin=0.025"
+  },
+  {
+   "file": "takes/p5_x2_apart.mp4",
+   "ss": 0.0,
+   "to": 1.125,
+   "pre": "pad=1256:2223:88:113:black",
+   "vf": "colorlevels=rimin=0.025:gimin=0.025:bimin=0.025,colorchannelmixer=rr=0.97:bb=1.03,hue=s=0.94"
+  },
+  {
+   "image": "out/p5_still_602_x.png",
+   "dur": 0.75,
+   "pre": "scale=1080:1910:flags=lanczos,pad=1080:1912:0:1:black,pad=1256:2223:88:113:black",
+   "kb": [
+    1.0,
+    1.02
+   ],
+   "center": [
+    540,
+    880
+   ],
+   "vf": "colorlevels=rimin=0.025:gimin=0.025:bimin=0.025,colorchannelmixer=rr=0.97:bb=1.03,hue=s=0.94"
+  },
+  {
+   "image": "out/p5_still_602_x.png",
+   "dur": 1.125,
+   "pre": "pad=iw+420:ih:420:0:black",
+   "crop": [
+    0,
+    380,
+    1013,
+    1801
+   ],
+   "punch": [
+    0.08,
+    5
+   ],
+   "kb": [
+    1.0,
+    1.04
+   ],
+   "center": [
+    700,
+    900
+   ],
+   "vf": "colorlevels=rimin=0.025:gimin=0.025:bimin=0.025,colorchannelmixer=rr=0.97:bb=1.03,hue=s=0.94"
+  },
+  {
+   "image": "out/p5_still_602_x.png",
+   "dur": 1.125,
+   "crop": [
+    340,
+    887,
+    1013,
+    1801
+   ],
+   "punch": [
+    0.08,
+    5
+   ],
+   "kb": [
+    1.0,
+    1.04
+   ],
+   "center": [
+    597,
+    781
+   ],
+   "vf": "colorlevels=rimin=0.025:gimin=0.025:bimin=0.025,colorchannelmixer=rr=0.97:bb=1.03,hue=s=0.94"
+  },
+  {
+   "file": "takes/p5_x2_back.mp4",
+   "ss": 0.0,
+   "to": 0.75,
+   "reverse": true,
+   "pre": "pad=1256:2223:88:113:black",
+   "vf": "colorlevels=rimin=0.025:gimin=0.025:bimin=0.025,colorchannelmixer=rr=0.97:bb=1.03,hue=s=0.94"
+  },
+  {
+   "image": "out/p5_still_601.png",
+   "dur": 1.25,
+   "pre": "scale=1080:1910:flags=lanczos,pad=1080:1912:0:1:black,pad=1256:2223:88:113:black",
+   "punch": [
+    0.1,
+    6
+   ],
+   "kb": [
+    1.0,
+    1.12
+   ],
+   "center": [
+    540,
+    450
+   ],
+   "vf": "colorlevels=rimin=0.025:gimin=0.025:bimin=0.025"
+  },
+  {
+   "file": "takes/p5_card_glide.mp4",
+   "ss": 0.0,
+   "to": 3.5,
+   "vf": "colorlevels=rimin=0.025:gimin=0.025:bimin=0.025"
+  }
+ ]
+}

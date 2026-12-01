@@ -1,0 +1,97 @@
+<!doctype html><html><head><meta charset="utf-8"><title>Taken apart (Mint Pear Drop Earrings, black-void reel)</title>
+<link rel="stylesheet" href="../../../ads-500/kit/fonts.css">
+<style>
+  /* Black-void reel in the grammar of the Prism Riviere reel: the piece floats on pure black, comes apart with each
+     part named by a thin dot-and-line callout, snaps back together, then the price. Sentences are Cormorant Garamond
+     italic in bone; callouts and card data are small tracked Jost capitals; the one accent is the gold tone of its claws. */
+  :root{--bone:#F4F1EA;--dim:#CFCABC;--green:#D8B45A}
+  html,body{margin:0;width:1080px;height:1920px;overflow:hidden;background:transparent}
+  body{position:relative;font-family:"Jost",sans-serif;-webkit-font-smoothing:antialiased;color:var(--bone)}
+  .it{font-family:"Cormorant Garamond",serif;font-style:italic;font-weight:500;line-height:1.04;letter-spacing:.005em;white-space:nowrap}
+  .mid{position:absolute;left:0;right:0;text-align:center;opacity:0}
+  .lft{position:absolute;left:70px;text-align:left;opacity:0}
+  .caps{font-family:"Jost";font-style:normal;font-weight:500;font-size:28px;letter-spacing:.22em;text-transform:uppercase;white-space:nowrap;color:var(--dim)}
+  .full{position:absolute;inset:0;opacity:0}
+  .r{font-family:"Jost";font-style:normal;font-weight:400;font-size:.74em;margin-right:.04em}
+  /* callouts: a dot on the part, a hairline, a label */
+  #co{position:absolute;inset:0}
+  .lab{position:absolute;opacity:0;font-weight:500;font-size:29px;letter-spacing:.2em;text-transform:uppercase;white-space:nowrap;line-height:1.3;color:var(--bone)}
+  .lab small{display:block;font-size:26px;letter-spacing:.14em;color:var(--dim);font-weight:400}
+  #card{position:absolute;left:90px;top:270px;width:900px;text-align:center;opacity:0}
+  #card img{height:40px;display:block;margin:0 auto 10px}
+  #card .name{font-size:70px;line-height:1.05}
+  #card .sub{font-weight:400;font-size:29px;letter-spacing:.17em;text-transform:uppercase;margin:10px 0 14px;white-space:nowrap;color:var(--dim)}
+  #card .rule{height:1.5px;background:var(--green);width:200px;margin:0 auto 10px}
+  #card .amt{font-weight:500;font-size:98px;line-height:1;letter-spacing:-.01em;font-variant-numeric:lining-nums;margin-bottom:10px}
+  #card .amt .r{font-weight:400;font-size:.78em;margin-right:.04em}
+  #card .offer{font-weight:500;font-size:40px;letter-spacing:.1em;text-transform:uppercase;line-height:1.2;white-space:nowrap}
+  #card .cod{font-weight:400;font-size:33px;letter-spacing:.22em;text-transform:uppercase;margin-top:6px;white-space:nowrap;color:var(--dim)}
+</style></head><body>
+<!-- hook: the listing's own sentence, the price on the first frame -->
+<div class="it mid" id="h1" style="top:280px;font-size:100px">Three small lights,</div>
+<div class="it mid" id="h1b" style="top:388px;font-size:100px">then one of mint,</div>
+<div class="it mid" id="h2" style="top:506px;font-size:150px">for <span class="r">₹</span>1,049.</div>
+<!-- close beats -->
+<div class="it lft" id="m1" style="top:296px;font-size:92px">A pale mint pear,</div>
+<div class="lft caps" id="m1c" style="top:410px;font-size:26px;letter-spacing:.18em">Cubic zirconia · about 7 mm wide</div>
+<div class="it lft" id="m2" style="top:296px;font-size:88px">three clear ones beside it.</div>
+<div class="lft caps" id="m2c" style="top:406px;font-size:26px;letter-spacing:.18em">Pear-cut · fine claws</div>
+<!-- the piece comes apart -->
+<div class="it mid" id="a1" style="top:272px;font-size:92px">Four stones, one fine frame.</div>
+<svg id="co" width="1080" height="1920" viewBox="0 0 1080 1920"></svg>
+<div id="labs"></div>
+<!-- back together -->
+<div class="it mid" id="b1" style="top:290px;font-size:100px">Just below the lobe.</div>
+<div class="mid caps" id="b2" style="top:410px;font-size:26px;letter-spacing:.18em">About 18 mm long · sold as one pair</div>
+<div class="full" id="fl" style="background:#fff"></div>
+<div id="card"><img src="logo_white.png" alt="">
+  <div class="name it">Mint Pear Drop Earrings</div><div class="sub">18k gold tone · one pair · about 18 mm</div><div class="rule"></div>
+  <div class="amt"><span class="r">₹</span>1,049</div>
+  <div class="offer">Code BUY3 · 20% off on 3</div><div class="cod">Cash on delivery</div></div>
+<script src="fx.js"></script>
+<script>
+  // cuts (s): 0 hook | 2.0 the mint stone | 3.0 the clear stones | 4.0 comes apart | 5.125 apart, wide |
+  //           5.625 the stones | 7.0 the frame | 8.0 back together | 8.75 whole | 9.875 price card | 13.375 end
+  // callouts: [from, to, dot x, dot y, elbow x, elbow y, label x, label y, align, line 1, line 2]
+  const P = new URLSearchParams(location.search);
+  const CO = JSON.parse(P.get('co') || 'null') || [
+    [5.71, 6.96, 246, 520, 300, 520, 320, 484, 'left', 'Three clear pear cuts', 'cubic zirconia'],
+    [6.2, 6.96, 789, 693, 789, 664, 1012, 580, 'right', 'One pale mint pear cut', 'about 7 mm wide'],
+    [7.08, 7.96, 852, 884, 852, 962, 1012, 978, 'right', '18k gold tone claws', 'open gallery'],
+  ];
+  const svg = FX.E('co'), labs = FX.E('labs'), NS = 'http://www.w3.org/2000/svg';
+  const els = CO.map(c => {
+    const ln = document.createElementNS(NS, 'path'), dot = document.createElementNS(NS, 'circle');
+    ln.setAttribute('fill', 'none'); ln.setAttribute('stroke', '#F4F1EA'); ln.setAttribute('stroke-width', '1.6');
+    dot.setAttribute('r', '6'); dot.setAttribute('fill', '#F4F1EA');
+    svg.appendChild(ln); svg.appendChild(dot);
+    const lb = document.createElement('div'); lb.className = 'lab';
+    lb.innerHTML = c[9] + (c[10] ? `<small>${c[10]}</small>` : '');
+    lb.style.top = c[7] + 'px';
+    if (c[8] === 'right') { lb.style.right = (1080 - c[6]) + 'px'; lb.style.textAlign = 'right'; }
+    else if (c[8] === 'center') { lb.style.left = '0'; lb.style.right = '0'; lb.style.textAlign = 'center'; lb.style.marginLeft = (2 * (c[6] - 540)) + 'px'; }
+    else { lb.style.left = c[6] + 'px'; }
+    labs.appendChild(lb); return { ln, dot, lb };
+  });
+  function callouts(t) {
+    CO.forEach((c, i) => { const { ln, dot, lb } = els[i], on = t >= c[0] && t < c[1];
+      ln.style.display = dot.style.display = on ? '' : 'none'; lb.style.opacity = 0; if (!on) return;
+      const k = FX.out3((t - c[0]) / 0.2), len = Math.hypot(c[4] - c[2], c[5] - c[3]);          // the line draws on from the dot
+      const x = c[2] + (c[4] - c[2]) * k, y = c[3] + (c[5] - c[3]) * k;
+      ln.setAttribute('d', `M${c[2]} ${c[3]}L${x.toFixed(1)} ${y.toFixed(1)}`);
+      dot.setAttribute('cx', c[2]); dot.setAttribute('cy', c[3]); dot.setAttribute('r', (6 * Math.min(1, (t - c[0]) / 0.08)).toFixed(1));
+      lb.style.opacity = FX.clamp((t - c[0] - 0.12) / 0.12); });
+  }
+  window.setT = t => {
+    FX.words('h1', t, -1, 1.96, { fout: 0.1 }); FX.words('h1b', t, -1, 1.96, { fout: 0.1 });
+    FX.show('h2', t, 0, 1.96, 'cut');
+    FX.show('m1', t, 2.08, 2.96, 'up', 0.16); FX.soft('m1c', t, 2.2, 2.96, 0.2, 0.08, 8);
+    FX.show('m2', t, 3.08, 3.96, 'up', 0.16); FX.soft('m2c', t, 3.2, 3.96, 0.2, 0.08, 8);
+    FX.soft('a1', t, 4.2, 5.58, 0.25, 0.12, 12);
+    callouts(t);
+    FX.show('b1', t, 8.83, 9.83, 'pop', 0.16);
+    FX.soft('b2', t, 8.95, 9.83, 0.2, 0.08, 8);
+    FX.soft('card', t, 10.08, 99, 0.4, 0.4, 22);
+  };
+  window.setT(0);
+</script></body></html>

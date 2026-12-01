@@ -46,19 +46,18 @@
    ]
   },
   {
-   "file": "takes/p5_c611.mp4",
-   "ss": 0.5,
-   "to": 3.0,
-   "speed": 2.2222,
+   "file": "takes/p5_x_apart.mp4",
+   "ss": 0.0,
+   "to": 1.125,
    "pre": "pad=1256:2223:88:113:black"
   },
   {
-   "image": "out/p5_still_602.png",
+   "image": "out/p5_still_602_x.png",
    "dur": 0.75,
    "pre": "scale=1080:1910:flags=lanczos,pad=1080:1912:0:1:black,pad=1256:2223:88:113:black",
    "kb": [
     1.0,
-    1.03
+    1.02
    ],
    "center": [
     540,
@@ -66,7 +65,7 @@
    ]
   },
   {
-   "image": "out/p5_still_602.png",
+   "image": "out/p5_still_602_x.png",
    "dur": 1.125,
    "pre": "pad=iw+420:ih:420:0:black",
    "crop": [
@@ -89,7 +88,7 @@
    ]
   },
   {
-   "image": "out/p5_still_602.png",
+   "image": "out/p5_still_602_x.png",
    "dur": 1.125,
    "crop": [
     340,
@@ -111,11 +110,10 @@
    ]
   },
   {
-   "file": "takes/p5_c611.mp4",
-   "ss": 0.6667,
-   "to": 3.1667,
+   "file": "takes/p5_x_back.mp4",
+   "ss": 0.0,
+   "to": 0.75,
    "reverse": true,
-   "speed": 3.3333,
    "pre": "pad=1256:2223:88:113:black"
   },
   {
@@ -136,17 +134,9 @@
    ]
   },
   {
-   "image": "out/p5_still_601.png",
-   "dur": 3.5,
-   "pre": "crop=1520:2200:0:0,pad=1900:3360:190:860:black",
-   "kb": [
-    1.0,
-    1.03
-   ],
-   "center": [
-    540,
-    1230
-   ]
+   "file": "takes/p5_card_glide.mp4",
+   "ss": 0.0,
+   "to": 3.5
   }
  ]
 }

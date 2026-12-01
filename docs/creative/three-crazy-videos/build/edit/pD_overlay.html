@@ -26,9 +26,9 @@
   #card .cod{font-weight:400;font-size:33px;letter-spacing:.22em;text-transform:uppercase;margin-top:6px;white-space:nowrap}
 </style></head><body>
 <!-- the count: each word sits above the stone it counts, so the three step down the same diagonal as the stones -->
-<div class="it cnt" id="n1" style="left:84px;top:270px">One.</div>
-<div class="it cnt" id="n2" style="left:338px;top:385px">Two.</div>
-<div class="it cnt" id="n3" style="left:612px;top:500px">Three.</div>
+<div class="it mid" id="n1" style="top:290px;font-size:190px">One.</div>
+<div class="it mid" id="n2" style="top:290px;font-size:190px">Two.</div>
+<div class="it mid" id="n3" style="top:290px;font-size:190px">Three.</div>
 <div class="it mid" id="c4" style="top:300px;font-size:128px">Then one of mint.</div>
 <!-- the two facts land on the two beats of the stone -->
 <div class="it lft" id="h1" style="top:274px;font-size:104px">Pear-cut.</div>
@@ -43,14 +43,15 @@
   <div class="offer">Code BUY3 · 20% off on 3</div><div class="cod">Cash on delivery</div></div>
 <script src="fx.js"></script>
 <script>
-  // cuts (s): 0 one | 0.625 two | 1.25 three | 1.875 mint blooms | 3.375 the mint stone, beats at 3.675 3.975 4.675 4.975 |
-  //           5.375 claws | 6.625 pair | 8.125 mosaic 2x2 | 8.5417 3x3 | 8.9583 4x4 | 9.5417 price card | 13.0417 end
-  const CUTS = [[3.375, [770, 1120], [596, 1330]], [9.5417, [540, 960], [540, 1100]]];
+  // cuts (s): 0 one | 0.625 two | 1.25 three (each closer on its own stone) | 2.0 wide, mint blooms | 3.5 the mint stone,
+  //           beats at 3.7917 4.0833 4.7083 5.0 | 5.8333 claws | 7.0833 pair | 8.7917 mosaic 2x2 | 9.2083 3x3 | 9.625 4x4 |
+  //           10.2083 price card | 13.4583 end
+  const CUTS = [[3.5, [770, 1120], [596, 1330]], [10.2083, [458, 1263], [455, 1235]]];
   function iris(t) {                                   // closes onto `from` over 5 frames, opens out of `to` over 7
     const sv = FX.E('iris'); let size = null, c;
     for (const [cut, from, to] of CUTS) { const d = t - cut;
-      if (d >= -5 / 24 && d < 0) { size = 3600 * Math.pow(-d / (5 / 24), 2.2); c = from; }
-      else if (d >= 0 && d < 7 / 24) { size = 3600 * Math.pow(d / (7 / 24), 2.2); c = to; } }
+      if (d >= -5 / 24 && d < 0) { size = 5200 * Math.pow(-d / (5 / 24), 2.2); c = from; }
+      else if (d >= 0 && d < 6 / 24) { size = 5200 * Math.pow((d + 1 / 24) / (6 / 24), 2.2); c = to; } }
     if (size === null) { sv.style.opacity = 0; return; }
     const [x, y] = c, k = size, P = (a, b) => `${(x + a * k).toFixed(1)} ${(y + b * k).toFixed(1)}`;
     const pear = k < 1 ? '' : `M${P(0, -1.25)}C${P(0.55, -0.45)} ${P(0.95, 0.05)} ${P(0.95, 0.45)}C${P(0.95, 1.0)} ${P(0.5, 1.3)} ${P(0, 1.3)}` +
@@ -63,15 +64,15 @@
     el.style.transform = `scale(${s})`;
   }
   window.setT = t => {
-    FX.show('n1', t, 0, 1.83, 'cut');
-    FX.show('n2', t, 0.625, 1.83, 'pop', 0.14);
-    FX.show('n3', t, 1.25, 1.83, 'pop', 0.14);
-    FX.show('c4', t, 2.0, 3.17, 'pop', 0.16);
-    thump('h1', t, 3.675, 4.65, [3.675, 3.975]); thump('h2', t, 4.675, 5.34, [4.675, 4.975]);
-    FX.show('c5', t, 5.46, 6.58, 'up', 0.16);
-    FX.soft('tag', t, 6.83, 8.08, 0.22, 0.12, 14);
+    FX.show('n1', t, 0, 0.625, 'cut');
+    FX.show('n2', t, 0.625, 1.25, 'pop', 0.14);
+    FX.show('n3', t, 1.25, 2.0, 'pop', 0.14);
+    FX.show('c4', t, 2.125, 3.29, 'pop', 0.16);
+    thump('h1', t, 3.7917, 4.6667, [3.7917, 4.0833]); thump('h2', t, 4.7083, 5.79, [4.7083, 5.0]);
+    FX.show('c5', t, 5.92, 7.04, 'up', 0.16);
+    FX.soft('tag', t, 7.29, 8.75, 0.22, 0.12, 14);
     iris(t);
-    FX.soft('card', t, 9.75, 99, 0.4, 0.4, 26);
+    FX.soft('card', t, 10.42, 99, 0.4, 0.4, 26);
   };
   window.setT(0);
 </script></body></html>

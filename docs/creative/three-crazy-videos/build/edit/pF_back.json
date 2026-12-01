@@ -1,0 +1,69 @@
+{
+ "whole": "out/p6_still_721m.png",
+ "apart": "out/p6_still_722m.png",
+ "fps": 24,
+ "dissolve": 3,
+ "parts": [
+  {
+   "box": [
+    252,
+    242,
+    208,
+    272
+   ],
+   "seat": [
+    369,
+    983
+   ],
+   "order": 0,
+   "scale": 1.0
+  },
+  {
+   "box": [
+    427,
+    475,
+    240,
+    270
+   ],
+   "seat": [
+    563,
+    1229
+   ],
+   "order": 1,
+   "scale": 1.04
+  },
+  {
+   "box": [
+    650,
+    695,
+    201,
+    217
+   ],
+   "seat": [
+    768,
+    1413
+   ],
+   "order": 2,
+   "scale": 1.0
+  },
+  {
+   "box": [
+    790,
+    544,
+    480,
+    386
+   ],
+   "seat": [
+    1002,
+    1339
+   ],
+   "order": 3,
+   "scale": 1.04
+  }
+ ],
+ "out": "takes/p6_x_back.mp4",
+ "hold": 2,
+ "move": 8,
+ "stagger": 1.0,
+ "tail": 2
+}

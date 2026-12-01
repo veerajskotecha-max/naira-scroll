@@ -32,7 +32,7 @@ def plate(path, crop):
         left, right = smooth(a[:, 0]), smooth(a[:, -1])
         a = np.concatenate([np.repeat(left[:, None], pad, 1), a, np.repeat(right[:, None], pad, 1)], 1)
         if top > 0:
-            a = np.concatenate([np.repeat(smooth(a[0])[None], top, 0), a], 0)
+            a = np.concatenate([np.repeat(smooth(a[0], 401)[None], top, 0), a], 0)   # a wide blur: plain wall above
         im = Image.fromarray(a)
     return im
 
