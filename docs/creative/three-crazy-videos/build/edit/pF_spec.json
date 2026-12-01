@@ -1,0 +1,181 @@
+{
+ "fps": 24,
+ "overlay": "edit/ov_pF",
+ "out": "edit/pF_final.mp4",
+ "grain": 2,
+ "crf": 19,
+ "segments": [
+  {
+   "image": "out/p6_still_714.png",
+   "dur": 2.0,
+   "vf": "hue=s=0.88",
+   "punch": [
+    0.06,
+    6
+   ],
+   "kb": [
+    1.0,
+    1.1
+   ],
+   "center": [
+    540,
+    932
+   ]
+  },
+  {
+   "image": "out/p6_still_711.png",
+   "dur": 1.0,
+   "crop": [
+    480,
+    214,
+    1048,
+    1863
+   ],
+   "vf": "hue=s=0.88",
+   "punch": [
+    0.25,
+    5
+   ],
+   "kb": [
+    1.0,
+    1.05
+   ],
+   "center": [
+    544,
+    1150
+   ]
+  },
+  {
+   "image": "out/p6_still_711.png",
+   "dur": 1.0,
+   "crop": [
+    65,
+    45,
+    1048,
+    1863
+   ],
+   "vf": "hue=s=0.88",
+   "punch": [
+    0.08,
+    5
+   ],
+   "kb": [
+    1.0,
+    1.05
+   ],
+   "center": [
+    520,
+    1180
+   ]
+  },
+  {
+   "file": "takes/p6_c711.mp4",
+   "ss": 0.9167,
+   "to": 3.4167,
+   "speed": 2.2222,
+   "vf": "hue=s=0.88",
+   "pre": "pad=1350:2390:135:335:black"
+  },
+  {
+   "image": "out/p6_still_712.png",
+   "dur": 0.5,
+   "vf": "hue=s=0.88",
+   "pre": "scale=1080:1910:flags=lanczos,pad=1080:1912:0:1:black,pad=1350:2390:135:335:black",
+   "kb": [
+    1.0,
+    1.02
+   ],
+   "center": [
+    540,
+    850
+   ]
+  },
+  {
+   "image": "out/p6_still_712.png",
+   "dur": 1.375,
+   "vf": "hue=s=0.88",
+   "pre": "pad=1520:2888:0:200:black",
+   "crop": [
+    137,
+    38,
+    1086,
+    1925
+   ],
+   "punch": [
+    0.08,
+    5
+   ],
+   "kb": [
+    1.0,
+    1.03
+   ],
+   "center": [
+    540,
+    760
+   ]
+  },
+  {
+   "image": "out/p6_still_712.png",
+   "dur": 1.375,
+   "vf": "hue=s=0.88",
+   "crop": [
+    100,
+    500,
+    1216,
+    2156
+   ],
+   "punch": [
+    0.08,
+    5
+   ],
+   "kb": [
+    1.0,
+    1.03
+   ],
+   "center": [
+    560,
+    760
+   ]
+  },
+  {
+   "file": "takes/p6_c711.mp4",
+   "ss": 0.8333,
+   "to": 3.3333,
+   "reverse": true,
+   "speed": 3.3333,
+   "vf": "hue=s=0.88",
+   "pre": "pad=1350:2390:135:335:black"
+  },
+  {
+   "image": "out/p6_still_711.png",
+   "dur": 1.125,
+   "vf": "hue=s=0.88",
+   "pre": "scale=1080:1910:flags=lanczos,pad=1080:1912:0:1:black,pad=1350:2390:135:335:black",
+   "punch": [
+    0.1,
+    6
+   ],
+   "kb": [
+    1.0,
+    1.12
+   ],
+   "center": [
+    540,
+    708
+   ]
+  },
+  {
+   "image": "out/p6_still_714.png",
+   "dur": 3.5,
+   "vf": "hue=s=0.88",
+   "kb": [
+    1.0,
+    1.04
+   ],
+   "center": [
+    540,
+    1110
+   ]
+  }
+ ]
+}

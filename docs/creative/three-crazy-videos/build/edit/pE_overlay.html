@@ -1,0 +1,96 @@
+<!doctype html><html><head><meta charset="utf-8"><title>Taken apart (Verdant Eternity Band, black-void reel)</title>
+<link rel="stylesheet" href="../../../ads-500/kit/fonts.css">
+<style>
+  /* Black-void reel in the grammar of the Prism Riviere reel: the piece floats on pure black, comes apart with each
+     part named by a thin dot-and-line callout, snaps back together, then the price. Sentences are Cormorant Garamond
+     italic in bone; callouts and card data are small tracked Jost capitals; the one accent is the stone's green. */
+  :root{--bone:#F4F1EA;--dim:#C9CEC8;--green:#2FBF7F}
+  html,body{margin:0;width:1080px;height:1920px;overflow:hidden;background:transparent}
+  body{position:relative;font-family:"Jost",sans-serif;-webkit-font-smoothing:antialiased;color:var(--bone)}
+  .it{font-family:"Cormorant Garamond",serif;font-style:italic;font-weight:500;line-height:1.04;letter-spacing:.005em;white-space:nowrap}
+  .mid{position:absolute;left:0;right:0;text-align:center;opacity:0}
+  .lft{position:absolute;left:70px;text-align:left;opacity:0}
+  .caps{font-family:"Jost";font-style:normal;font-weight:500;font-size:28px;letter-spacing:.22em;text-transform:uppercase;white-space:nowrap;color:var(--dim)}
+  .full{position:absolute;inset:0;opacity:0}
+  .r{font-family:"Jost";font-style:normal;font-weight:400;font-size:.74em;margin-right:.04em}
+  /* callouts: a dot on the part, a hairline, a label */
+  #co{position:absolute;inset:0}
+  .lab{position:absolute;opacity:0;font-weight:500;font-size:29px;letter-spacing:.2em;text-transform:uppercase;white-space:nowrap;line-height:1.3;color:var(--bone)}
+  .lab small{display:block;font-size:26px;letter-spacing:.14em;color:var(--dim);font-weight:400}
+  #card{position:absolute;left:90px;top:270px;width:900px;text-align:center;opacity:0}
+  #card img{height:40px;display:block;margin:0 auto 10px}
+  #card .name{font-size:70px;line-height:1.05}
+  #card .sub{font-weight:400;font-size:29px;letter-spacing:.17em;text-transform:uppercase;margin:10px 0 14px;white-space:nowrap;color:var(--dim)}
+  #card .rule{height:1.5px;background:var(--green);width:200px;margin:0 auto 10px}
+  #card .amt{font-weight:500;font-size:98px;line-height:1;letter-spacing:-.01em;font-variant-numeric:lining-nums;margin-bottom:10px}
+  #card .amt .r{font-weight:400;font-size:.78em;margin-right:.04em}
+  #card .offer{font-weight:500;font-size:40px;letter-spacing:.1em;text-transform:uppercase;line-height:1.2;white-space:nowrap}
+  #card .cod{font-weight:400;font-size:33px;letter-spacing:.22em;text-transform:uppercase;margin-top:6px;white-space:nowrap;color:var(--dim)}
+</style></head><body>
+<!-- hook: one sentence, the price on the first frame -->
+<div class="it mid" id="h1" style="top:282px;font-size:108px">A wave of green,</div>
+<div class="it mid" id="h2" style="top:398px;font-size:150px">for <span class="r">₹</span>1,049.</div>
+<!-- close beat -->
+<div class="it lft" id="m1" style="top:288px;font-size:86px">Oval green stones,</div>
+<div class="it lft" id="m2" style="top:382px;font-size:86px">one clear wave.</div>
+<div class="lft caps" id="m3" style="top:494px;font-size:26px;letter-spacing:.18em">Cubic zirconia · clear pavé</div>
+<!-- the piece comes apart -->
+<div class="it mid" id="a1" style="top:288px;font-size:96px">Every stone, its own seat.</div>
+<svg id="co" width="1080" height="1920" viewBox="0 0 1080 1920"></svg>
+<div id="labs"></div>
+<!-- back together -->
+<div class="it mid" id="b1" style="top:274px;font-size:92px">Waterproof, tarnish free.</div>
+<div class="mid caps" id="b2" style="top:374px;font-size:26px">Silver tone · adjustable</div>
+<div class="full" id="fl" style="background:#fff"></div>
+<div id="card"><img src="logo_white.png" alt="">
+  <div class="name it">Verdant Eternity Band</div><div class="sub">Silver tone · adjustable · fits US 5 to 9</div><div class="rule"></div>
+  <div class="amt"><span class="r">₹</span>1,049</div>
+  <div class="offer">Code BUY3 · 20% off on 3</div><div class="cod">Cash on delivery</div></div>
+<script src="fx.js"></script>
+<script>
+  // cuts (s): 0 hook | 1.75 close | 3.125 comes apart | 4.25 apart, wide | 5.0 the stones | 6.125 the open back |
+  //           7.25 back together | 8.0 whole | 9.25 price card | 12.75 end
+  // callouts: [from, to, dot x, dot y, elbow x, elbow y, label x, label y, align, line 1, line 2]
+  const P = new URLSearchParams(location.search);
+  const CO = JSON.parse(P.get('co') || 'null') || [
+    [5.08, 6.09, 632, 927, 566, 927, 546, 890, 'right', 'Green cubic zirconia', 'about 5 × 4 mm each'],
+    [6.21, 7.22, 597, 781, 722, 781, 742, 744, 'left', 'Open back', 'fits US 5 to 9'],
+  ];
+  const svg = FX.E('co'), labs = FX.E('labs'), NS = 'http://www.w3.org/2000/svg';
+  const els = CO.map(c => {
+    const ln = document.createElementNS(NS, 'path'), dot = document.createElementNS(NS, 'circle');
+    ln.setAttribute('fill', 'none'); ln.setAttribute('stroke', '#F4F1EA'); ln.setAttribute('stroke-width', '1.6');
+    dot.setAttribute('r', '6'); dot.setAttribute('fill', '#F4F1EA');
+    svg.appendChild(ln); svg.appendChild(dot);
+    const lb = document.createElement('div'); lb.className = 'lab';
+    lb.innerHTML = c[9] + (c[10] ? `<small>${c[10]}</small>` : '');
+    lb.style.top = c[7] + 'px';
+    if (c[8] === 'right') { lb.style.right = (1080 - c[6]) + 'px'; lb.style.textAlign = 'right'; }
+    else if (c[8] === 'center') { lb.style.left = '0'; lb.style.right = '0'; lb.style.textAlign = 'center'; lb.style.marginLeft = (2 * (c[6] - 540)) + 'px'; }
+    else { lb.style.left = c[6] + 'px'; }
+    labs.appendChild(lb); return { ln, dot, lb };
+  });
+  function callouts(t) {
+    CO.forEach((c, i) => { const { ln, dot, lb } = els[i], on = t >= c[0] && t < c[1];
+      ln.style.display = dot.style.display = on ? '' : 'none'; lb.style.opacity = 0; if (!on) return;
+      const k = FX.out3((t - c[0]) / 0.2), len = Math.hypot(c[4] - c[2], c[5] - c[3]);          // the line draws on from the dot
+      const x = c[2] + (c[4] - c[2]) * k, y = c[3] + (c[5] - c[3]) * k;
+      ln.setAttribute('d', `M${c[2]} ${c[3]}L${x.toFixed(1)} ${y.toFixed(1)}`);
+      dot.setAttribute('cx', c[2]); dot.setAttribute('cy', c[3]); dot.setAttribute('r', (6 * Math.min(1, (t - c[0]) / 0.08)).toFixed(1));
+      lb.style.opacity = FX.clamp((t - c[0] - 0.12) / 0.12); });
+  }
+  window.setT = t => {
+    FX.words('h1', t, -1, 1.71, { fout: 0.1 });
+    FX.show('h2', t, 0, 1.71, 'cut');
+    FX.show('m1', t, 1.83, 3.08, 'up', 0.16);
+    FX.show('m2', t, 1.96, 3.08, 'up', 0.16);
+    FX.soft('m3', t, 2.08, 3.08, 0.2, 0.08, 8);
+    FX.soft('a1', t, 3.4, 4.96, 0.25, 0.12, 12);
+    callouts(t);
+    FX.show('b1', t, 8.08, 9.21, 'pop', 0.16);
+    FX.soft('b2', t, 8.2, 9.21, 0.2, 0.08, 8);
+    FX.flash('fl', t, [8.0], 2, 24, 0.35);
+    FX.soft('card', t, 9.45, 99, 0.4, 0.4, 22);
+  };
+  window.setT(0);
+</script></body></html>

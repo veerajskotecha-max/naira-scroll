@@ -130,6 +130,15 @@ try:
         shutil.copy(body, S["out"].replace(".mp4", "_body.mp4"))
         print(S["out"].replace(".mp4", "_body.mp4"))
         sys.exit(0)
+    # every overlay frame must be RGBA: a fully opaque or fully empty screenshot can be saved in another pixel layout,
+    # and a change of layout mid-sequence makes ffmpeg drop one frame and show the next twice
+    from PIL import Image
+    for fn in sorted(os.listdir(S["overlay"])):
+        if fn.endswith(".png"):
+            fp = os.path.join(S["overlay"], fn)
+            im = Image.open(fp)
+            if im.mode != "RGBA":
+                im.convert("RGBA").save(fp)
     cmd = ["ffmpeg", "-v", "error", "-y", "-i", body, "-framerate", str(fps), "-i", os.path.join(S["overlay"], "%04d.png")]
     # "grain": fine moving grain under the type, so stills and moving takes share one living texture
     gr = f"noise=c0s={S['grain']}:c0f=t+u," if S.get("grain") else ""

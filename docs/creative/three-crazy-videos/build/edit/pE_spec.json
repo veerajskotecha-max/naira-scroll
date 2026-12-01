@@ -1,0 +1,152 @@
+{
+ "fps": 24,
+ "overlay": "edit/ov_pE",
+ "out": "edit/pE_final.mp4",
+ "grain": 2,
+ "crf": 19,
+ "segments": [
+  {
+   "image": "out/p5_still_601.png",
+   "dur": 1.75,
+   "pre": "pad=1520:2927:0:239:black,crop=1520:2688:0:0",
+   "punch": [
+    0.06,
+    6
+   ],
+   "kb": [
+    1.0,
+    1.1
+   ],
+   "center": [
+    545,
+    606
+   ]
+  },
+  {
+   "image": "out/p5_still_603.png",
+   "dur": 1.375,
+   "pre": "pad=1520:3288:0:600:black",
+   "crop": [
+    100,
+    0,
+    1048,
+    1863
+   ],
+   "punch": [
+    0.25,
+    5
+   ],
+   "kb": [
+    1.0,
+    1.05
+   ],
+   "center": [
+    640,
+    1200
+   ]
+  },
+  {
+   "file": "takes/p5_c611.mp4",
+   "ss": 0.5,
+   "to": 3.0,
+   "speed": 2.2222,
+   "pre": "pad=1256:2223:88:113:black"
+  },
+  {
+   "image": "out/p5_still_602.png",
+   "dur": 0.75,
+   "pre": "scale=1080:1910:flags=lanczos,pad=1080:1912:0:1:black,pad=1256:2223:88:113:black",
+   "kb": [
+    1.0,
+    1.03
+   ],
+   "center": [
+    540,
+    880
+   ]
+  },
+  {
+   "image": "out/p5_still_602.png",
+   "dur": 1.125,
+   "pre": "pad=iw+420:ih:420:0:black",
+   "crop": [
+    0,
+    380,
+    1013,
+    1801
+   ],
+   "punch": [
+    0.08,
+    5
+   ],
+   "kb": [
+    1.0,
+    1.04
+   ],
+   "center": [
+    700,
+    900
+   ]
+  },
+  {
+   "image": "out/p5_still_602.png",
+   "dur": 1.125,
+   "crop": [
+    340,
+    887,
+    1013,
+    1801
+   ],
+   "punch": [
+    0.08,
+    5
+   ],
+   "kb": [
+    1.0,
+    1.04
+   ],
+   "center": [
+    597,
+    781
+   ]
+  },
+  {
+   "file": "takes/p5_c611.mp4",
+   "ss": 0.6667,
+   "to": 3.1667,
+   "reverse": true,
+   "speed": 3.3333,
+   "pre": "pad=1256:2223:88:113:black"
+  },
+  {
+   "image": "out/p5_still_601.png",
+   "dur": 1.25,
+   "pre": "scale=1080:1910:flags=lanczos,pad=1080:1912:0:1:black,pad=1256:2223:88:113:black",
+   "punch": [
+    0.1,
+    6
+   ],
+   "kb": [
+    1.0,
+    1.12
+   ],
+   "center": [
+    540,
+    450
+   ]
+  },
+  {
+   "image": "out/p5_still_601.png",
+   "dur": 3.5,
+   "pre": "crop=1520:2200:0:0,pad=1900:3360:190:860:black",
+   "kb": [
+    1.0,
+    1.03
+   ],
+   "center": [
+    540,
+    1230
+   ]
+  }
+ ]
+}
