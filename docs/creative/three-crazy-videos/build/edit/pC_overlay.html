@@ -1,0 +1,94 @@
+<!doctype html><html><head><meta charset="utf-8"><title>In one wave (Verdant Eternity Band, crazy edit)</title>
+<link rel="stylesheet" href="../../../ads-500/kit/fonts.css">
+<style>
+  /* The crazy edit at the approved pace. Everything is coded to the piece: the green of its oval stones, the clear
+     white of its pave and the wave that joins them. A wave-edged band (scalloped with a row of pave dots) carries the
+     three hook words, then rolls down the frame as the wipe. Sentences are Cormorant Garamond italic; card data is
+     Jost capitals. */
+  :root{--deep:#0D3A29;--green:#0F7B4C;--clear:#F1F5F3;--line:#DCE5E0}
+  html,body{margin:0;width:1080px;height:1920px;overflow:hidden;background:transparent}
+  body{position:relative;font-family:"Jost",sans-serif;-webkit-font-smoothing:antialiased}
+  .it{font-family:"Cormorant Garamond",serif;font-style:italic;font-weight:500;line-height:1.04;letter-spacing:.005em;white-space:nowrap}
+  .full{position:absolute;inset:0;opacity:0}
+  .mid{position:absolute;left:0;right:0;text-align:center;opacity:0;will-change:transform,opacity}
+  /* detail labels: three small plaques in the piece's three colours */
+  .lab span{display:inline-block;font-size:66px;line-height:1;padding:20px 40px 26px;outline:1.5px solid var(--line);outline-offset:-9px;box-shadow:0 10px 28px rgba(0,0,0,.3)}
+  #tag span{display:inline-block;background:var(--clear);color:var(--deep);font-size:64px;line-height:1.08;padding:26px 46px 30px;
+            outline:1.5px solid var(--green);outline-offset:-10px;box-shadow:0 10px 28px rgba(0,0,0,.28)}
+  #card{position:absolute;left:90px;top:270px;width:900px;box-sizing:border-box;padding:22px 30px 22px;text-align:center;opacity:0;
+        background:var(--clear);color:var(--deep);outline:1.5px solid var(--green);outline-offset:-10px;box-shadow:0 10px 28px rgba(0,0,0,.28)}
+  #card img{height:38px;display:block;margin:0 auto 4px}
+  #card .name{font-size:66px;line-height:1.05}
+  #card .sub{font-weight:400;font-size:30px;letter-spacing:.16em;text-transform:uppercase;margin:8px 0 12px;white-space:nowrap}
+  #card .rule{height:1.5px;background:var(--green);width:200px;margin:0 auto 8px}
+  #card .amt{font-weight:500;font-size:94px;line-height:1;letter-spacing:-.01em;font-variant-numeric:lining-nums;margin-bottom:8px}
+  #card .amt .r{font-weight:400;font-size:.78em;margin-right:.04em}
+  #card .offer{font-weight:500;font-size:40px;letter-spacing:.1em;text-transform:uppercase;line-height:1.2;white-space:nowrap}
+  #card .cod{font-weight:400;font-size:33px;letter-spacing:.22em;text-transform:uppercase;margin-top:6px;white-space:nowrap}
+</style></head><body>
+<!-- the wave band: a field above a wavy edge, an optional clear stripe inside it, and pave dots that scallop each edge -->
+<svg id="wv" width="1080" height="1920" viewBox="0 0 1080 1920" style="position:absolute;inset:0">
+  <path id="fA"/><path id="fB" fill="#F1F5F3"/>
+  <path id="dA" fill="none" stroke="#F8FBF9" stroke-width="15" stroke-linecap="round" stroke-dasharray="0.1 23"/>
+  <path id="dB" fill="none" stroke="#F8FBF9" stroke-width="15" stroke-linecap="round" stroke-dasharray="0.1 23"/>
+</svg>
+<div class="it mid" id="w1" style="top:278px;font-size:200px;color:var(--clear)">Green.</div>
+<div class="it mid" id="w2" style="top:294px;font-size:172px;color:var(--deep)">And clear.</div>
+<div class="it mid" id="w3" style="top:270px;font-size:172px;color:var(--clear)">In one wave.</div>
+<!-- details -->
+<div class="it mid lab" id="l1" style="top:286px;left:64px;right:auto;text-align:left"><span style="background:var(--green);color:#fff">Oval green stones</span></div>
+<div class="it mid lab" id="l2" style="top:300px;left:64px;right:auto;text-align:left"><span style="background:var(--clear);color:var(--deep);outline-color:var(--green)">Clear pavé</span></div>
+<div class="it mid lab" id="l3" style="top:286px"><span style="background:var(--deep);color:var(--clear)">Open back, fits US 5 to 9</span></div>
+<div class="it mid" id="tag" style="top:286px"><span>For a festive evening,<br>or stacked with plain bands.</span></div>
+<div class="full" id="fl" style="background:#fff"></div>
+<div id="card"><img src="logo_ink.png" alt="">
+  <div class="name it">Verdant Eternity Band</div><div class="sub">Silver tone · adjustable · fits US 5 to 9</div><div class="rule"></div>
+  <div class="amt"><span class="r">₹</span>1,049</div>
+  <div class="offer">Code BUY3 · 20% off on 3</div><div class="cod">Cash on delivery</div></div>
+<script src="fx.js"></script>
+<script>
+  // cuts (s): 0 green | 0.8 clear | 1.6 one wave | 3.0 oval stones | 4.25 pave | 5.5 open back | 6.75 tag |
+  //           8.4167 mosaic 2x2 | 8.8333 3x3 | 9.25 4x4 | 9.8333 price card | 13.3333 end
+  const C1 = 3.0, C2 = 9.8333, EDGE = 540, STRIPE = 150, GREEN = '#0F7B4C', CLEAR = '#F1F5F3';
+  const TAU = Math.PI * 2;
+  // a wavy line across the frame at height y: points left to right
+  const wave = (y, t, amp = 20, lam = 360, speed = 0.33, ph = 0) => {
+    const p = []; for (let x = -60; x <= 1140; x += 15) p.push([x, y + amp * Math.sin(TAU * (x / lam - speed * t) + ph)]); return p; };
+  const L = pts => pts.map(([x, y]) => `${x.toFixed(1)} ${y.toFixed(1)}`).join('L');
+  const above = pts => `M-60 -80H1140L${L([...pts].reverse())}Z`;                       // everything above a wave
+  const below = pts => `M-60 2000H1140L${L([...pts].reverse())}Z`;                      // everything below a wave
+  const between = (a, b) => `M${L(a)}L${L([...b].reverse())}Z`;                         // the strip between two waves
+  window.setT = t => {
+    const fA = FX.E('fA'), fB = FX.E('fB'), dA = FX.E('dA'), dB = FX.E('dB');
+    let yb = null, top = null, stripe = false, fill = GREEN, sw = STRIPE;                            // edge height, exit edge, clear stripe?
+    if (t < 0.8) { yb = EDGE; }
+    else if (t < 1.6) { yb = EDGE; fill = CLEAR; }
+    else if (t < C1) { stripe = true; const k = t < C1 - 7 / 24 ? 0 : FX.out3((t - (C1 - 7 / 24)) / (7 / 24)); yb = EDGE + (2160 - EDGE) * k; sw = 84 + (STRIPE - 84) * k; }
+    else if (t < C1 + 6 / 24) { top = -80 + 2100 * Math.pow((t - C1) / (6 / 24), 1.8); }
+    else if (t >= C2 - 7 / 24 && t < C2) { stripe = true; yb = -90 + 2250 * FX.out3((t - (C2 - 7 / 24)) / (7 / 24)); }
+    else if (t >= C2 && t < C2 + 6 / 24) { top = -80 + 2100 * Math.pow((t - C2) / (6 / 24), 1.8); }
+    const show = (el, on) => { el.style.display = on ? '' : 'none'; };
+    show(fA, yb !== null || top !== null); show(fB, stripe); show(dA, yb !== null || top !== null); show(dB, stripe);
+    let inner = null;
+    if (yb !== null) {
+      const e = wave(yb, t);
+      if (stripe) { inner = wave(yb - sw, t, 14, 360, 0.33, 0.5);
+        fA.setAttribute('d', above(inner)); fA.setAttribute('fill', GREEN);
+        fB.setAttribute('d', between(inner, e)); dB.setAttribute('d', 'M' + L(inner)); }
+      else { fA.setAttribute('d', above(e)); fA.setAttribute('fill', fill); }
+      dA.setAttribute('d', 'M' + L(e));
+    } else if (top !== null) {                                                          // the green field leaves downwards
+      const e = wave(top, t); fA.setAttribute('d', below(e)); fA.setAttribute('fill', GREEN); dA.setAttribute('d', 'M' + L(e));
+    }
+    FX.show('w1', t, 0, 0.8, 'cut');
+    FX.show('w2', t, 0.8, 1.6, 'pop', 0.14);
+    FX.show('w3', t, 1.6, C1 - 7 / 24, 'pop', 0.16);
+    FX.show('l1', t, 3.33, 4.22, 'up', 0.16);
+    FX.show('l2', t, 4.33, 5.47, 'up', 0.16);
+    FX.show('l3', t, 5.58, 6.72, 'up', 0.16);
+    FX.soft('tag', t, 6.95, 8.38, 0.22, 0.12, 14);
+    FX.flash('fl', t, [1.6], 2, 24, 0.3);
+    FX.soft('card', t, 10.05, 99, 0.4, 0.4, 26);
+  };
+  window.setT(0);
+</script></body></html>

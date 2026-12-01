@@ -1,0 +1,15 @@
+{"fps": 24, "overlay": "edit/ov_pC", "out": "edit/pC_final.mp4", "grain": 3, "crf": 20,
+ "segments": [
+  {"image": "out/p3_still_401.png", "dur": 3.0, "crop": [133, 242, 1267, 2252],
+   "pulses": [[0.0, 0.05, 6], [0.8, 0.05, 6], [1.6, 0.06, 6]], "kb": [1.0, 1.04], "center": [540, 1090]},
+  {"image": "out/p3_still_402.png", "dur": 1.25, "pre": "pad=iw+260:ih:260:0,fillborders=left=260:mode=smear", "crop": [0, 0, 1520, 2688],
+   "punch": [0.05, 5], "kb": [1.0, 1.04], "center": [640, 900]},
+  {"image": "out/p3_still_402.png", "dur": 1.25, "pre": "pad=iw+260:ih:260:0,fillborders=left=260:mode=smear", "crop": [40, 640, 1126, 2002],
+   "punch": [0.05, 5], "kb": [1.0, 1.05], "center": [700, 900]},
+  {"image": "out/p3_still_403.png", "dur": 1.25, "punch": [0.05, 5], "kb": [1.0, 1.04], "center": [540, 1050]},
+  {"image": "out/p3_still_401.png", "dur": 1.6667, "pulses": [[0.2, 0.04, 6]], "kb": [1.0, 1.06], "center": [545, 1080]},
+  {"image": "out/p3_mosaic_2.png", "dur": 0.4167, "punch": [0.04, 4]},
+  {"image": "out/p3_mosaic_3.png", "dur": 0.4167, "punch": [0.04, 4]},
+  {"image": "out/p3_mosaic_4.png", "dur": 0.5833, "punch": [0.04, 4]},
+  {"image": "out/p3_still_401.png", "dur": 3.5, "crop": [133, 60, 1267, 2252], "kb": [1.0, 1.03], "center": [540, 1240]}
+ ]}

@@ -1,0 +1,77 @@
+<!doctype html><html><head><meta charset="utf-8"><title>Then one of mint (Mint Pear Drop Earrings, crazy edit)</title>
+<link rel="stylesheet" href="../../../ads-500/kit/fonts.css">
+<style>
+  /* The crazy edit at the approved pace: a count over the three clear stones, the mint blooming out of the fourth,
+     a pear-shaped wipe, a heartbeat on the stone, the piece multiplied on its two sets. Sentences are Cormorant
+     Garamond italic in a deep leaf green; card data is Jost capitals. Everything is coded to the piece: ivory for
+     the clear stones, pale mint for the pear, the gold tone of its claws. */
+  :root{--leaf:#2B3D1E;--mint:#CBD8A6;--ivory:#FBF6EA;--gold:#C9A24A}
+  html,body{margin:0;width:1080px;height:1920px;overflow:hidden;background:transparent}
+  body{position:relative;font-family:"Jost",sans-serif;-webkit-font-smoothing:antialiased;color:var(--leaf)}
+  .it{font-family:"Cormorant Garamond",serif;font-style:italic;font-weight:500;line-height:1.04;letter-spacing:.005em;white-space:nowrap}
+  .mid{position:absolute;left:0;right:0;text-align:center;opacity:0}
+  .cnt{position:absolute;opacity:0;font-size:150px;transform-origin:20% 70%}
+  .lft{position:absolute;left:70px;text-align:left;opacity:0;transform-origin:0 60%}
+  #tag span{display:inline-block;background:var(--ivory);color:var(--leaf);font-size:64px;line-height:1.08;padding:26px 46px 30px;
+            outline:1.5px solid var(--gold);outline-offset:-10px;box-shadow:0 10px 28px rgba(43,61,30,.18)}
+  #card{position:absolute;left:90px;top:270px;width:900px;box-sizing:border-box;padding:20px 26px 20px;text-align:center;opacity:0;
+        background:var(--ivory);color:var(--leaf);outline:1.5px solid var(--gold);outline-offset:-10px;box-shadow:0 10px 28px rgba(43,61,30,.18)}
+  #card img{height:38px;display:block;margin:0 auto 4px}
+  #card .name{font-size:66px;line-height:1.05}
+  #card .sub{font-weight:400;font-size:30px;letter-spacing:.16em;text-transform:uppercase;margin:8px 0 12px;white-space:nowrap}
+  #card .rule{height:1.5px;background:var(--gold);width:200px;margin:0 auto 8px}
+  #card .amt{font-weight:500;font-size:94px;line-height:1;letter-spacing:-.01em;font-variant-numeric:lining-nums;margin-bottom:8px}
+  #card .amt .r{font-weight:400;font-size:.78em;margin-right:.04em}
+  #card .offer{font-weight:500;font-size:40px;letter-spacing:.1em;text-transform:uppercase;line-height:1.2;white-space:nowrap}
+  #card .cod{font-weight:400;font-size:33px;letter-spacing:.22em;text-transform:uppercase;margin-top:6px;white-space:nowrap}
+</style></head><body>
+<!-- the count: each word sits above the stone it counts, so the three step down the same diagonal as the stones -->
+<div class="it cnt" id="n1" style="left:84px;top:270px">One.</div>
+<div class="it cnt" id="n2" style="left:338px;top:385px">Two.</div>
+<div class="it cnt" id="n3" style="left:612px;top:500px">Three.</div>
+<div class="it mid" id="c4" style="top:300px;font-size:128px">Then one of mint.</div>
+<!-- the two facts land on the two beats of the stone -->
+<div class="it lft" id="h1" style="top:274px;font-size:104px">Pear-cut.</div>
+<div class="it lft" id="h2" style="top:274px;font-size:104px">Pale mint green.</div>
+<div class="it mid" id="c5" style="top:290px;font-size:88px">Fine claws, 18k gold tone.</div>
+<div class="it mid" id="tag" style="top:286px"><span>With white or ivory,<br>hair tucked back.</span></div>
+<!-- pear wipe: a leaf-green field with a pear-shaped hole that closes on the old shot and opens on the new one -->
+<svg id="iris" width="1080" height="1920" viewBox="0 0 1080 1920" style="position:absolute;inset:0;opacity:0"><path id="irisp" fill="#2B3D1E" fill-rule="evenodd"/></svg>
+<div id="card"><img src="logo_ink.png" alt="">
+  <div class="name it">Mint Pear Drop Earrings</div><div class="sub">Gold tone · one pair · about 18 mm long</div><div class="rule"></div>
+  <div class="amt"><span class="r">₹</span>1,049</div>
+  <div class="offer">Code BUY3 · 20% off on 3</div><div class="cod">Cash on delivery</div></div>
+<script src="fx.js"></script>
+<script>
+  // cuts (s): 0 one | 0.625 two | 1.25 three | 1.875 mint blooms | 3.125 the mint stone, beats at 3.425 3.725 4.425 4.725 |
+  //           5.125 claws | 6.375 pair | 7.875 mosaic 2x2 | 8.2917 3x3 | 8.7083 4x4 | 9.2917 price card | 12.7917 end
+  const CUTS = [[3.125, [770, 1120], [596, 1330]], [9.2917, [540, 960], [540, 1100]]];
+  function iris(t) {                                   // closes onto `from` over 5 frames, opens out of `to` over 7
+    const sv = FX.E('iris'); let size = null, c;
+    for (const [cut, from, to] of CUTS) { const d = t - cut;
+      if (d >= -5 / 24 && d < 0) { size = 3600 * Math.pow(-d / (5 / 24), 2.2); c = from; }
+      else if (d >= 0 && d < 7 / 24) { size = 3600 * Math.pow(d / (7 / 24), 2.2); c = to; } }
+    if (size === null) { sv.style.opacity = 0; return; }
+    const [x, y] = c, k = size, P = (a, b) => `${(x + a * k).toFixed(1)} ${(y + b * k).toFixed(1)}`;
+    const pear = k < 1 ? '' : `M${P(0, -1.25)}C${P(0.55, -0.45)} ${P(0.95, 0.05)} ${P(0.95, 0.45)}C${P(0.95, 1.0)} ${P(0.5, 1.3)} ${P(0, 1.3)}` +
+      `C${P(-0.5, 1.3)} ${P(-0.95, 1.0)} ${P(-0.95, 0.45)}C${P(-0.95, 0.05)} ${P(-0.55, -0.45)} ${P(0, -1.25)}Z`;
+    FX.E('irisp').setAttribute('d', 'M0 0H1080V1920H0Z' + pear); sv.style.opacity = 1;
+  }
+  function thump(id, t, a, b, beats) {                 // a line that lands on a beat and kicks again on the later ones
+    const el = FX.E(id), on = t >= a && t < b; el.style.opacity = on ? FX.clamp((b - t) / 0.2) : 0; if (!on) return;
+    let s = 1; for (const c of beats) { const k = (t - c) / 0.2; if (k >= 0 && k < 1) s = Math.max(s, 1 + 0.12 * (1 - FX.out3(k))); }
+    el.style.transform = `scale(${s})`;
+  }
+  window.setT = t => {
+    FX.show('n1', t, 0, 1.83, 'cut');
+    FX.show('n2', t, 0.625, 1.83, 'pop', 0.14);
+    FX.show('n3', t, 1.25, 1.83, 'pop', 0.14);
+    FX.show('c4', t, 2.125, 2.96, 'pop', 0.16);
+    thump('h1', t, 3.425, 4.4, [3.425, 3.725]); thump('h2', t, 4.425, 5.09, [4.425, 4.725]);
+    FX.show('c5', t, 5.21, 6.33, 'up', 0.16);
+    FX.soft('tag', t, 6.58, 7.83, 0.22, 0.12, 14);
+    iris(t);
+    FX.soft('card', t, 9.5, 99, 0.4, 0.4, 26);
+  };
+  window.setT(0);
+</script></body></html>

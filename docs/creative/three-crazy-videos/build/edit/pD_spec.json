@@ -1,0 +1,14 @@
+{"fps": 24, "overlay": "edit/ov_pD", "out": "edit/pD_final.mp4", "grain": 3, "crf": 20,
+ "segments": [
+  {"image": "out/p4_still_504.png", "dur": 1.875, "vf": "hue=s=0.88",
+   "pulses": [[0.0, 0.05, 6], [0.625, 0.05, 6], [1.25, 0.05, 6]], "kb": [1.0, 1.03], "center": [380, 1010]},
+  {"file": "takes/p4_hook_bloom.mp4", "ss": 0.0, "to": 1.25, "vf": "hue=s=0.88", "punch": [0.06, 6], "center": [770, 1120]},
+  {"image": "out/p4_still_503.png", "dur": 2.0, "crop": [560, 406, 950, 1689], "vf": "hue=s=0.88",
+   "pulses": [[0.3, 0.06, 6], [0.6, 0.04, 6], [1.3, 0.06, 6], [1.6, 0.04, 6]], "center": [596, 1330]},
+  {"image": "out/p4_still_503.png", "dur": 1.25, "crop": [77, 227, 1013, 1801], "vf": "hue=s=0.88", "punch": [0.05, 5], "kb": [1.0, 1.04], "center": [480, 1250]},
+  {"image": "out/p4_still_501.png", "dur": 1.5, "punch": [0.05, 5], "kb": [1.0, 1.05], "center": [540, 1100]},
+  {"image": "out/p4_mosaic_2.png", "dur": 0.4167, "vf": "hue=s=0.88", "punch": [0.04, 4]},
+  {"image": "out/p4_mosaic_3.png", "dur": 0.4167, "vf": "hue=s=0.88", "punch": [0.04, 4]},
+  {"image": "out/p4_mosaic_4.png", "dur": 0.5833, "vf": "hue=s=0.88", "punch": [0.04, 4]},
+  {"image": "out/p4_still_501.png", "dur": 3.5, "kb": [1.0, 1.03], "center": [540, 1100]}
+ ]}
