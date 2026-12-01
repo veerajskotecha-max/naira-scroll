@@ -36,10 +36,10 @@
 <div class="it mid" id="w2" style="top:294px;font-size:172px;color:var(--deep)">And clear.</div>
 <div class="it mid" id="w3" style="top:270px;font-size:172px;color:var(--clear)">In one wave.</div>
 <!-- details -->
-<div class="it mid lab" id="l1" style="top:286px;left:64px;right:auto;text-align:left"><span style="background:var(--green);color:#fff">Oval green stones</span></div>
+<div class="it mid lab" id="l1" style="top:270px;left:64px;right:auto;text-align:left"><span style="background:var(--green);color:#fff;font-size:58px;padding:20px 28px 26px">Green cubic zirconia</span></div>
 <div class="it mid lab" id="l2" style="top:300px;left:64px;right:auto;text-align:left"><span style="background:var(--clear);color:var(--deep);outline-color:var(--green)">Clear pavé</span></div>
-<div class="it mid lab" id="l3" style="top:286px"><span style="background:var(--deep);color:var(--clear)">Open back, fits US 5 to 9</span></div>
-<div class="it mid" id="tag" style="top:286px"><span>For a festive evening,<br>or stacked with plain bands.</span></div>
+<div class="it mid lab" id="l3" style="top:1124px;left:610px;right:auto;text-align:left"><span style="background:var(--deep);color:var(--clear)">Open back</span></div>
+<div class="it mid" id="tag" style="top:286px"><span>A festive evening,<br>or a stack of plain bands.</span></div>
 <div class="full" id="fl" style="background:#fff"></div>
 <div id="card"><img src="logo_ink.png" alt="">
   <div class="name it">Verdant Eternity Band</div><div class="sub">Silver tone · adjustable · fits US 5 to 9</div><div class="rule"></div>
@@ -47,9 +47,9 @@
   <div class="offer">Code BUY3 · 20% off on 3</div><div class="cod">Cash on delivery</div></div>
 <script src="fx.js"></script>
 <script>
-  // cuts (s): 0 green | 0.8 clear | 1.6 one wave | 3.0 oval stones | 4.25 pave | 5.5 open back | 6.75 tag |
-  //           8.4167 mosaic 2x2 | 8.8333 3x3 | 9.25 4x4 | 9.8333 price card | 13.3333 end
-  const C1 = 3.0, C2 = 9.8333, EDGE = 540, STRIPE = 150, GREEN = '#0F7B4C', CLEAR = '#F1F5F3';
+  // cuts (s): 0 green | 0.7083 clear (closer on the wave) | 1.7083 one wave | 3.0 stones | 4.375 pave | 5.5 open back |
+  //           6.75 tag | 8.4167 mosaic 2x2 | 8.8333 3x3 | 9.25 4x4 | 9.8333 price card | 13.3333 end
+  const T1 = 17 / 24, T2 = 41 / 24, C1 = 3.0, C2 = 9.8333, EDGE = 540, STRIPE = 150, GREEN = '#0F7B4C', CLEAR = '#F1F5F3';
   const TAU = Math.PI * 2;
   // a wavy line across the frame at height y: points left to right
   const wave = (y, t, amp = 20, lam = 360, speed = 0.33, ph = 0) => {
@@ -61,12 +61,12 @@
   window.setT = t => {
     const fA = FX.E('fA'), fB = FX.E('fB'), dA = FX.E('dA'), dB = FX.E('dB');
     let yb = null, top = null, stripe = false, fill = GREEN, sw = STRIPE;                            // edge height, exit edge, clear stripe?
-    if (t < 0.8) { yb = EDGE; }
-    else if (t < 1.6) { yb = EDGE; fill = CLEAR; }
-    else if (t < C1) { stripe = true; const k = t < C1 - 7 / 24 ? 0 : FX.out3((t - (C1 - 7 / 24)) / (7 / 24)); yb = EDGE + (2160 - EDGE) * k; sw = 84 + (STRIPE - 84) * k; }
-    else if (t < C1 + 6 / 24) { top = -80 + 2100 * Math.pow((t - C1) / (6 / 24), 1.8); }
+    if (t < T1) { yb = EDGE; }
+    else if (t < T2) { yb = EDGE; fill = CLEAR; }
+    else if (t < C1) { stripe = true; const k = t < C1 - 7 / 24 ? 0 : FX.out3((t - (C1 - 7 / 24)) / (7 / 24)); yb = EDGE + (2160 - EDGE) * k; sw = 60 + (STRIPE - 60) * k; }
+    else if (t < C1 + 5 / 24) { top = -80 + 2250 * Math.pow((t - C1 + 1 / 24) / (5 / 24), 1.2); }
     else if (t >= C2 - 7 / 24 && t < C2) { stripe = true; yb = -90 + 2250 * FX.out3((t - (C2 - 7 / 24)) / (7 / 24)); }
-    else if (t >= C2 && t < C2 + 6 / 24) { top = -80 + 2100 * Math.pow((t - C2) / (6 / 24), 1.8); }
+    else if (t >= C2 && t < C2 + 5 / 24) { top = -80 + 2250 * Math.pow((t - C2 + 1 / 24) / (5 / 24), 1.2); }
     const show = (el, on) => { el.style.display = on ? '' : 'none'; };
     show(fA, yb !== null || top !== null); show(fB, stripe); show(dA, yb !== null || top !== null); show(dB, stripe);
     let inner = null;
@@ -77,17 +77,20 @@
         fB.setAttribute('d', between(inner, e)); dB.setAttribute('d', 'M' + L(inner)); }
       else { fA.setAttribute('d', above(e)); fA.setAttribute('fill', fill); }
       dA.setAttribute('d', 'M' + L(e));
-    } else if (top !== null) {                                                          // the green field leaves downwards
-      const e = wave(top, t); fA.setAttribute('d', below(e)); fA.setAttribute('fill', GREEN); dA.setAttribute('d', 'M' + L(e));
+    } else if (top !== null) {                                                          // the field leaves downwards, clear stripe first
+      const e = wave(top, t), e2 = wave(top + STRIPE, t, 14, 360, 0.33, 0.5);
+      fA.setAttribute('d', below(e2)); fA.setAttribute('fill', GREEN);
+      fB.setAttribute('d', between(e, e2)); fB.style.display = ''; dB.style.display = '';
+      dA.setAttribute('d', 'M' + L(e)); dB.setAttribute('d', 'M' + L(e2));
     }
-    FX.show('w1', t, 0, 0.8, 'cut');
-    FX.show('w2', t, 0.8, 1.6, 'pop', 0.14);
-    FX.show('w3', t, 1.6, C1 - 7 / 24, 'pop', 0.16);
-    FX.show('l1', t, 3.33, 4.22, 'up', 0.16);
-    FX.show('l2', t, 4.33, 5.47, 'up', 0.16);
+    FX.show('w1', t, 0, T1, 'cut');
+    FX.show('w2', t, T1, T2, 'pop', 0.14);
+    FX.show('w3', t, T2, C1 - 7 / 24, 'pop', 0.16);
+    FX.show('l1', t, 3.33, 4.34, 'up', 0.16);
+    FX.show('l2', t, 4.46, 5.47, 'up', 0.16);
     FX.show('l3', t, 5.58, 6.72, 'up', 0.16);
     FX.soft('tag', t, 6.95, 8.38, 0.22, 0.12, 14);
-    FX.flash('fl', t, [1.6], 2, 24, 0.3);
+    FX.flash('fl', t, [T2], 2, 24, 0.3);
     FX.soft('card', t, 10.05, 99, 0.4, 0.4, 26);
   };
   window.setT(0);

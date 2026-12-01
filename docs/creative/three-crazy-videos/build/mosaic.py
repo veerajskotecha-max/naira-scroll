@@ -23,9 +23,16 @@ def plate(path, crop):
         a = np.asarray(im)
         h, w = a.shape[:2]
         top = round((w + 2 * pad) * 16 / 9) - h          # wall added above, so the padded plate is 9:16 again
-        a = np.concatenate([np.repeat(a[:, :1], pad, 1), a, np.repeat(a[:, -1:], pad, 1)], 1)
+        # the added wall is the edge pixel repeated, smoothed along the edge first so texture, shadows and step lines
+        # do not turn into streaks at the tile seams
+        def smooth(line, k=61):                      # box blur along a 1-pixel-wide edge (n x 3)
+            padl = np.pad(line.astype(np.float32), ((k // 2, k // 2), (0, 0)), mode="edge")
+            c = np.cumsum(np.concatenate([np.zeros((1, 3), np.float32), padl]), 0)
+            return ((c[k:] - c[:-k]) / k).astype(np.uint8)
+        left, right = smooth(a[:, 0]), smooth(a[:, -1])
+        a = np.concatenate([np.repeat(left[:, None], pad, 1), a, np.repeat(right[:, None], pad, 1)], 1)
         if top > 0:
-            a = np.concatenate([np.repeat(a[:1], top, 0), a], 0)
+            a = np.concatenate([np.repeat(smooth(a[0])[None], top, 0), a], 0)
         im = Image.fromarray(a)
     return im
 
