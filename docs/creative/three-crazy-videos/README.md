@@ -126,6 +126,34 @@ Lessons from this round:
 - Credits on 1 Dec: 24 for C and D (7 stills, 2 takes), 47 off the balance for E and F (9 stills and 3 takes, 33 at
   quoted prices; the two first-and-last-frame takes seem to be charged 12 each). Balance 144.31.
 
+### Second cuts of E and F (after six independent reviews)
+
+Three reviewers per reel (real or AI, fidelity to the listing, edit craft) read the first cuts frame by frame; all six
+are in `review_product_films.json` under `round5_takeapart_reels_first_cuts` (real 6.5, fidelity 6.5, craft 6 for both).
+The second cuts are `build/edit/pE2_final.mp4` (12.75 s) and `build/edit/pF2_final.mp4` (13.4 s), with
+`pE2_overlay.html` / `pE2_spec.json` and `pF2_overlay.html` / `pF2_spec.json`. The `pE_*` and `pF_*` files are the
+first cuts the reviews describe.
+
+- **The AI tell was the model-made motion, not the stills.** On the band two stones fused on the way out and one split
+  on the way back; on the earring the stones shrank and softened in flight and the cut back to the still redrew them.
+  The take-apart is now built in the edit from the two stills: `build/explode.py` lifts each loose part off the black
+  of the taken-apart still, paints it out of the plate and moves it in a straight line from its seat to where it
+  hovers, rippled one after another; the reassembly is a second, faster build played backwards. Nothing is redrawn,
+  so a stone cannot fuse, shrink or soften. `build/glide.py` eases one still between two placements (the band's move
+  into the price card). No model-made motion is left in either reel.
+- **Counts have to agree.** The band has 11 ovals (7 on the wave, 1 under the loop-side claws, 3 on the far side) but
+  the taken-apart still showed 9 loose stones; two were added by copying loose stones (`copy_of` in the spec).
+- **Mint earring pictures corrected** (8 credits): the top clear stone was drawn too large in both close-ups and
+  their twins (`p4_still_513/514`, `p6_still_721/722` replace 503/504 and 711/712). The post was drawn in the plane of
+  the stones, so it is matted to black in the single-earring shots (`721m`, `722m`) and its callout dropped.
+- **Film D recut** on the corrected stills: the count punches in on each stone, the bloom runs longer, the colour
+  line and the tag hold longer, the second wipe opens on a stone.
+- **Edit-craft notes still open on the second cuts** (none needs a new picture): a hook that moves before the first
+  cut, fewer small-capital sublines (several are on for under 24 frames), the mint stone clear of the right edge in
+  its callout shot, lining figures for the hook price, the piece a little higher on both price cards.
+- Open questions for the owner: the listing packshot shows two same-hand earrings while the supplier photo shows a
+  mirrored pair; the reels are silent while the Prism Rivière reel was cut to music.
+
 ## What is where
 
 - `refs/` - listing photos used as references.

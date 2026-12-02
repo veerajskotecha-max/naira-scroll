@@ -1263,5 +1263,457 @@
    ],
    "overall": "Film A ships at 7.5; film B does not yet, at 6.5. Neither has a blocker, neither looks AI-made, and every issue is fixable in the edit with no new generation.\n\n**Pace.** A is in the wanted middle: body shots 0.8 to 1.4 s, one 2.1 s lull on the floor shot, and a hook that is two frozen frames. B is lively from 3.0 to 7.55 s but spends 59% of its runtime in the 3.0 s opener and the 3.6 s card, so it risks \"slow\" again.\n\n**Frame 0.** A stops the thumb reasonably well: gold on black with a one-word question, then a hard flip at 0.8 s. B does not: a flat grey frame where the hearts are only 6% saturated, so the line on screen is barely true.\n\n**Captions.** All are elegant English and pass the house rules. All text sits inside y 270-1250 and at least 60 px from the sides. Both price cards are fully on screen 3.1 s. Short ones: A's \"Black enamel\" (16 clean frames) and \"White enamel\" (22); B's \"until everything is.\" sits exactly on 24.\n\n**Text on product.** A's two enamel plaques sit on the hoop by design. B's \"Pale blue.\" runs into the prongs on the 4.3 and 4.6 s pulses, which is unintended.\n\n**Shared major.** The card small print is 22-25 px in both films; raise it to 28-40 px.\n\nThree changes that would most improve each film:\n\nA:\n1. Put motion into the first 1.6 s with pulses at 0.0 and 0.8 s centred on the seam.\n2. Enlarge the card small print and add \"TALL\".\n3. Get the two enamel plaques off the hoop and give them 24 clean frames by taking 0.4 s from the floor shot; let the 4x4 mosaic hold 6 frames before the wipe.\n\nB:\n1. Rebuild the hook: hearts at full blue from frame 0, a darker grey, bloom from 0.6 s, a double heartbeat at 0.2 and 0.5 s.\n2. Show \"Heart-cut.\" then \"Pale blue.\" one at a time in a single line slot so nothing touches the stone.\n3. Enlarge the card small print, trim the opener to 2.5 s and the card to 3.1 s, and alternate grey and blue tiles in the mosaic.\n\nNot checked: the prices against the live store, and playback on a real phone (judged from frames; the films are silent). I read the specs and overlays at /home/user/naira-scroll/docs/creative/three-crazy-videos/build/edit/ (pA4_spec.json, pA4_overlay.html, pB4_spec.json, pB4_overlay.html) for timings only. Nothing in the repo was edited, and the scratch folder /tmp/claude-0/verify_crazy_adcraft is deleted."
   }
- ]
+ ],
+ "round5_takeapart_reels_first_cuts": {
+  "note": "Six independent reviews (real or AI, fidelity to the listing, edit craft) of the FIRST cuts of the two black-background take-apart reels, pE_final.mp4 and pF_final.mp4 as they stood on 1 Dec 2026. The second cuts (pE2_final.mp4, pF2_final.mp4) answer the real-or-AI and fidelity findings by building the take-apart from the two stills as rigid layers (build/explode.py); the edit-craft notes were read after the second cuts were rendered.",
+  "reviews": [
+   {
+    "film": "E: Verdant Eternity Band, black-background take-apart reel (pE_final.mp4, 306 frames, 12.75 s)",
+    "lens": "Real or AI",
+    "score": 6.5,
+    "verdict": "fix",
+    "summary": "At playing speed most of this passes as a commissioned product animation, but the moving take has one clear AI tell and the cut out of it visibly twitches. I stepped every frame of the take-apart (75-101) and the reassembly (174-191) at full size, and tracked every green stone through the 97-frame source take.\n\n- **Stone fusion:** the two top stones fuse into one on the way out and one stone splits into two on the way back. The cause is in the stills: seven ovals leave the front seats, but the taken-apart still only has six loose stones on that side.\n- **Join into the still:** at 4.25 s the stones hop up to 20 px and the picture snaps sharper in one frame, because the take is cut mid-drift instead of at its last frame.\n- **Most real shot:** the macro at 1.75 s, which reads as a real macro photograph. The open-back punch-in at 6.125 s is close behind.\n- **Least real shot:** the moving take between 3.7 and 4.0 s, and the same frames reversed at 7.4 to 7.6 s.\n\nBoth main defects can be repaired without generating anything, so this is a fix, not a reshoot. Keeping model-made motion instead would mean regenerating the take from a corrected end still. Crops and measurements are in /tmp/claude-0/-home-user-naira-scroll/81f6e48f-a340-5398-99b2-f7e22fb69d37/scratchpad/rev6/E_real/.",
+    "findings": [
+     {
+      "severity": "major",
+      "time_s": "3.79-3.96 (frames 91-95) and 7.46-7.54 (frames 179-181)",
+      "what": "Two stones fuse into one as the piece comes apart, and one stone splits into two as it goes back together. The top two ovals of the wave slide together and only one comes out the other side. This is the morphing the Prism reel was faulted for, confined to 3-4 frames just under the caption.",
+      "evidence": "Source take p5_c611.mp4: the top pair is two distinct stones at frame 44 (joint blob 203x185 px, area 16,128 px), overlapped at frame 52 (183x130, 13,634) and a single stone at frame 56 (139x95, 9,325). Loose stones on the left side: 7 at source frame 40, 6 at frame 56. The final shows this on frames 91-94 forward and 179-181 reversed. Crops: /tmp/claude-0/-home-user-naira-scroll/81f6e48f-a340-5398-99b2-f7e22fb69d37/scratchpad/rev6/E_real/tk_ul_b.jpg and rv_ul_b.jpg in the same folder. Root cause: p5_still_601.png has 7 ovals on the front wave, while p5_still_602.png has 7 empty front seats but only 6 loose stones on the left, so any take between the two must lose one.",
+      "fix": "No retime removes it, because the start and end pictures disagree on the count. Edit-only repair: (1) in a 2D editor, copy one loose stone on the black of the taken-apart still and re-space the left column to 7. (2) Rebuild both moves from the two stills, which share the same metal pixels: the empty-frame plate plus the loose stones keyed off black, each easing in a straight line between its seat and its resting spot over 12-14 frames, with a 3-frame dissolve from the whole still at the seat end. Play the same build backwards at 7.25 s. If model-made motion is preferred, the take must be regenerated from the corrected end still. Stop-gap only: speed-ramp so source frames 44-58 pass in 2 output frames, which leaves the fusion on screen for one frame."
+     },
+     {
+      "severity": "major",
+      "time_s": "4.21-4.25 (frames 101-102)",
+      "what": "The cut from the moving take to the taken-apart still twitches. The left-hand stones hop upward in a single frame while the metal stays put, and the whole picture snaps sharper at the same moment.",
+      "evidence": "Stone centres, frame 101 to 102: (432,516) to (431,496); (335,612) to (330,596); (275,741) to (270,722); (224,892) to (226,872); (208,1039) to (202,1028). That is 11-20 px up, after drifting down 4-8 px per frame on frames 100-101. The take is cut at source frame 70, the bottom of an overshoot: the top-left stone sits at y 485-488 there and rests at y 461 on source frames 84-96. Sharpness at identical framing: Laplacian variance on the pave wave 1,085 (frame 101) against 2,561 (frame 102); on the stones 710 against 1,670. Crops: /tmp/claude-0/-home-user-naira-scroll/81f6e48f-a340-5398-99b2-f7e22fb69d37/scratchpad/rev6/E_real/join1_L.jpg and join_pave.jpg in the same folder.",
+      "fix": "Run the take to its true last frame (to 4.0 s, source frame 96, which is the still), so the stones settle and land on the still's positions. Take the extra 11 or so output frames out of the 0.75 s still hold, or speed-ramp the tail. Then cross-dissolve 3-4 frames into the still, or add a light unsharp to both take segments, to absorb the sharpness step."
+     },
+     {
+      "severity": "minor",
+      "time_s": "4.25-7.25 (taken-apart still and both punch-ins)",
+      "what": "The exploded view does not add up on a paused frame: more empty seats than stones, under a caption that says \"Every stone, its own seat.\"",
+      "evidence": "p5_still_602.png: 7 empty front seats, 3 dished seats inside the band and the empty claw group at the bottom, against 9 loose stones (6 left, 3 right). The whole still also shows green under the bottom claws, and that green has no loose stone in the taken-apart view. Crops: /tmp/claude-0/-home-user-naira-scroll/81f6e48f-a340-5398-99b2-f7e22fb69d37/scratchpad/rev6/E_real/s602_top.jpg and s602_bot.jpg in the same folder.",
+      "fix": "Covered by step 1 of the first fix: duplicate one loose stone so 7 sit on the left. Optionally add two small ones below for the bottom claws, or clone the green out from under the bottom claws in the whole still."
+     },
+     {
+      "severity": "minor",
+      "time_s": "3.71-3.83 (frames 89-92) and 7.58-7.63 (frames 182-183)",
+      "what": "On the inside of the band, the open holes that show the back stones' green fill in with closed satin dishes as those stones leave. A hole is half green, half metal for two frames, and the stones appear to pass through the band wall. Those right-hand stones also go soft and facet-less for about three frames as they emerge.",
+      "evidence": "/tmp/claude-0/-home-user-naira-scroll/81f6e48f-a340-5398-99b2-f7e22fb69d37/scratchpad/rev6/E_real/ta_right_b.jpg (frames 89-93) and rv_right_a.jpg in the same folder (frames 178-182): the lower inner seat is half green on frames 90-91 and 182. The listing photo verdant_band_upright.jpg shows these seats as open holes with green visible through them.",
+      "fix": "Gone if the moves are rebuilt from the stills. If the take is kept, the speed ramp through source frames 44-58 cuts it to one frame each way."
+     },
+     {
+      "severity": "minor",
+      "time_s": "3.125 (frame 75) and 8.0 (frames 191-196)",
+      "what": "The two back stones under the bottom claws are never taken out: they fade into metal at the start of the take and pop back at the cut to the whole ring.",
+      "evidence": "Source take frames 0, 6, 12, 16 (/tmp/claude-0/-home-user-naira-scroll/81f6e48f-a340-5398-99b2-f7e22fb69d37/scratchpad/rev6/E_real/tk_bot_a.jpg): the green under the claws and behind the lower loop dissolves by frame 16. In the final, frame 75 still shows a green sliver under the lower loop that is gone on frame 76 (fade_a.jpg in the same folder). Frame 191 has no green under the bottom claws; frame 196 has two patches (fade_b.jpg).",
+      "fix": "Start the forward take at source 0.667 s (frame 16), as the reversed one already does, so the fade is never on screen. The pop-back at 8.0 s is hidden by the flash and punch; clone the two patches out of the whole still if they should match."
+     },
+     {
+      "severity": "minor",
+      "time_s": "8.0-8.04 (frames 192-193)",
+      "what": "The one flash is a flat grey veil over the whole frame, the only moment the background is not black. It reads as a stock flash transition, not light on metal.",
+      "evidence": "Corner level 0 on frame 191, a uniform 88 on frame 192, 44 on frame 193, 0 on frame 194.",
+      "fix": "Screen a blurred copy of the ring over itself for the same two frames so only the piece blooms and the black stays black. Or drop the flash and let the 10% punch carry the cut."
+     },
+     {
+      "severity": "minor",
+      "time_s": "9.21-9.25 (frames 221-222)",
+      "what": "The cut to the price card is a jump cut on the same picture: the ring drops about 240 px and shrinks to 0.83x in one frame, then sits alone for 5 frames before the card starts to fade in. It reads as a slideshow step.",
+      "evidence": "Ring box x 237-854, bottom y 1400 on frame 221; x 287-801, y 841-1611 on frame 222. No type on frames 222-226; card type present by frame 236.",
+      "fix": "It is one still, so ease the ring from the first framing to the second over 8-10 frames, and start the card fade on the cut rather than 0.2 s after it."
+     }
+    ],
+    "strengths": [
+     "Black is truly black to the edges in every shot: background mean at or below 0.1 of 255 and maximum 3, both far from the piece and in the 10-40 px ring around it. No halo, glow, grey veil or banding, apart from the two flash frames.",
+     "The metal frame stays on the same pixels through the whole take: 0 px shift on both looped tips from source frame 12 to 96, frame-to-frame brightness change about 0.2 of 255, no flicker or warping.",
+     "The stills hold up at full size. The macro reads as a real macro photograph and is the most real shot; the two punch-ins on the taken-apart still stay crisp, being only about a 1.07x enlargement of a 2K picture.",
+     "Colour is consistent across stills and take: stone hue 148-151 degrees in every shot (listing 151), and the metal tone barely moves between shots.",
+     "Outside the fused pair, stones keep their size and facets while they travel (135-145 px wide seated, 127-143 px loose), with no stretching or smearing on the left side.",
+     "No painted glints, stars, glitter or lens flares anywhere, and no struck price."
+    ]
+   },
+   {
+    "film": "F - Mint Pear Drop Earrings, black-background take-apart reel (pF_final.mp4, 330 frames, 13.75 s)",
+    "lens": "REAL OR AI",
+    "score": 6.5,
+    "verdict": "fix",
+    "summary": "Verdict: fix, edit-only; no picture or take needs remaking. I stepped all 330 frames, every frame of both takes at full size, and the 97 source take frames.\n\nThe stills pass as a commissioned 3D product animation. The black is truly black, there are no glints, stars or flares, and the metal frame stays locked. The reel gives itself away in two places:\n\n1. **The stones in flight (4.2-5.0 s, and reversed 8.5-9.0 s).** They go soft and shrink as they travel. The mint loses 27% of its area, the top clear stone squashes 13% as it stops, and the junction claws melt for four frames. This is the least real passage.\n2. **The cut back to the whole still (9.125 s).** The image-to-video model redrew the earring in one source frame (10 to 11). The reel only uses the redrawn version (forward from source frame 23, reverse to 21), so the cut to the true still flips the claws and prong at a near-identical framing, under the flash.\n\nThe rest is polish: a one-frame sharpness pop at 5.125 s, uneven retime steps, a loose mint stone drawn smaller than its own setting, a phantom post tip left in the butterfly back, the mint stone clipped by the frame edge in the stones punch-in, and a 5-degree hue mismatch between the pair still and the single-earring shots.\n\n- **Most real shot:** the pair on black (hook and price card), which reads as a real packshot.\n- **Least real moving shot:** the lift-off frames f101-f110 and their reversed twin f206-f214.\n- **Least real still:** the empty-frame punch-in at 7.0 s, which is plainly an illustration (wire loops with beads, knot-shaped claws, duplicated post tip).\n\nAs a whole it would pass as a mid-budget commissioned exploded-view animation for most scrollers. A watchful viewer would call AI on the roughly 0.4 s of stone travel each way and on the pop at 9.125 s.\n\nEvidence images are in /tmp/claude-0/-home-user-naira-scroll/81f6e48f-a340-5398-99b2-f7e22fb69d37/scratchpad/rev6/F_real/ (z_mint_fw.png, z_top_late.png, z_tip.png, join_end.png, src_0_12_22.png, join123_stones.png, back_cmp.png, amp_100.png, tk/).",
+    "findings": [
+     {
+      "severity": "major",
+      "time_s": "4.21-4.96 (f101-f119); reversed 8.46-8.96 (f203-f215)",
+      "what": "The stones do not keep their size, shape or sharpness while they travel. All four shrink as they lift, the top clear stone squashes as it stops, facets smear and re-form, and the claws at the mint's tip melt into blobs for four frames. This is the passage that reads as AI.",
+      "evidence": "Mint stone (hue mask): 29,283 px, 247x205 at f100, down to 21,480 px, 214x166 at f120. That is -13% width, -19% height, -27% area. Top clear stone: 134x172 (15,823 px) at f108 to 131x148 (13,416 px) at f120; its length goes 171 to 148 px between f112 and f120 alone. Middle clear -13% area, small clear -14%. Detail energy (mean absolute Laplacian over the stones): 13.8 at f108, 14.7 at f112, 18.0 at f116, 22.6 settled at f120, against 31.7 for the still at f123. So travelling stones carry about 45% of the still's detail. Junction claws are undefined blobs f101-f104 (z_tip.png); the stone rims vanish in one frame f100 to f101 (z_top_fw.png). What holds: colour (mint hue 67.1-69.2, sat 0.345-0.363 throughout), count (4 in every frame), no splits or fades.",
+      "fix": "Best, zero credits: rebuild the lift in the edit from the two stills as rigid layers. Still 712 sits on pure black, so luma-key the four stones and the back out of it and place them over a frame-only plate (712 with those five parts painted black). Scale the stone layers up to their seated size (see the stone-size finding below) and translate them with an ease from seat to hover. Put a 3-frame dissolve from still 711 at the start. The reassembly is the same move backwards. Smallest alternative if the take is kept: add unsharp (about 5:5:0.8) to both take segments and dissolve into the 712 still over 4 frames at 5.125 s."
+     },
+     {
+      "severity": "major",
+      "time_s": "9.125 (f218 to f219)",
+      "what": "The earring is re-drawn at the cut from the reversed take to the whole still. The mint's tip claw changes from a single small claw to the V-shaped double claw, the mint's right prong from a thin bar to a fat tab, and the third clear stone gains claws and a different facet pattern. The framing differs by only about 10%, so it is a like-for-like pop at the pay-off moment, under the flash.",
+      "evidence": "In the source take the model redraws the piece in a single frame: consecutive-frame difference over the piece is 0.4-0.7 for source frames 1-9, then 6.65 at frame 10 to 11. Source frames 0-10 match still 711 (2.4% of piece pixels differ by more than 40 levels); frame 21 does not (9.5%). The reel never shows the matching frames: the forward take starts at source 23 (f96) and the reversed take ends at source 21 (f218). Side-by-side f217/f218 against f221/f224 in join_end.png; source 0 / 12 / 22 in src_0_12_22.png. Sharpness also steps from 20.1 to 28.9. The 2-frame flash (35%, then 17.5% white) and the 10% punch hide part of it, not all.",
+      "fix": "Edit only. Make the cut a real change of framing so the two drawings cannot be compared: start the last shot about 30% in (punch around [0.30, 8] instead of [0.10, 6]) and ease out under the same flash. Alternative: hold the last take frame and cross-dissolve to still 711 over 4 frames at the same 0.8 scale before the punch. Extending the reversed take to source frame 0 does not help; it only moves the one-frame redraw inside the take. If the lift is rebuilt from layers (first finding) this join disappears."
+     },
+     {
+      "severity": "minor",
+      "time_s": "5.125 (f122 to f123)",
+      "what": "One-frame snap into focus where the take hands over to the taken-apart still. Framing and positions are identical, and everything becomes about 40% crisper in a single frame.",
+      "evidence": "Detail energy on the stones: 22.6 (f119-f122) to 31.7 (f123). On the frame: 27.5 to 37.8. Geometry is matched, which makes the sharpness step the only change: post centre x 299.5 to 300.6, mint centroid (695,716) to (697,718); still 712 against source frame 96 differs on only 2.2% of pixels (join123_stones.png, join123_frame.png).",
+      "fix": "Cross-dissolve the last take frame into still 712 over 4 frames (f121-f124) and add a mild unsharp to the take segment so the step is smaller. Not needed if the lift is rebuilt from the stills."
+     },
+     {
+      "severity": "minor",
+      "time_s": "4.0-5.125 and 8.375-9.125",
+      "what": "Uneven retime. The 2.2222x and 3.3333x speeds pick source frames in irregular steps, so the lift and the snap-back stutter slightly instead of easing.",
+      "evidence": "Nearest-source match per output frame. Forward steps: 2,2,2,2,3,2,2,2,3,2,2,2,2,3,2,2,2,3. Reverse: 3,3,4,3,3,4,3,3,4. Mint centroid travel per frame on the way up: -19,-19,-20,-20,-30,-19,-18,-17,-24.",
+      "fix": "Use whole-number speeds: 2.0x forward (30 frames instead of 27) and 3.0x reverse (20 instead of 18). The 5 extra frames can come off the price card, which is fully on for 2.9 s."
+     },
+     {
+      "severity": "minor",
+      "time_s": "5.125-8.375 (f123-f200)",
+      "what": "The loose mint stone is drawn smaller than the opening of its own empty setting, so it would drop straight through. It sits directly above that setting for about 3 seconds, with the callout 'ABOUT 7 MM WIDE' on it.",
+      "evidence": "f128: loose mint stone 214x166 px; the mint ring's inner opening is 239 px wide (row 990) by 200 px tall (column 708). The stone is about 90% of the opening in width and 83% in height. Seated at f96 the same stone showed 251x204 px.",
+      "fix": "In still 712, key the mint stone off the black and scale it about 1.17x (to roughly 250x195 px), nudging it up and right to stay clear of the small clear stone. Scale the three clear stones about 1.05-1.10x. Do this together with the layer rebuild; if the take is kept, the stone would jump at f122 to f123."
+     },
+     {
+      "severity": "minor",
+      "time_s": "7.0-8.375 (f168-f200); also f112-f122 in the take",
+      "what": "The empty-frame shot is the least convincing still. The butterfly back keeps the post's tail end between its two scrolls while the post itself hovers above with its own rounded tip, so the post end exists twice, next to the 'POST AND BUTTERFLY BACK' callout. In the take, the back's top face re-draws from a flat front view to a domed plate with a hole as it slides. The '18K GOLD TONE CLAWS' dot lands on plain ring wire, not on a claw.",
+      "evidence": "back_cmp.png: assembled back in f086 against separated back in f195, with the stub at about x 205, y 1128-1165 (roughly 15x40 px) and the callout dot at (300,1140). z_back_fw.png: f112-f118 redraw, hole appears at f117-f119. Claws dot at (808,917); nearest ball claw is about 97 px to its right, near (905,905).",
+      "fix": "Paint the stub out of still 712 (clone the dark gap between the scrolls). If the take is kept, also paint its last six frames; with the layer rebuild it is one retouch on the back layer. Move the claws callout dot onto the ball claw near (905,905)."
+     },
+     {
+      "severity": "minor",
+      "time_s": "5.625-7.0 (f135-f167)",
+      "what": "In the punch-in on the hovering stones the mint pear, the hero stone, is clipped by the right edge of the frame for the whole shot, under a callout that names its width.",
+      "evidence": "Lit pixels reach x=1079 on rows 760-1110 in f136, f150, f160 and f166. From the spec, the stone's right edge lands at about x 1071 before the 1.03 zoom and the 8% punch push it off-frame.",
+      "fix": "Move the crop about 48 px to the right (crop x 137 to about 185) or ease the zoom so the stone's right edge rests near x 1020, and shift the two callouts' x coordinates by the same amount."
+     },
+     {
+      "severity": "minor",
+      "time_s": "2.0 and 10.25 (cuts between the pair still and the single-earring shots)",
+      "what": "Grade mismatch between the pair still (hook and price card) and everything in between. The pair is a cooler, less saturated green with yellow metal; the single earring is a yellower, richer green with more orange metal. The metal changes tint at both cuts.",
+      "evidence": "Median mint hue / saturation: 73.5 / 0.317 at f24, f260, f300 (pair), against 66.7-69.4 / 0.353-0.367 at f60, f86, f100, f128, f150, f235 (single). Gold-tone hue 39.6 against 34.2-35.3. Listing target is hue 62, saturation 0.37, so the single-earring shots are the closer of the two.",
+      "fix": "On the two segments that use still 714, rotate hue about 5 degrees toward yellow and lift saturation from 0.88 to about 1.0 (check the sign of the hue filter on one frame). Leave the other shots as they are."
+     }
+    ],
+    "strengths": [
+     "The black is truly black in every shot. Across 19 sampled frames covering all ten segments, background more than 60 px from any content has mean 0.00-0.12 of 255 and max 2-4; the 8 px frame border reads 0. No halo, veil or banding: the ring 6-20 px around the piece averages 0.23 or less. The one measurable thing is level-1 codec noise inside the take's inset rectangle, visible only at 40x amplification (amp_100.png).",
+     "No painted glints, stars, glitter or lens flares in any frame. One flash only, two frames at 35% then 17.5% white.",
+     "The metal frame stays put through the take: post centre x 298.8-299.5 across f96-f122, ball claws within about 3 px. The only drift is the mint ring's right edge breathing 9 px (835 to 844 and back) over f98-f108.",
+     "The take lands cleanly on the taken-apart still: positions agree within about 1 px at f122 to f123, and only 2.2% of pixels differ between still 712 and the take's last frame.",
+     "Stone colour is constant through both takes (mint hue 67.1-69.2, saturation 0.345-0.363, value about 0.79). There are four stones in every frame; none splits, fades in or fades out.",
+     "The tight crops are cut from the 2K stills at about 1.0x (1048, 1086 and 1216 px source widths to 1080), so there is no upscaling softness. Their detail energy is 20.9-30.8 against 25.5 for the wide hook.",
+     "All nine cuts are clean, with no blended or duplicated frames two frames either side. The pair still at the hook and price card reads as a real packshot on black."
+    ]
+   },
+   {
+    "film": "E - Verdant Eternity Band, black-background take-apart reel (pE_final.mp4)",
+    "lens": "Fidelity to the listing",
+    "score": 6.5,
+    "verdict": "fix",
+    "summary": "The whole-ring pictures are faithful to the listing, and every caption, callout and price-card line checks out. The taken-apart half does not hold up: the stone count changes from 11 to 9 and back, and the take shows stones dissolving and fusing.\n\n- **Stone count (major):** the whole ring has 11 ovals, matching the listing's upright photo (8 on the near side, 3 on the far side). The taken-apart picture has 9 loose stones around 11 empty seats. In the take, one stone fades away inside its claws and two fuse into one; the reverse replays it. \"Every stone, its own seat.\" sits over two seats that have no stone.\n- **Invented construction (minor):** the seats are drawn as solid cups, while the listing photo and the reel's own whole-ring still show open holes with the stone visible from inside the band.\n- **Macro versus hook (minor):** the macro shows a two-row pave wave and warmer metal than the wide still it cuts from.\n- **Colour:** stone hue is right in every shot (147.0 to 149.2 degrees against the listing's 151), so no hue grade is needed. Greens run slightly rich in the macro and taken-apart shots, and the metal is slightly warm there; both are optional small grades.\n- **Mirroring and copy:** no shot is mirrored. The price is the live Rs 1,049 only, the offer wording is exact, and no banned word appears.\n\nAll fixes can be made in the edit (clone two loose stones into the taken-apart still, patch and sprite the take, small grades); no picture has to be remade to ship. The count fix is the fiddly one: if cloning and sprites do not hold up at speed, a new taken-apart still with 11 loose stones plus a new take is the fallback.\n\nEvidence sheets are in /tmp/claude-0/-home-user-naira-scroll/81f6e48f-a340-5398-99b2-f7e22fb69d37/scratchpad/rev6/E_fidelity/ (f110_ring.png, top_merge.png, merge_x2.png, bot_loop.png, take_bot.png, far_x.png, pave_compare.png).",
+    "findings": [
+     {
+      "severity": "major",
+      "time_s": "3.13-8.00 (worst: 3.13-3.21, 3.83-3.96, 4.25-7.25 holds, 7.50-7.54, 8.00)",
+      "what": "The stone count does not agree between whole, loose and seats: 11 stones in the whole ring, 9 loose stones in the taken-apart view, 11 empty seats. Inside the take one stone dissolves in its claws and two stones fuse into one; the reverse replays both. The caption \"Every stone, its own seat.\" sits over two seats that have no stone.",
+      "evidence": "p5_still_601 and reel f020: 11 ovals (8 near side including the plain-claw one beside the lower looped tip, 3 far side seen through the band), identical to verdant_band_upright.jpg and the listing's \"about 11\". p5_still_602 and reel f102-f173: connected-component count gives exactly 9 loose stones (6 left, 3 right); the empty seats count 8 near side + 3 far side (see f110_ring.png). Source take: 11 green regions at take frame 0, 10 by frame 12, 9 from frame 54 on. Reel f75 to f77: the stone beside the lower loop fades to bare metal inside its claws (bot_loop.png, take_bot.png). Reel f92 to f95: the two top stones overlap and fuse into one (merged region shrinks from about 18.7k to 12.4k px; merge_x2.png). Reverse f180 to f181: one stone splits into two. f191 to f192: the loop-side stone reappears under the flash. The caption is on screen 3.40-4.96 s.",
+      "fix": "Edit only. (1) Clone two of the existing loose stones into p5_still_602 on the black (copy and paste, slight rotation, no generation) so it shows 8 left + 3 right; keep the new ones clear of the caption zone (for example continue the left arc downward near x330,y1985 of the 1520x2688 still and re-space the arc). (2) In the take, keep the loop-side stone in place with a static patch taken from take frames 0-8 until the lift; the metal frame is pixel-stable (loop outline moves 1 px or less over 96 frames), so a fixed patch holds. (3) Add the two cloned stones as simple moving sprites over reel f89-f101 and f174-f183, or at minimum put a 4-frame cross-dissolve between the take and the corrected still at 4.25 s and 7.25 s. Fallback if the sprites do not hold up at speed: a new 602 with 11 loose stones and a new take (this would spend credits)."
+     },
+     {
+      "severity": "minor",
+      "time_s": "3.50-3.88, 4.25-7.25, 7.54-7.63",
+      "what": "The taken-apart construction is invented and contradicts the reel's own whole-ring picture: seats are solid closed cups, whereas the real band has open-backed seats (holes through the band). In the take the three inner holes visibly seal over, and stones slide out sideways through claws that vanish and regrow. The left-of-wave cups are also drawn smaller than the right-of-wave cups although all stones are one size.",
+      "evidence": "verdant_band_upright.jpg and p5_still_601 show three through-holes on the inner band with the green stone visible in each. Reel f89 to f93: the holes fill in to solid dimples (far_x.png); f181 to f183 they reopen. The open-back punch-in (f147-f173) shows two of these dimples large, near (790,215) and (760,420) in f160. Reel f84 to f92: stones move sideways over their left claws, which disappear and are back by f96 (lift_tex.png, loose_tex.png). In p5_still_602 the left-of-wave cups are about 160-185 px wide against 200-225 px for the right-of-wave cups.",
+      "fix": "Not a reason to hold the reel; a buyer is not misled about what arrives. Cheap edit: retouch the three inner dimples of p5_still_602 to dark open ovals (as in 601 without the stone) so the open-back punch-in, the largest view of the band's inside, matches the real ring. Leave the 2-3 frame morphs in the take; at 2.2x and 3.3x they do not read at speed."
+     },
+     {
+      "severity": "minor",
+      "time_s": "1.75-3.13",
+      "what": "The macro's pave wave does not match the hook still it cuts from: two rows of pave and a visibly wider band, against one row in the wide still and in the listing's clearest photo. The metal is also warmer in the macro.",
+      "evidence": "Wave band width over oval width: listing upright photo about 0.21, p5_still_601 about 0.24 (single row), p5_still_603 about 0.33 (double row); see pave_compare.png. verdant_band_above.jpg shows wider pave fields but is too soft to settle the row count, so the macro is not clearly wrong, only inconsistent with the shot before it. Metal cast: f060 R-B +16, saturation 0.10; f020 R-B +10, saturation 0.06.",
+      "fix": "Either accept it, or replace the macro beat with a punch-in on p5_still_601 (a 1013x1801 crop around the second to fourth ovals, about 1.07x upscale) so the close beat shows the same single-row wave as the hook, the card and the listing's upright photo. Same duration, same caption."
+     },
+     {
+      "severity": "minor",
+      "time_s": "1.75-3.13, 4.25-7.25",
+      "what": "The metal carries a slight warm, pinkish cast in the macro and in every shot cut from the taken-apart still, a touch warmer than the whole-ring shots. The listing says bright rhodium silver tone and the card says SILVER TONE.",
+      "evidence": "Median R-B and saturation of metal pixels: whole ring (f020, f205, f280) +9 to +10, S 0.059-0.060, hue about 23 degrees; taken-apart shots (f110, f135, f160) +13 to +15, S 0.075-0.084; macro f060 +16, S 0.097. Green minus the red-blue average is -1.5 to -2.5 (magenta lean). The listing photos themselves measure warmer (+25 to +31) because of their beige set, so this is consistency and tone, not a contradiction.",
+      "fix": "Metal-only neutralise on segments 2, 4, 5 and 6: halve the saturation of low-saturation pixels, or trim red about 3 percent and lift blue about 3 percent, to bring R-B to +8 or less so those shots match the whole-ring shots."
+     },
+     {
+      "severity": "minor",
+      "time_s": "1.75-3.13, 4.25-7.25",
+      "what": "Stone colour: hue is correct everywhere and needs no grade. The greens run a little richer than the listing in the macro and the loose-stone shots, and loose stones are slightly brighter than seated ones.",
+      "evidence": "Median stone hue (masked stone, HSV): reel 147.0 (macro) to 149.2 degrees; listing figure 151; my measurements of the listing photos 151.2 (upright), 148.8 (above), 143.5 (worn, tiny sample). HSV saturation: reel 0.87-0.97 against 0.63-0.72 in the listing photos, mostly because black-background darks are purer. Lab chroma is the fairer measure: whole-ring shots 32.5-33.7 against 33.1 for the upright photo (a match); macro, taken-apart and punch-in shots 36.4-39.5 (10 to 19 percent above). Median value: seated 0.33, loose 0.39-0.44.",
+      "fix": "No hue change. Optional: about -10 percent saturation on greens only for segments 2, 4, 5 and 6 to bring chroma to about 34; leave the whole-ring shots alone."
+     },
+     {
+      "severity": "minor",
+      "time_s": "4.25-5.00, 6.13-7.25",
+      "what": "The three loose stones on the right are drawn about 17 percent smaller than the six on the left, while the callout says \"about 5 x 4 mm each\" and the ring's ovals are all one size.",
+      "evidence": "p5_still_602 loose-stone major axis: left six 191-201 px, right three 159-163 px; seated near-side stones in p5_still_601 are 207-221 px. Loose-stone aspect ratio 1.23-1.52 (5 x 4 mm would be 1.25, plausible with tilt).",
+      "fix": "When cloning stones for the count fix, scale the three right-hand stones up about 1.18x in place; they sit on pure black with room to spare. Otherwise leave; it reads as perspective at 0.75 s."
+     },
+     {
+      "severity": "minor",
+      "time_s": "3.40-4.96",
+      "what": "Copy: \"Every stone, its own seat.\" is true of the product (each oval is individually claw-set) but pairs stones with seats, which the picture contradicts until the count is fixed. Over stones popping out it can also read as stones that come loose.",
+      "evidence": "Caption a1 over f82-f119 with 9 loose stones and 11 seats. The listing fact available is that each oval sits in 4 claws.",
+      "fix": "Fine as written once the count is fixed. If the count is not fixed, reword to a listing fact that does not invite counting, for example \"Each oval, held by four claws.\""
+     }
+    ],
+    "strengths": [
+     "The whole-ring still matches the listing's upright photo closely: 11 ovals in the same 8 + 3 layout, one S-wave with the ovals alternating sides, plain claws toward the back, two open looped tips, and a gap of about 4 percent of ring height against about 5 percent in the listing photo.",
+     "No shot is mirrored: the side of the wave each oval sits on is the same in the hook, macro, take, reverse and card as in the listing photo.",
+     "Stone hue is within 2 to 4 degrees of the listing figure in every shot and steady across every cut.",
+     "Every caption, callout and card line is true to the listing, with no banned word and no exclamation mark. The price is the live Rs 1,049 only, shown twice with no struck price, and the offer wording is exact (CODE BUY3 · 20% OFF ON 3, CASH ON DELIVERY).",
+     "The reel never states a stone count, so the on-screen copy itself makes no false count claim.",
+     "The metal frame is pixel-stable through the take and sits on the same pixels in the whole and taken-apart stills, so the take-apart reads as one object and the cuts between take and stills are clean.",
+     "No painted sparkle stars, glitter or lens flares; one soft flash only (a grey veil at about 35 percent on f192)."
+    ]
+   },
+   {
+    "film": "F - Mint Pear Drop Earrings, black-background take-apart reel (pF_final.mp4)",
+    "lens": "Fidelity to the listing",
+    "score": 6.5,
+    "verdict": "fix",
+    "summary": "The words, the counts and the colour hold up; the weak point is the single-earring picture (stills 711/712 and the take), which draws the post and the clear stones differently from the listing photos.\n\nWhat I checked (all 330 frames extracted; every frame of the take-apart f096-f123 and the reassembly f201-f218 viewed, most at full size):\n- Counts agree everywhere: 4 stones whole, 4 hovering, 4 empty seats, 3 claws per seat, in both stills and in every take frame. No part is invented.\n- Handedness is the same in the pair, the single earring, the taken-apart view and the take; no shot mirrors the piece. Stone shape and colour do not change between whole and apart. Stone size does (see findings).\n- Mint colour needs no corrective grade. Single-earring shots measure hue 67-69, saturation 0.35-0.36, value 0.78-0.80. My own measurement of the listing packshot and macro gives hue 63-66, saturation 0.34-0.36, value 0.71-0.75. Not blue, not deep. Gold tone is 35 degrees against 34 in the listing. Only the two pair shots drift slightly (finding below).\n- Text: every caption, callout and card line is true except one loose phrase (\"above it\"). No banned word, no exclamation mark, \"18k gold tone\" throughout, live price Rs 1,049 only, offer wording exact.\n\nWhy \"fix\" and not \"reshoot\": the two major findings live in the same generated pictures. The post can be handled in the edit. The stone proportions cannot, but the hook and price card show the true proportions and the listing's own packshot shows a milder version of the same taper, so I do not think they force a remake on their own. If 711/712 and the take are remade for any reason, fix both together.\n\nCrops and measurement scripts are in /tmp/claude-0/-home-user-naira-scroll/81f6e48f-a340-5398-99b2-f7e22fb69d37/scratchpad/rev6/F_fidelity/",
+    "findings": [
+     {
+      "severity": "major",
+      "time_s": "3.0-10.25",
+      "what": "The post is drawn in the plane of the stones, hanging straight down from the lower rim of the top setting, in every single-earring picture (still 711, still 712, the take in both directions). The listing says the post is behind the top clear stone. In the taken-apart view it reads as a stick soldered to the edge of the first seat, a construction the piece does not have.",
+      "evidence": "f086: all four stones are face-on, yet the post runs down the picture from under the top stone's lower-left claw to a side-on butterfly back. In the same still the mint's gallery recedes to the right, so the picture mixes two viewpoints. f130 and f196: the post joins the first seat's rim under the claw (f196 about x 185-225, y 560-930). Compare mint_pear_pair.jpg and the reel's own hook f024 and price card f300, where the post leaves the back of the top stone at right angles. On screen 7.25 s of 13.75 s.",
+      "fix": "Edit only: matte the post and back to black in the single-earring shots (they sit alone on pure black). In the native take that is a polygon over about x 135-348, y 801-1320, kept clear of the second seat's lower claw whose left edge is at about x 350, y 965; scale by 1.407 for stills 711/712. Drop the 'POST AND BUTTERFLY BACK' callout and let the hook and price card show the post and back, where they are right. A face-on earring with no post showing is physically correct. If the back sliding off the post must stay, remake 711, 712 and the take with the post hidden behind the first stone; an edit cannot turn a drawn post."
+     },
+     {
+      "severity": "major",
+      "time_s": "3.0-10.25",
+      "what": "The three clear stones are drawn as a large-medium-small cascade and the top one is oversized against the mint. The supplier photo shows three equal small pears. The picture is the packshot's perspective redrawn as if it were a flat front view.",
+      "evidence": "Still 711 (set, visible faces, px at 1520 wide): clear 328x237, 275x200, 211x139; mint 496x364. Still 712 (hovering): clear 306x215, 261x182, 209x131; mint 423x305. Top clear length over mint length: 0.66 set, 0.72 apart; about 0.57 in mint_pear_pair.jpg and 0.58 in mint_pear_guide.jpg (both hand-measured off enlargements). Third over first clear length: 0.64 and 0.68; about 0.73 in the packshot, about 1.0 in the guide (381, 370, 383 px at 4x). On the callout's own scale (mint 7 mm wide) the clear stones read 7.0x4.9, 6.0x4.2 and 4.8x3.0 mm against about 5.3x3.2 mm each in the guide. The top two are also rounder (length/width 1.43 against about 1.68), and the three seats fan by roughly 17 degrees where the listing photos show them parallel.",
+      "fix": "Not fixable in the edit. If 711/712 and the take are remade, lock three equal clear pears, each about 0.57 of the mint's length and parallel. If they are not remade, accept it as an illustration and rely on the hook and price card, which show the true proportions."
+     },
+     {
+      "severity": "minor",
+      "time_s": "4.2-5.1 and 8.4-9.1",
+      "what": "The stones shrink as they leave the frame and grow back on reassembly. In the taken-apart view each stone is visibly smaller than its seat, and the mint shrinks more than the clear stones.",
+      "evidence": "Mint tracked frame by frame: f100 length 283, width 208, area 38.8k px; f118 length 241, width 174, area 27.9k px (0.72 of the set area, about 15% smaller each way). It returns to 1.00 by f215. Clear stones lose about 12-15% of their area between f101 and f122 (top stone 17.9k to 15.1k px). Colour stays constant through the move (hue 65-69, saturation 0.33-0.35).",
+      "fix": "Leave it; it is smooth in motion and any resize of still 712 would break the match with the take at 5.125 s and 8.375 s. For a remake, build the taken-apart still by moving the stones only, with no rescale."
+     },
+     {
+      "severity": "minor",
+      "time_s": "3.08-3.96",
+      "what": "Caption 'three clear ones above it.' is not what the piece or the picture shows. The mint sits beside the lowest clear stone, and the phrase describes the straight four-stone drop the listing rules out.",
+      "evidence": "f086: the third clear stone spans about y 1320-1545, below the mint's tip at about y 1250, while the caption says all three are above it. Listing fact: the mint stays beside the lowest clear pear with its point at the joint between the second and third.",
+      "fix": "Reword to 'three clear ones beside it.' Same length, same position and size."
+     },
+     {
+      "severity": "minor",
+      "time_s": "0-2.0 and 10.25-13.75",
+      "what": "The two pair shots are graded slightly differently from the single-earring shots and sit further from the listing colour: greener and paler stone, yellower metal.",
+      "evidence": "Pair shots f024 and f300: stone hue 72-74, saturation 0.30, value 0.80-0.82; gold hue 40. Single-earring shots f062, f162, f238: stone hue 67-69, saturation 0.35-0.36; gold hue 35. Listing packshot and macro, same method: stone hue 63-66, saturation 0.34-0.36; gold hue 34.",
+      "fix": "On the two still-714 segments replace 'hue=s=0.88' with 'hue=h=-6:s=1.0'. Tested on the still: stone hue 66-68, saturation 0.34-0.35, gold hue 35. Keep 0.88 on 711, 712 and the take, where it brings saturation from 0.41 to 0.36."
+     },
+     {
+      "severity": "minor",
+      "time_s": "0-2.0 and 10.25-13.75",
+      "what": "The pair shot shows two earrings of the same hand. This is inherited from the listing packshot, not introduced by the reel, but the supplier photo shows a mirrored left and right pair.",
+      "evidence": "f024 and still 714: in both earrings the mint lies on the same side of the clear run (same sign on a direction check), as in mint_pear_pair.jpg and mint_pear_pack.jpg. In mint_pear_guide.jpg the left earring has the mint to the right of the clear stones and the right earring has it to the left.",
+      "fix": "Nothing to change in this edit. Check a physical pair. If it is mirrored, the pair still and the listing packshot both need a true opposite-hand second earring."
+     },
+     {
+      "severity": "minor",
+      "time_s": "5.625-8.375",
+      "what": "Two small pointing and framing slips in the labelled shots. The mint touches or crosses the right frame edge for the whole shot that labels it 'ABOUT 7 MM WIDE'. The '18K GOLD TONE CLAWS' dot sits on the gallery rail, not on a claw.",
+      "evidence": "Last four pixel columns are lit by the stone at f135 (rows 856-1079), f150 (921-998) and f167 (897-1025). Callout 3 dot is at (808,917); the nearest claw ball is at about (905,905) in f196.",
+      "fix": "Shift the stones crop about 35 px right (crop x 137 to 172) and move both dots in that shot 35 px left, or remove the zoom on that segment. Move the callout 3 dot onto the claw ball at about (905,905)."
+     },
+     {
+      "severity": "minor",
+      "time_s": "4.0-9.1",
+      "what": "The empty settings are thinner and differently styled than the listing shows, and the metal thins as the stones leave.",
+      "evidence": "mint_pear_macro.jpg shows each clear setting as a walled basket with a side slot and plain ball-tipped prongs on the mint. f130 and f196 show thin double-wire rims, a wrapped knot at the mint's tip and a wrapped bar claw. Between f100 and f104 the wall beside the top stone visibly thins to wire. The stones also pass straight through closed claws (f101-f103, f213-f215).",
+      "fix": "Acceptable as an illustration; no edit needed. For a remake, ask for walled baskets and plain ball-tipped prongs as in the macro."
+     }
+    ],
+    "strengths": [
+     "Counts agree in every picture and every take frame: 4 stones whole, 4 hovering, 4 seats, 3 claws per seat. Unlike the earlier Prism Riviere reel, the taken-apart view adds no part the piece does not have.",
+     "No shot mirrors the piece: the same hand in the pair, the single earring, the taken-apart still and both passes of the take, matching the packshot and the supplier's left earring.",
+     "The mint stays beside the lowest clear stone with its point at the joint between the second and third in every shot; it never hangs below a straight line.",
+     "Mint colour is in range on the single-earring shots without a corrective grade (hue 67-69, saturation 0.35-0.36 against 63-66 and 0.34-0.36 measured on the listing photos). Gold tone matches at 35 against 34 degrees. The clear stones carry no more warm tint than the listing's own.",
+     "The mint's proportions in the taken-apart still are right: 7 mm wide gives 9.7 mm long, against the listing's about 10.",
+     "The pair still on the hook and price card is a faithful copy of the listing packshot, with the post correctly behind the top stone.",
+     "Every size, count, material and price claim is true. No banned word, no struck price, offer wording exact, and 'cubic zirconia' is stated for both stone types.",
+     "The take is stable: the frame stays on the same pixels, nothing melts or swirls, stone colour is constant through the move, the background stays at 3/255 or below, and there are no painted glints."
+    ]
+   },
+   {
+    "film": "E - Verdant Eternity Band, black-background take-apart reel (/home/user/naira-scroll/docs/creative/three-crazy-videos/build/edit/pE_final.mp4)",
+    "lens": "Edit craft",
+    "score": 6,
+    "verdict": "fix",
+    "summary": "Fix before publishing; every fix is edit-only and no picture needs remaking. The reel does deliver what the owner asked for in structure: pure black, a one-sentence italic hook with the price on frame 0, a close beat, the piece coming apart with dot-and-line callouts, flying back together, then a price card, without the Prism reel's struck price, glints or morph. It is not yet as \"crazy\" or as finished as the two approved films.\n\nMeasured cuts (24 fps, verified by frame differences): 0, 42, 75, 120, 147, 174, 192, 222, end 306. Shot lengths are 42 / 33 / 45 (take-apart 27 plus hold 18, join at f102 invisible) / 27 / 27 / 18 / 30 / 84 frames. The average before the card is 1.16 s, inside the band of the approved films, so the overall pace is neither \"felt fast\" nor \"too slow\". Nothing is dead.\n\nWhat holds it back:\n- **House-rule breach:** the card type fades in on top of the ring for 4 frames (f224-227).\n- **Compositing defect in the hero motion:** the flying stones show ragged holes while they cross the metal, in both directions.\n- **The centre is rushed:** the take-apart starts 2 frames after its cut and the real movement lasts about 0.55 s; out and back together are about 1.2 s of a 12.75 s reel.\n- **Small print under the time floor:** all four small-capital lines are on screen for 21-23 frames, under the 24-frame rule, and they are the smallest type.\n- **Static hook:** the first event is at 1.75 s; the approved films change by 0.8-1.0 s.\n- **Card layout:** the ring rests 370 px inside the Reels caption and button area.\n\nThe final cut does not use the image-to-video take p5_c611.mp4 that the brief describes. pE_spec.json points to takes/p5_x_apart.mp4 and takes/p5_x_back.mp4, which are flat slides of stone cut-outs with a 3-frame dissolve built from the two stills. That is where the holed stones and the flat sideways slide come from. There is also no flash anywhere in the film, although the cut list promises one at 8.0 s.\n\nThe loop is acceptable: both ends are the whole ring on black with the price showing, and the ring jumps 29% larger and 106 px up, which reads as one more punch-in.\n\nThe one change that would lift it most: put the take-apart into the first second. Keep frame 0 as it is, then let the stones lift part-way and drop home between about f8 and f24 under the hook line, built from the same stills. The thumb-stopping idea then arrives at 0.3 s instead of 3.2 s.\n\nEvidence sheets and measurements are in /tmp/claude-0/-home-user-naira-scroll/81f6e48f-a340-5398-99b2-f7e22fb69d37/scratchpad/rev6/E_craft/ (gap.txt, card_touch.jpg, mottle.jpg, mottle2.jpg, ta1.jpg, c2_full.jpg, cards_cmp.jpg).",
+    "findings": [
+     {
+      "severity": "blocker",
+      "time_s": "9.33-9.46",
+      "what": "The price card fades in on top of the ring. For 4 frames the price, the offer line and CASH ON DELIVERY are printed across the top stone and the pave while the ring is still gliding down. House rule: text must never sit on or touch the product.",
+      "evidence": "Frames 224-227. Overlay alpha is 67, 119, 160, 192 of 255 (26% to 75%). Measured text-to-product gap is 4 px (overlapping) on f224-227, 41 px on f228, 92 px on f229, 172 px from f232. Full-size crop /tmp/claude-0/-home-user-naira-scroll/81f6e48f-a340-5398-99b2-f7e22fb69d37/scratchpad/rev6/E_craft/card_touch.jpg shows the price figures over the top stone at f224 and CASH ON DELIVERY crossing it at f226-227. Source: FX.soft('card', t, 9.29, 99, 0.45, ...) starts while the ring top is still at y 440-486; card type reaches down to y 668.",
+      "fix": "Start the card later and fade it faster: FX.soft('card', t, 9.54, 99, 0.3, ...). At f229 the ring top is already at y 761, 92 px clear. The card is then fully on from about f237 to f305, 69 frames or 2.9 s, still above the 2.5 s floor."
+     },
+     {
+      "severity": "major",
+      "time_s": "3.33-3.50 and 7.67-7.79",
+      "what": "The flying stones have holes in them. Wherever a stone cut-out passes over the ring, ragged patches of silver show through the green, as if the stone were moth-eaten. It happens on every stone that crosses metal, in both the take-apart and the reassembly, which is the centre of the reel. The 3-frame dissolve also leaves see-through 'glass' stones for 2 frames each way.",
+      "evidence": "Frames 80-84 (take-apart) and 184-187 (reassembly): 1.5x crops in /tmp/claude-0/-home-user-naira-scroll/81f6e48f-a340-5398-99b2-f7e22fb69d37/scratchpad/rev6/E_craft/mottle.jpg and mottle2.jpg show irregular silver specks through the right half of the 3rd and 4th stones, and a dark smudge left of the lower stone at f187. Ghost stones: f78-79 and f187-188 (ta_full_a.jpg, land_full.jpg). The holes vanish once a stone is over black, so the stone mattes themselves are holed. The image-to-video take p5_c611.mp4 shows solid stones at f40-58 (c611_mid.jpg), but the final cut does not use it.",
+      "fix": "Edit-only: rebuild the stone mattes as solid ovals (fill the holes in each cut-out's alpha) and re-render takes/p5_x_apart.mp4 and takes/p5_x_back.mp4 from the same stills. Cut the dissolve from 3 frames to 1 so no translucent stones remain. No new picture is needed."
+     },
+     {
+      "severity": "major",
+      "time_s": "3.13-4.00",
+      "what": "The take-apart is rushed. It starts 2 frames after a hard cut from the tight macro, so the eye has not found the whole ring before the stones are leaving, and the real movement is over in about 13 frames. It also plays at the smallest ring size in the reel, and its caption fades in while the stones are in flight, so the viewer must choose between reading and watching.",
+      "evidence": "Cut at f75. The whole ring is static on f75-76 only. Stones leave at f77; the product box grows from 553 to 790 px wide between f77 and f90 (0.54 s) and has settled by f96; f97-101 are frozen. The ring is 553 px wide here against 682 px in the hook. 'Every stone, its own seat.' fades in on f82-87. Out plus back (f178-190, 13 frames) is about 1.2 s of 12.75 s. pE_apart.json: hold 2, move 12, stagger 1.2. Sheets ta1.jpg, ta2.jpg.",
+      "fix": "Edit-only re-render of the composited clip: hold 8, stagger about 2 (stones leave one after another, top to bottom), move 14. That is about 36 frames instead of 27. Start the caption after the last stone has left (about 3.75 s). Take the 9 extra frames from the hook (42 to 34 frames) and the wide hold (18 to 17)."
+     },
+     {
+      "severity": "major",
+      "time_s": "2.13-3.04, 5.25-6.08, 6.38-7.21, 8.25-9.17",
+      "what": "All four small-capital lines are on screen for less than the 24-frame floor, and they are the smallest and dimmest type in the reel (26-29 px). The two callout labels carry the only size facts (ABOUT 5 x 4 MM EACH, FITS US 5 TO 9) and get 0.8 s for 8 and 6 words. The macro beat stacks 10 words into 1.2 s. The approved films use 1 to 3 words per beat after the hook.",
+      "evidence": "From the overlay frames (alpha at least 40 = visible, at least 250 = full). CUBIC ZIRCONIA / CLEAR PAVE: visible f51-73 (23 frames), full f54-72 (19). Callout 1 label: visible f126-146 (21), full f128-146 (19). Callout 2 label: visible f153-173 (21), full f155-173 (19). SILVER TONE / ADJUSTABLE: visible f198-220 (23), full about 18. Source: the label waits 0.12 s after its dot and each punch-in shot is only 27 frames. At phone size (phone.jpg) the 26 px lines are about 9 px tall.",
+      "fix": "Overlay timing only. Callouts: start the label with the dot (drop the 0.12 s delay) and lengthen each punch-in from 27 to 31-33 frames. Macro: drop the capitals line (callout 1 already says cubic zirconia) or start it with line 1 at 1.83 s. Final beat: start SILVER TONE / ADJUSTABLE with its headline at 8.08 s (28 frames)."
+     },
+     {
+      "severity": "major",
+      "time_s": "0.00-1.75",
+      "what": "The hook does not move. The first frame is a good poster, but for the first 0.8 s, and until the first cut at 1.75 s, the picture is a still ring with a slow push. It is the longest and stillest shot before the card. The one idea that makes this reel different, the stones leaving their seats, does not appear until 3.2 s.",
+      "evidence": "Frames 0-41. The ring shrinks 682 to 652 px wide over f0-6 (a 4% settle), then creeps 652 to 706 px over 35 frames. First cut at f42. Approved film A changes its whole set at f20 (0.83 s); approved film B begins its colour flood before 1.0 s. The Prism reel's hook has a rotating bracelet and an accelerating push.",
+      "fix": "Edit-only, from the existing stills. Keep frame 0 exactly as it is, then let the stones lift part-way and drop home between about f8 and f24 under the hook line (same cut-outs, at hook scale), and trim the hook to about 34 frames. This is the single change that would lift the reel most."
+     },
+     {
+      "severity": "major",
+      "time_s": "9.67-12.75",
+      "what": "On the price card the ring rests too low. Almost half of it, including the two looped tips that the card's own line (ADJUSTABLE, FITS US 5 TO 9) refers to, sits inside the Reels caption and button area. An empty band is left between the card type and the ring.",
+      "evidence": "Ring box on the card: y 839-1608 at f232, drifting to y 828-1620 at f305. That is 370 px (47% of its height) below y 1250. Card type ends at y 668, leaving a 160-172 px empty gap above the ring. Same-scale comparison with the safe lines drawn, /tmp/claude-0/-home-user-naira-scroll/81f6e48f-a340-5398-99b2-f7e22fb69d37/scratchpad/rev6/E_craft/cards_cmp.jpg: approved film A's hoops sit at about y 700-1310, approved film B's earrings at about y 690-1460. The hook ring also runs to y 1629-1666.",
+      "fix": "Change the glide end point in takes/p5_card_glide.mp4 (re-render from the still): finish with the ring about 12% smaller and 120-130 px higher, top near y 710 and bottom near y 1390, in line with the approved cards."
+     },
+     {
+      "severity": "minor",
+      "time_s": "6.25-7.21",
+      "what": "The OPEN BACK callout is loosely placed. Its dot is not on the metal and not in the middle of the opening; it hovers 7-8 px above the lower tip. Its label almost touches the upper tip. The hairline itself crosses nothing.",
+      "evidence": "Frames 150-173. Dot centre (597,781). Along x 590-605 the upper tip ends at y 705-707 and the lower tip starts at y 793, so the opening is about 87 px and its centre is y 750. Dot-to-metal gap 7-11 px. Label-to-metal gap 14 px at f153 and 12 px at f173 (the O of OPEN against the upper tip at 739,742). Every other caption keeps 54 px or more. Crop c2_full.jpg. For contrast, callout 1's dot stays on its stone for all of f122-146 and its label keeps 54-58 px.",
+      "fix": "Overlay coordinates only: put the dot on the rim of the lower tip (about 597,800) and move the label about 30 px down and right so it clears the upper tip by at least 40 px."
+     },
+     {
+      "severity": "minor",
+      "time_s": "7.88-8.25",
+      "what": "The landing beat is slightly soft, and the cut list does not match the picture. The cut list promises 'one soft flash' at 8.0 s; there is none. The beat is carried by a 10% scale punch that arrives 2 frames after the last stone seats, and the last two frames of the stones' arrival are a dissolve rather than a click.",
+      "evidence": "Stones are home at f189-190. The whole ring is static on f190-191 (553 px wide). At f192 it jumps to 609 px and eases to 566 px by f198. The caption pops at f194. A black corner reads 0.0 on every frame f186-200, and the highest corner value in the whole film is 0.34. The overlay has a white #fl element that setT never drives.",
+      "fix": "Leave the flash out; the punch is cleaner and stays clear of the template look. Correct the cut list and remove the unused #fl element. Once the mattes are solid, end the reassembly on a hard seat (no dissolve) so the punch at f192 reads as the click."
+     },
+     {
+      "severity": "minor",
+      "time_s": "1.83-9.21",
+      "what": "The italic caption lines of the same rank are set at three different sizes and two different top positions, and one is left-aligned while the others are centred. It is a small inconsistency beside the approved films, which hold one caption size per film.",
+      "evidence": "pE_overlay.html: 'Oval green stones, / one clear wave.' 86 px at left 70; 'Every stone, its own seat.' 96 px centred at top 288; 'Waterproof, tarnish free.' 92 px centred at top 274.",
+      "fix": "Set all three to one size (92 px) and one top line (about 284). Keep the macro line left-aligned only if the ring stays hard right in that shot."
+     }
+    ],
+    "strengths": [
+     "The structure follows the Prism Riviere grammar and drops its faults: only the live price, no struck price, no star glints, glitter or flash, no morphing reassembly. The background measures 0-3 levels (pure black) in every corner sampled.",
+     "Frame 0 is a strong poster: sharp whole ring, the full hook sentence and the price already on, 62-64 px between the type and the ring for the whole shot.",
+     "Pace sits in the approved band: 1.16 s average per shot before the card, against about 1 s in approved films A and B. No shot is dead, and the 20 text-free frames during the reassembly let the action play.",
+     "The join from the take-apart clip to the still at f102 is invisible (same position and sharpness), and both punch-in stills hold up at full size.",
+     "Callout 1 is correctly placed: its dot stays on the stone for all of f122-146 and its label keeps 54-58 px from the product.",
+     "All type stays inside y 270-1250 and at least 71 px from the frame sides, including the pop overshoot at f194 (77 and 79 px).",
+     "The price card is fully on for about 3.1 s (f231-305), its smallest print is 29 px, the hierarchy is clear (price 98 px, name 70 px, offer 40 px), the offer wording is exact, and after f229 it stays 161-172 px clear of the ring.",
+     "Typography matches the approved films: Cormorant Garamond italic sentences and tracked Jost capitals in bone on black, with elegant English copy and none of the forbidden words."
+    ]
+   },
+   {
+    "film": "Mint Pear Drop Earrings, black-background take-apart reel (film F) - /home/user/naira-scroll/docs/creative/three-crazy-videos/build/edit/pF_final.mp4",
+    "lens": "EDIT CRAFT",
+    "score": 6,
+    "verdict": "fix",
+    "summary": "The reel delivers the structure the owner asked for, but it is not yet as \"crazy\" or as well paced as the two approved films. Every fix is in the edit; no picture or take needs remaking.\n\n**What it gets right against the Prism Riviere grammar:** piece on pure black, italic hook with the price on frame 0, a close beat per second, take-apart with dot-and-line callouts, fly-back, price card. It avoids the struck price, glints, glitter and vortex.\n\n**Where it falls short:**\n- **House rule broken:** seven of the thirteen text items are on screen for fewer than 24 frames. Two carry 4 to 9 words in 12 to 13 full-opacity frames.\n- **Too much to read:** about 69 words in the 10.25 s before the card (6.7 words/s). Approved film A has 17 words in 9.8 s and B has 14 in 7.1 s, so this is 3.5 to 4 times their load, and much of it repeats itself.\n- **Too little real motion:** the take-apart is 19 frames and the reassembly 14, about 1.4 s of the 13.75 s. Everything else is a still with a 3 to 12% zoom.\n- **Still hook:** nothing moves in the first 2 s.\n- **Crop fault:** the mint stone sits against the right frame edge for the whole stones callout shot.\n\n**Measured shot lengths (cuts verified by frame difference):** 48, 24, 24, 27, 12, 33, 33, 18, 27, 84 frames. Average pre-card shot is 1.14 s, against 1.22 s (A) and 1.18 s (B), so the cut rate itself is fine.\n\n**The one change that would lift it most:** give the take-apart room. Hold the whole earring about 10 frames, play the lift at about 1.4x instead of 2.2x, and pay for it by deleting the three 26 px sublines, which only repeat the callouts and the card.\n\nI did not judge product fidelity or colour; that is another lens. Evidence sheets and measurements are in /tmp/claude-0/-home-user-naira-scroll/81f6e48f-a340-5398-99b2-f7e22fb69d37/scratchpad/rev6/F_craft/ (measure.txt has per-frame text boxes and gaps). Nothing in the repository was changed.",
+    "findings": [
+     {
+      "severity": "blocker",
+      "time_s": "2.08-4.0, 6.38-7.0, 7.75-8.33, 9.33-10.2",
+      "what": "Seven of the thirteen text items are on screen for less than the 24-frame sentence floor. The second callout in each punch-in and the 26 px sublines cannot be read in the time given.",
+      "evidence": "Counted per frame from the overlay alpha and confirmed in the film frames (visible frames / full-opacity frames):\n- \"A pale mint pear,\" f50-71: 22 / 22\n- \"CUBIC ZIRCONIA · ABOUT 7 MM WIDE\" (26 px) f54-70: 17 / 13\n- \"three clear ones above it.\" f74-95: 22 / 22\n- \"PEAR-CUT · FINE CLAWS\" (26 px) f78-94: 17 / 13\n- \"ONE PALE MINT PEAR CUT / ABOUT 7 MM WIDE\" (9 words) f153-167: 15 / 13\n- \"POST AND BUTTERFLY BACK\" f186-199: 14 / 12\n- \"ABOUT 18 MM LONG · SOLD AS ONE PAIR\" (8 words, 26 px) f224-244: 21 / 15\nThe other six pass: hook lines 47, price 48, \"Four stones, one fine frame.\" 32, callout 1 27, callout 3 26, \"Just below the lobe.\" 24.",
+      "fix": "Overlay-only:\n1. Delete the two close-beat sublines (m1c, m2c). Their words reappear in the callouts.\n2. Start m1 at 2.0 and m2 at 3.0 and run each to the cut, which gives exactly 24 frames.\n3. Make each callout one line (drop the small second lines). Then either bring the second callout in 0.12 s after the first, or lengthen each callout shot from 1.375 s to about 1.75 s so the second label gets at least 24 frames.\n4. Start b2 with b1 at 9.2."
+     },
+     {
+      "severity": "major",
+      "time_s": "0-10.25",
+      "what": "The reading load is 3.5 to 4 times that of the approved films, and much of it is repetition. The reel reads like a spec sheet, which risks \"felt fast\" for the type while the picture stays still.",
+      "evidence": "- Word count before the card: about 69 words in 10.25 s (6.7 words/s). Approved A: 17 words in 9.77 s (1.7/s). Approved B: 14 words in 7.08 s (2.0/s).\n- At f155-167 four lines of 26-29 px caps (15 words) are on screen together.\n- \"Three clear plus one mint\" is said in the hook, again across the two close beats, again in the two stone callouts, and again as \"Four stones\".\n- Repeated specs: \"CUBIC ZIRCONIA\" at 2.2 s and 5.9 s; \"ABOUT 7 MM WIDE\" at 2.2 s and 6.4 s; \"ABOUT 18 MM\" and \"ONE PAIR\" at 9.3 s and on the card from 10.5 s.\n- The listing tags (Waterproof, Tarnish Free, Hypoallergenic) never appear.\n- The Prism Riviere callouts are 2 to 3 words each (\"AQUA BLUE\", \"PURPLE PRINCESS CUT\").",
+      "fix": "Cut to one idea per shot. Keep the italic sentences, remove the three 26 px sublines, and make the callouts single lines. Use the freed slot under \"Just below the lobe.\" for \"WATERPROOF · TARNISH FREE\", held at least 24 frames. Target about 35 words before the card."
+     },
+     {
+      "severity": "major",
+      "time_s": "4.0-5.625 and 8.375-9.125",
+      "what": "The centre of the reel is over too quickly. The take-apart starts abruptly after a 5-frame hold, the reassembly is 14 frames, and the full exploded view gets about half a second and carries no callout.",
+      "evidence": "- Take-apart: f96-100 are static (frame difference under 0.9), then motion runs f101-119, which is 19 frames or 0.79 s. The stones lift over f102-118 and the back slides off over f112-120.\n- The retime is a constant 2.2x. Frame difference jumps from 0.9 to 3.0 in two frames, so there is no ease-in.\n- \"Four stones, one fine frame.\" fades in over f102-106, exactly while the stones lift, so it competes with the motion.\n- The wide exploded view is settled only from about f119 to f134 (0.67 s) with no callout. In the Prism reels the full exploded stack holds about 1.4 s while callouts draw on.\n- Reassembly: motion f203-216 (14 frames, 0.58 s). The back seats in about 6 frames. The flash lands at f219, three frames after the stones seat at f215-216.\n- Together that is about 1.4 s of real motion in 13.75 s.\n- The raw take is clean at native speed: motion spans source frames 30-75 (1.9 s) with rigid parts and no morphing, so it can be slowed in the edit.",
+      "fix": "Edit-only retime of takes/p6_c711.mp4:\n1. Hold the whole earring about 10 frames, then play the lift at about 1.4x (roughly 33 frames) with a short ease-in.\n2. Bring the caption on only once the parts settle.\n3. Hold the wide exploded still at least 24 frames and start the first callout there before punching in.\n4. Play the reassembly at about 2.3x (roughly 20 frames) and put the flash on the frame the stones seat.\nPay for it by trimming the hook to 1.75 s, running one caption across the two close beats, and shortening the card to 3.25 s (still fully on 2.75 s)."
+     },
+     {
+      "severity": "major",
+      "time_s": "0-2.0",
+      "what": "The hook is a still. The first frame is a good poster, but nothing moves for two seconds, so it is the weakest thumb-stop of the reels compared.",
+      "evidence": "- Mean per-frame luma change over the first 0.8 s: F 0.60, approved A 1.44, approved B 3.01. Over the first 2 s: F 0.52, A 7.44, B 2.90. (F's black background lowers its number somewhat, but the gap is real.)\n- The only motion is a 6-frame 6% settle, then a push of about 8% over 41 frames (pair width 777 px at f6 to 842 px at f47). The type is fully on and static from frame 0.\n- The Prism hook rotates the piece with an accelerating push.\n- The pair occupies y 933-1312 and the lowest 595 px of the frame are empty black.",
+      "fix": "Keep frame 0 as it is (piece, sentence, price). Shorten the hook to 1.5-1.75 s and give it a visible move: push 1.0 to about 1.18 with ease-out. This also brings the take-apart 0.25-0.5 s earlier."
+     },
+     {
+      "severity": "major",
+      "time_s": "5.625-7.0 (and 7.0-8.375)",
+      "what": "In the stones callout shot the mint stone sits hard against the right frame edge for the whole shot, clipped at the start and again at the end, while its callout names its width. The frame is also crowded. The frame callout shot is tight too.",
+      "evidence": "- Stones shot: at f135, during the punch, about 30 px of the mint stone is cut off. At f141 its right edge is at x≈1075, 5 px from the frame edge. It meets the edge over a 52-row run at f155 and a 73-row run at f167.\n- Geometry: the stone spans source x 814-1215 and the crop ends at x 1223, so the 1.0 to 1.03 zoom about (540,760) pushes it out by about 8 px.\n- Crowding: the gold frame is cut by the right and bottom edges and the butterfly back by the bottom edge (product box reaches y=1919).\n- Frame shot: the hovering stones are chopped by the top edge (product box y=0). The setting's right claw touches the frame edge at f168-169 and sits 15-28 px from it afterwards.",
+      "fix": "Re-crop in the spec.\n- Stones shot: widen to about [127, y, 1152, 2048] so the four stones sit about x 60-1020, and set kb to 1.0 or centre the zoom on the stones.\n- Frame shot: scale to about 0.95 so the right claw clears the edge by at least 60 px, and drop the punch on both callout shots."
+     },
+     {
+      "severity": "minor",
+      "time_s": "5.75-8.33",
+      "what": "Two of the four callout dots are invisible, and the third does not sit on the part its first line names.",
+      "evidence": "- Callout 1 dot (285,541) and callout 2 dot (884,800) are bone-white on white stone facets. In full-size crops at f143, f155 and f167 only the hairline shows, leaving the stone's edge. The Prism reel places its dots just outside the stones on black.\n- Callout 3 dot (808,917) sits on the gallery rail, not a claw, while its first line reads \"18K GOLD TONE CLAWS\". By f199 the rail has drifted about 4 px under the fixed dot (3% zoom under a static overlay) and the dot hangs off its lower edge.\n- Callout 4 dot stays on the butterfly back from f183 to f199.\n- No hairline crosses a part other than the one it names.",
+      "fix": "Move dots 1 and 2 to the stone edge on black, or give them a 2 px dark ring. Move dot 3 onto the ball claw at about (905,908), or swap its two lines. Freeze the zoom (kb 1.0) while callouts are on."
+     },
+     {
+      "severity": "minor",
+      "time_s": "8.33",
+      "what": "Both callouts disappear one frame before the cut, leaving a single bare frame.",
+      "evidence": "f199 shows both labels. f200 (8.333 s) shows the same shot with no callouts. The cut is at f201. The callout end time is 8.33, but the cut is at 8.375.",
+      "fix": "Set the end of callouts 3 and 4 to 8.375 in the overlay."
+     },
+     {
+      "severity": "minor",
+      "time_s": "0-2.0 and 10.25-13.75",
+      "what": "The pair dips below the y=1250 line into the Reels caption zone in both the hook and the price card, although there is spare black above it.",
+      "evidence": "- Hook: pair bottom is y=1312 at f0 and 1325 at f47, which is 62-75 px below the line. The gap between the price and the pair is 281 px.\n- Card: pair bottom is y=1289-1297, which is 39-47 px below the line. The gap between the card and the pair is 257-263 px.\n- No text crosses the line; the lowest text is at y=1146.",
+      "fix": "Raise the pair about 80 px in both shots (spec \"center\" y for segments 1 and 10). The gap to the type stays above 170 px."
+     },
+     {
+      "severity": "minor",
+      "time_s": "0-2.0",
+      "what": "The hook price is set in old-style italic figures, so \"1,049\" reads close to \"1,o49\", with an upright rupee sign beside it.",
+      "evidence": "Full-size crop of f0: the 1 and 0 sit at x-height, and the 4 and 9 drop below the baseline. The card sets the same price in lining figures and reads instantly.",
+      "fix": "Add font-variant-numeric: lining-nums to #h2, or set the amount in Jost as on the card."
+     }
+    ],
+    "strengths": [
+     "Follows the Prism Riviere grammar without its faults: pure black throughout (background measures 0 in the stills and at most 0.12 of 255 in the take, with no visible pad rectangle), live price only, no glints, glitter or vortex, and a single 2-frame 35% veil at 9.125 s.",
+     "The take-apart and the reversed reassembly are clean on every frame (f96-122 and f201-218): rigid parts, no morphing, a plausible lift and slide.",
+     "The hand-off from the take to the still at f123 matches position exactly (mean difference 1.4, a slight sharpening only), and the landing is covered by the flash and punch.",
+     "Cut rate matches the approved films: average pre-card shot 1.14 s against 1.22 s (A) and 1.18 s (B).",
+     "All type keeps the layout rules: y 270-1146, at least 66 px from the sides, at least 46 px clear of the product on every frame measured (the closest caption, \"Four stones, one fine frame.\", stays 48 px from the rising top stone), smallest type 26 px.",
+     "The price card is right: fully on for 72 frames (3.0 s), smallest print 29 px, clear hierarchy (name, spec line, price, offer, cash on delivery), exact offer wording, 257-263 px clear of the pair.",
+     "Frame 0 is a complete poster: the pair, the listing sentence and the price, all settled.",
+     "It loops well: the pair on the last frame (box 144-942 by 925-1297) sits within 2% of the first frame (137-951 by 933-1312), so the piece holds while the card type swaps for the hook type in the same zone.",
+     "Typography is consistent with the approved films: Cormorant Garamond italic sentences, tracked Jost capitals, the same card stack."
+    ]
+   }
+  ]
+ }
 }

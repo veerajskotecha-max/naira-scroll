@@ -1,0 +1,221 @@
+{
+ "note": "Three independent checks of the 16 squares before any write (2 Dec 2026): nothing lost and centred; how each reads as an ad tile beside existing covers; whether the list is complete, measured against the Meta catalogue itself. The reviews were made at y0 138/188 for the two variant photos (final 144/192, moved to a 16 px row for the JPEG cut) and 194 for the marquise studs (final 120, as the ad-tile review asked).",
+ "checks": [
+  {
+   "items": [
+    {
+     "key": "petite-riviere-bracelet",
+     "verdict": "pass",
+     "suggested_y0": 63,
+     "reason": "Reads clearly at 180 px (row of stones plus clasp chain). Piece spans 28-73% of the tile height, centre 50%. Top 18% is a soft band of darker taupe wall, not a hard edge; one existing cover (Cushion Bezel Pendant) has a darker top than this. Tried 0/120/170: no gain worth losing the centring. Bracelet runs off the right edge in the original; a vertical move cannot change that."
+    },
+    {
+     "key": "marquise-station-bracelet",
+     "verdict": "pass",
+     "suggested_y0": 0,
+     "reason": "Readable at 180 px, though it is a thin piece. Spans 27-71% of the tile, centre 49%. The top-left corner carries a dark wall shadow (brightness about 119 against 187 at top centre); I tested y0 80 and 150 and the shadow is unchanged (120, 123) while the bracelet climbs into the upper third, so keep 0. A stone is half cut by the left edge in the original; not fixable vertically."
+    },
+    {
+     "key": "open-heart-huggie-drops",
+     "verdict": "pass",
+     "suggested_y0": 100,
+     "reason": "Worn shot. The heart is small (about 11% of tile width, roughly 20 px at 180 px) but still reads as a gold heart on the ear. Earring centre at 55%, whole ear in frame with 83 px of hair above it (ear top is at original row 183). There is a tiny dark eye-corner smudge in the top-left corner (about 40 x 60 px of 1856, 8 x 12 px in a 370 px tile); clearing it needs y0 of 165 or more, which leaves under 20 px above the ear, so leave it. The orange strap starts at row 2182, well below the crop."
+    },
+    {
+     "key": "marquise-solitaire-studs",
+     "verdict": "adjust",
+     "suggested_y0": 120,
+     "reason": "The back corner of the plinth sits at original rows 185-195, exactly on the crop top (194), so the plinth point touches the top edge of the tile. At y0 120 the corner sits about 70 px (4%) below the top with a band of wall above it, as in the existing plinth covers (e.g. Marquise Baguette Open Ring); the stud moves from 50% to 54% of the tile height, still central. The stud itself is small (stone about 12% of tile width, 30% with the post); cropping cannot change that."
+    },
+    {
+     "key": "pave-teardrop-dome-earrings",
+     "verdict": "pass",
+     "suggested_y0": 100,
+     "reason": "Worn shot. Earring centre at 53-54%, whole ear in frame with 65 px above it. The dome is small at 180 px (about 15 x 31 px) but reads as a pave teardrop on the lobe. Soft eye-socket shading on the left edge 6-12% from the top, no lashes visible; a vertical move cannot remove it without cutting the ear. Do not move down past about y0 170: the orange strap starts at row 2030 and would enter bottom-right."
+    },
+    {
+     "key": "lumiere-oval-solitaire-pendant",
+     "verdict": "pass",
+     "suggested_y0": 300,
+     "reason": "Reads well at 180 px. Pendant with bail spans 37-63%, centre 50%. Chain leaves by the top and the left edge, plinth back edge 9% below the top, shaded plinth face bottom-right. Sits like the existing Cushion Bezel Pendant cover. No odd edge."
+    },
+    {
+     "key": "petite-pear-solitaire-studs",
+     "verdict": "pass",
+     "suggested_y0": 200,
+     "reason": "Centred (37-62%), but the smallest piece of the set: stone about 19% of tile width, roughly 34 x 46 px at 180 px. It reads as a pear stud but is quiet next to the existing covers. The plinth runs off the top in a clean cut, wall wedge on the left; no sliver. A vertical move cannot make the piece larger."
+    },
+    {
+     "key": "pear-baguette-duet-studs",
+     "verdict": "pass",
+     "suggested_y0": 177,
+     "reason": "Reads clearly at 180 px. Spans 31-69%, centre 50%. Plinth back edge 9% below the top, plain plinth face at the bottom. No odd edge."
+    },
+    {
+     "key": "petite-pear-solitaire-ring",
+     "verdict": "pass",
+     "suggested_y0": 279,
+     "reason": "Reads clearly at 180 px. Spans 32-67%, centre 50%, about 67% of tile width, same scale as the existing ring covers. Thin wall band at the top, no odd edge."
+    },
+    {
+     "key": "mixed-cut-quartet-ring",
+     "verdict": "pass",
+     "suggested_y0": 235,
+     "reason": "Reads clearly at 180 px. Spans 35-66%, centre 50%. The plinth back corner sits about 48 px (2.6%) below the top edge with visible wall above it; I compared y0 190 and the difference is marginal, so keep."
+    },
+    {
+     "key": "cushion-solitaire-studs",
+     "verdict": "pass",
+     "suggested_y0": 235,
+     "reason": "The strongest tile at 180 px. Spans 26-73%, centre 50%, 44% of tile width. A narrow strip of wall shows bottom-left beside the plinth's near-vertical edge; it is there at any vertical offset."
+    },
+    {
+     "key": "seven-stone-station-necklace",
+     "verdict": "pass",
+     "suggested_y0": 120,
+     "reason": "Reads clearly at 180 px. The stones span 33-67%, centre 50%; the chain runs up to the top-left and off the right edge. Plinth back edge 6% below the top. No odd edge."
+    },
+    {
+     "key": "pear-tusk-earrings",
+     "verdict": "pass",
+     "suggested_y0": 232,
+     "reason": "Reads clearly at 180 px. Spans 33-67%, centre 50%. Plinth back corner about 2.6% below the top with wall above it; fine. The picture is slightly pinker than the rest of the set, which cropping cannot change."
+    },
+    {
+     "key": "roman-numeral-trio-ring-variant",
+     "verdict": "pass",
+     "suggested_y0": 138,
+     "reason": "Reads clearly at 180 px, large in the tile (74% of width). Stack spans 25-75%, centre 50%. Top-left corner is a little darker (brightness 154 against 206 at top centre); it is a broad gradient, and y0 170 or 200 only lift it to 166 or 175 while pushing the stack off centre, so keep. A gold upright part is cut by the right edge in the original; not fixable vertically."
+    },
+    {
+     "key": "silk-mesh-cuff-variant",
+     "verdict": "pass",
+     "suggested_y0": 188,
+     "reason": "Reads clearly at 180 px. Spans 26-74%, centre 50%. Sits well beside the product's existing gold cover (which sits higher, about 33%). No odd edge."
+    },
+    {
+     "key": "baguette-halo-drops",
+     "verdict": "pass",
+     "suggested_y0": 272,
+     "reason": "Reads clearly at 180 px, the largest piece in the set. Halo top at 15.5%, pearl bottom at 85%, so it is evenly placed. No odd edge."
+    }
+   ],
+   "notes": "One change asked for: marquise-solitaire-studs, y0 194 to 120. The other 15 pass as cut. All 16 crops match rows y0..y0+width of their originals exactly.\n\nHow the set sits next to existing covers (12 existing square covers downloaded: 3 rings, 3 earrings, 3 necklaces, 3 bracelets):\n- Background and light: the 14 plinth shots match. Same cream plinth, tan wall and soft warm light; average colour is in the same range as the existing covers. Small differences cropping cannot change: Pear Tusk is slightly pinker; Petite Riviere and Marquise Station have a darker taupe wall at the top; the three older 1288 px pictures (two variants, Baguette Halo Drops) are a little creamier, like the older existing covers.\n- Two tiles are a different kind of picture: Open Heart Huggie Drops and Pave Teardrop Dome are worn-on-ear shots, much darker (skin and hair) with the piece about 10% of the tile. In a grid of plinth covers they stand out and the product is the hardest to read at 180 px. None of my 12 sampled covers is a worn shot; a few other listings appear to use one, judging by file names only.\n- Piece size: most new squares show the piece at 44-83% of tile width, like the existing covers (33-76% in most). The single-stud pictures are smaller: Petite Pear Solitaire Studs 19%, Marquise Solitaire Studs 30% including the post. The width is kept, so cropping cannot enlarge them.\n- Side edges that a vertical move cannot touch: Petite Riviere runs off the right edge, Marquise Station off the left with a stone half cut, and the Roman Numeral variant has a gold upright part cut by the right edge.\n- Not a crop matter: the four \"Studs\" listings show a single stud, while an existing studs cover (Pave Open Heart Studs) shows a pair.\n\nFiles, all in /tmp/claude-0/-home-user-naira-scroll/81f6e48f-a340-5398-99b2-f7e22fb69d37/scratchpad/sq/rev/b:\n- mock_1.png, mock_2.png, mock_3.png: six phone mock-ups (760 px tile over 370 px tiles), new squares labelled NEW\n- sizes_1.png, sizes_2.png, sizes_3.png: each new square at 370 px and 180 px\n- existing_370.png: the 12 existing covers\n- work/alt_marq_studs.png and work/alt_apex.png: the marquise studs options (194, 150, 120, 100, 260)\n- work/: other alternatives tested, edge strips and zooms\n\nNothing was written outside that folder."
+  },
+  {
+   "items": [
+    {
+     "key": "petite-riviere-bracelet",
+     "verdict": "pass",
+     "suggested_y0": 63,
+     "reason": "Piece top 545 (out-of-focus clasp and back stones, soft edge, about +/-10 px), bottom 1430 (front stones). Square rows 63-1919: gap top 482, gap bottom 489. Centre 49.8%. Bracelet and extender chain run off the original's right edge (not a crop loss). File is 1856x1856 and pixel-identical to rows 63..1919."
+    },
+    {
+     "key": "marquise-station-bracelet",
+     "verdict": "pass",
+     "suggested_y0": 0,
+     "reason": "Piece top 502 (blurred back stone, +/-6 px), bottom 1290 (front-left bezel). Square rows 0-1856: gap top 502, gap bottom 566. Centre 48.3%. y0 is already at the lower limit (exact centring would need -32). Bracelet runs off the original's left edge at about y 560-720 and 1130-1290 (not a crop loss). File 1856x1856, pixel-identical."
+    },
+    {
+     "key": "open-heart-huggie-drops",
+     "verdict": "pass",
+     "suggested_y0": 100,
+     "reason": "Ear top 183, earring 925-1300, so ear+earring 183-1300. Square rows 100-1956: gap top 83, gap bottom 656. Centre of ear+earring 34.6%, OUTSIDE 42-58%; earring alone 54.6%. Not moved because the frame cannot reach the band (y0=0 gives only 40.0%) and y0=0 brings the whole outer eye corner (rows 55-150 at the left edge) into the square. As cut: only a blurred eye-corner crease about 60x50 px in the top-left corner (orig rows 100-150, x<60), no iris or lashes; no mouth in frame; strap starts at row 2180, 224 px below the square. Removing the crease entirely needs y0>=150, which leaves only 33 px above the ear. File 1856x1856, pixel-identical."
+    },
+    {
+     "key": "marquise-solitaire-studs",
+     "verdict": "pass",
+     "suggested_y0": 194,
+     "reason": "Piece top 847 (stone tip), bottom 1398; earring back sits at about 960-1190. Square rows 194-2050: gap top 653, gap bottom 652. Centre 50.0%. File 1856x1856, pixel-identical (original is RGBA with alpha all 255; square is RGB, same pixels)."
+    },
+    {
+     "key": "pave-teardrop-dome-earrings",
+     "verdict": "pass",
+     "suggested_y0": 100,
+     "reason": "Ear top 164, earring 938-1258, so ear+earring 164-1258. Square rows 100-1956: gap top 64 (tightest of the set, still over 40), gap bottom 698. Centre of ear+earring 32.9%, OUTSIDE 42-58%; earring alone 53.8%. Not moved because the frame cannot reach the band (y0=0 gives only 38.3%) and y0=0 brings the eyebrow tail (rows 0-70, x<150) into the corner. As cut: a blurred eye-socket shadow at the left edge (orig rows ~170-350, x<100), no recognisable eye, present at any y0 that keeps the ear; no mouth; strap starts at row 2028, 72 px below the square. Usable y0 window is about 75-124. File 1856x1856, pixel-identical."
+    },
+    {
+     "key": "lumiere-oval-solitaire-pendant",
+     "verdict": "pass",
+     "suggested_y0": 300,
+     "reason": "Top 380 (blurred chain strand where it exits the original's left edge; sharp chain crest is at 490), pendant bail top 983, bottom prong 1471. Square rows 300-2156: gap top 80 (190 to the sharp crest), gap bottom 685. Centre of full extent incl. chain 33.7%, OUTSIDE 42-58%; pendant alone 49.9%. Not moved: the strict clamp y0=0 centres the full extent (49.9%) but drops the pendant to 66.1%, and no y0 puts both in band (y0=150 gives 41.8% / 58.0%). Both chain strands run off the original's left edge (y~380-470 and ~920-975), not a crop loss. File 1856x1856, pixel-identical."
+    },
+    {
+     "key": "petite-pear-solitaire-studs",
+     "verdict": "pass",
+     "suggested_y0": 200,
+     "reason": "Piece top 879 (top prong), bottom 1371 (stone). Square rows 200-2056: gap top 679, gap bottom 685. Centre 49.8%. File 1856x1856, pixel-identical."
+    },
+    {
+     "key": "pear-baguette-duet-studs",
+     "verdict": "pass",
+     "suggested_y0": 177,
+     "reason": "Piece top 743 (pear's top prong), bottom 1467 (baguette's lower prong). Square rows 177-2033: gap top 566, gap bottom 566. Centre 50.0%. File 1856x1856, pixel-identical."
+    },
+    {
+     "key": "petite-pear-solitaire-ring",
+     "verdict": "pass",
+     "suggested_y0": 279,
+     "reason": "Piece top 878 (top prong; band's open end at 885), bottom 1527 (stone). Square rows 279-2135: gap top 599, gap bottom 608. Centre 49.8%. File 1856x1856, pixel-identical."
+    },
+    {
+     "key": "mixed-cut-quartet-ring",
+     "verdict": "pass",
+     "suggested_y0": 235,
+     "reason": "Piece top 872 (out-of-focus open end of the band, +/-4 px), bottom 1453 (right oval stone). Square rows 235-2091: gap top 637, gap bottom 638. Centre 50.0%. File 1856x1856, pixel-identical."
+    },
+    {
+     "key": "cushion-solitaire-studs",
+     "verdict": "pass",
+     "suggested_y0": 235,
+     "reason": "Piece top 712 (top-left prong), bottom 1605 (bottom prong). Square rows 235-2091: gap top 477, gap bottom 486. Centre 49.8%. File 1856x1856, pixel-identical."
+    },
+    {
+     "key": "seven-stone-station-necklace",
+     "verdict": "adjust",
+     "suggested_y0": 0,
+     "reason": "Top 264 (blurred left chain where it crests the block), stones row 735-1366, bottom prong 1366. Square rows 120-1976: gap top 144, gap bottom 610. Centre of full extent incl. chain 37.4%, OUTSIDE 42-58%. Centring needs y0=-113, clamped to 0: full extent then 43.9%, stones row 56.6% (both in band), gaps 264 / 490, nothing new enters. Soft call: the stones row alone is at 50.1% now, and nothing is cut at y0=120. Right chain runs off the original's right edge at y~430-480 (not a crop loss). File 1856x1856, pixel-identical to rows 120..1976."
+    },
+    {
+     "key": "pear-tusk-earrings",
+     "verdict": "pass",
+     "suggested_y0": 232,
+     "reason": "Piece top 852 (tusk tip), bottom 1469 (curve). Square rows 232-2088: gap top 620, gap bottom 619. Centre 50.0%. File 1856x1856, pixel-identical."
+    },
+    {
+     "key": "roman-numeral-trio-ring-variant",
+     "verdict": "pass",
+     "suggested_y0": 138,
+     "reason": "Piece top 440 (out-of-focus far rim of the rose band, +/-8 px), bottom 1101 (gold band; shadow below to ~1120). Square rows 138-1426: gap top 302, gap bottom 325. Centre 49.1%. The gold piece at the right runs off the original's right edge (not a crop loss). File 1288x1288, pixel-identical."
+    },
+    {
+     "key": "silk-mesh-cuff-variant",
+     "verdict": "pass",
+     "suggested_y0": 188,
+     "reason": "Piece top 523 (far side of the mesh), bottom 1143 (near side). Square rows 188-1476: gap top 335, gap bottom 333. Centre 50.1%. File 1288x1288, pixel-identical."
+    },
+    {
+     "key": "baguette-halo-drops",
+     "verdict": "pass",
+     "suggested_y0": 272,
+     "reason": "Piece top 464 (disc rim), bottom 1357 (out-of-focus pearl, +/-4 px). Square rows 272-1560: gap top 192, gap bottom 203. Centre 49.6%. File 1288x1288, pixel-identical."
+    }
+   ],
+   "notes": "Check 4: all 16 squares are exactly W x W and pixel-identical (max difference 0) to rows y0..y0+W of the originals in src/; every y0 is inside 0..H-W. Feed dimensions and image URLs match want.json for all 16.\n\nNothing lost: no item has any part of the piece cut or within 40 px of the top or bottom. Smallest gaps: pave ear top 64, pendant blurred chain 80, heart-huggie ear top 83; everything else is 144 or more. Parts running off the original's own frame (not crop losses): petite-riviere (right), marquise-station (left), lumiere chain (left), seven-stone right chain (right), roman trio (right).\n\nCentring: 12 items sit at 48.3-50.1%. Four are outside 42-58% when the centre is taken over the full extent including chain or ear, as the brief defines it:\n- seven-stone-station-necklace 37.4% -> adjust to y0=0 (43.9%, stones row stays in band at 56.6%). Marginal; the stones row is centred as it stands.\n- lumiere-oval-solitaire-pendant 33.7% -> I kept y0=300. The strict clamp is y0=0, but it puts the pendant itself at 66.1%. Use 0 only if full-extent centring matters more than the pendant being centred.\n- open-heart-huggie-drops 34.6% and pave-teardrop-dome-earrings 32.9% -> kept at 100. The frame cannot reach the band (40.0% / 38.3% at y0=0) and moving up brings the eye corner / eyebrow tail into the corner. The earrings themselves sit at 54.6% / 53.8%.\n\nWorn photos (check 5): no strap and no mouth in either square. Neither shows a recognisable eye, but each has a blurred eye-corner shadow at the left edge that comes from the original's own framing; in the heart-huggie square it is about 60x50 px in the top-left corner.\n\nMethod: tops and bottoms read by eye on 2-8x cuts with a pixel ruler, cross-checked with colour-deviation and gradient scans; sharp edges are good to about +/-3 px, out-of-focus edges to about +/-10 px. The bbox field in want.json for petite-pear-solitaire-studs (bottom 1956) is wrong, but the chosen y0 is fine. Scratch files are in /tmp/claude-0/-home-user-naira-scroll/81f6e48f-a340-5398-99b2-f7e22fb69d37/scratchpad/sq/rev/a (contact.png shows all 16 squares with measured top/bottom marks; alt03.png, alt05.png, alt06.png, alt12.png show the alternative positions for the four flagged items)."
+  },
+  {
+   "complete": true,
+   "missing": [],
+   "meta_findings": [
+    "Catalogue used: 890180200517979 'Shopify Product Catalog (nc5eti-gp.myshopify.com)' under business nairaflore.meta. Paged to the end with view items: 297 items in 198 product groups, all visibility published; 196 in stock and eligible, 101 out of stock and not eligible. The 297 items match the feed's 297 variants one to one (none extra, none absent) and availability agrees on all 297.",
+    "(a) Yes, with one refinement. For the 178 items whose variant has no assigned photo, Meta's picture is the product cover (position 1). For the 119 items whose variant has an assigned photo, Meta's picture is that assigned photo. No exceptions in 297. The refinement: the rule is 'variant's assigned photo if it has one, otherwise the cover', not 'single-variant means cover'. 18 single-variant products have a photo assigned to their only variant, and for 15 of them it is not the cover (position 2 or 3), so Meta shows that photo instead of the cover. All 15 are 1288x1288, so no bars.",
+    "(b) None. Exactly 16 catalogue items have a non-square source photo and they are the 16 in want.json: 14 covers (13 at 1856x2304, Baguette Halo Drops at 1288x1600) plus Roman Numeral Trio Ring size 9 (variant photo, position 3, 1288x1600) and Silk Mesh Cuff Silver (variant photo, position 6, 1288x1600).",
+    "(c) None are absent. All 16 are in the catalogue and published. 15 are in stock and eligible. Roman Numeral Trio Ring size 9 is out of stock and not eligible (all four sizes of that ring are out of stock), so it is not being shown in ads at the moment; its crop only matters once restocked.",
+    "Where the white bars come from: every one of the 297 image_url values is the store's own cdn.shopify.com address with '_1080x1080_pad_ffffff' added to the file name, i.e. Shopify fits the photo into 1080x1080 and fills the rest with white before Meta fetches it. Meta then keeps its own copy on fbcdn made from that address (seen in main_image.source_url on the two items I opened).",
+    "Measured, not inferred: I downloaded all 235 distinct picture addresses as Meta receives them. All are 1080x1080. The 16 each have pure white bands of 104 to 106 px on both left and right (105 expected). None of the 219 square-source pictures has a pure white band; the only loose-test hits are white studio backdrops on three out-of-stock clothing sets and flat cream backdrops, checked by eye on a contact sheet.",
+    "Meta's own fbcdn copies: downloaded 2 main pictures (Petite Rivière Bracelet, Silk Mesh Cuff Silver), both 1080x1080 with 105 px white bars each side, same as the Shopify-padded address. I did not download ten because image_url is the store's address for every item, so file names matched the feed directly and fbcdn was not needed for matching."
+   ],
+   "notes": "Part 1 (feed): 198 published products, 184 with a square cover, 14 with a non-square cover. 297 variants, 119 with an assigned photo, 2 of those non-square. Both lists equal want.json exactly (same handles, same file names). No product lacks images; images[0] is position 1 for every product; no near-square covers (nothing within 20 px of square).\n\nThings the implementer should know:\n- The 2 variant photos must be re-assigned to the variant, not just swapped in the gallery: Roman Numeral Trio Ring size 9 is variant 50724024909986, Silk Mesh Cuff Silver is variant 50651894579362. If the new square is added without assigning it, Meta keeps the old tall photo.\n- The 14 cover products have no variant-assigned photo, so a new square at position 1 is what Meta will pick up.\n- Roman Numeral Trio Ring: sizes 6, 7, 8 already use the square cover; only size 9 points at a different tall photo. It looks like a stray assignment, so un-assigning it (falls back to the cover) is an alternative to cropping. Owner's call. On the contact sheet that tall photo also has the ring stack touching the right edge in the original, which a full-width crop cannot change.\n- All 16 crop files exist and are exactly W x W (13 at 1856, 3 at 1288).\n\nNot established:\n- How ads actually render in each placement; I checked the picture Meta stores, not ad previews.\n- How long Meta takes to refetch after the Shopify change. The ?v= values Meta holds today match the feed for all 16, so the two are in sync now.\n- Additional (non-main) photos: on the 2 items opened, Meta receives them from plain Shopify addresses with no white padding (one measured 2048x2048, no bars). The feed has 542 non-square photos at other gallery positions out of 1,120; they are not Meta's main picture for any item. I did not check how Meta shows additional photos if an ad is set to use them.\n- The second catalogue visible on the account (business bambiswim_, a different store) was not inspected.\n\nOnly read calls were made to Meta (list catalogs, list products x3 pages, 2 single-item reads). ads_get_ad_accounts was loaded but not needed. Nothing was written to Shopify or Meta.\n\nWorking files are in /tmp/claude-0/-home-user-naira-scroll/81f6e48f-a340-5398-99b2-f7e22fb69d37/scratchpad/sq/rev/c: part1.py, part2.py, bars.py, bars2.py (scripts), meta_all.json (297 items with matched store photo and size), bars.json (measured bands), sheet_16_as_meta_gets.jpg (the 16 exactly as Meta receives them, bars visible), sheet_flat_band_square.jpg (the square pictures the loose test flagged, no bars)."
+  }
+ ]
+}
