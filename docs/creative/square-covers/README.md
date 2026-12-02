@@ -67,3 +67,23 @@ The 14 exact crops stay reproducible from `covers.json` and `build/square.py` if
 photographs to the re-drawn covers.
 
 Meta refetches pictures on its own schedule after a Shopify change; nothing was written to Meta.
+
+## Check of the re-drawn covers (read-only)
+
+Two reviewers compared the 14 re-drawn covers with the original close-ups and packshots (`redrawn_cover_check.json`).
+Thirteen are the original scaled to about 88 % with roughly 200 px of block and wall added each side and the middle
+lightly re-drawn; Open Heart Huggie Drops was generated again as a whole picture. Stone, prong and station counts match
+the originals on every piece. All are 20 to 37 % softer in fine detail than the originals (Baguette Halo Drops
+excepted), which shows at product-page zoom, not at ad size.
+
+- Fine (9): Marquise Solitaire Studs, Lumière Oval Solitaire Pendant, Petite Pear Solitaire Studs, Pear Baguette Duet
+  Studs, Petite Pear Solitaire Ring, Mixed Cut Quartet Ring, Cushion Solitaire Studs, Seven Stone Station Necklace,
+  Baguette Halo Drops.
+- Caveat (4): Petite Rivière Bracelet (one painted starburst on a stone; runs off the right edge), Marquise Station
+  Bracelet (runs off the left edge, no drawing fault), Open Heart Huggie Drops (a sliver of eye, half the lips and the
+  orange strap are in frame), Pear Tusk Earrings (hazier stone with painted glow dots).
+- Replace (1): Pavé Teardrop Dome Earrings (an invented half eye at the left edge, the pavé smeared, the strap in
+  frame, the earring 7 % of the tile wide).
+
+The exact crops of the two worn photos contain no eye, mouth or strap, and the bracelet crop has no starburst.
+Nothing was changed on the strength of this check; the choice is the owner's.
