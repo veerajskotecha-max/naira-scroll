@@ -48,3 +48,24 @@ repository's raw file addresses.
 Known limits: black had no photo of its own; the worn frames show about 18 stones across the wrist, right for a 3 mm pitch;
 the existing drafts Clarté Baguette Bracelet (gold tone, described as 6 × 3 mm) and Clarté Baguette Bracelet — Silver
 (Classic 6mm and Slim 5mm) overlap the two Crystal listings and were left as they are.
+
+## On Shopify (3 Dec 2026, 22:39 UTC)
+
+One request created all seven as drafts; read back and checked afterwards (`shopify/pushed.json`). Each: status DRAFT,
+₹1,299.00, no compare-at price, 26 units at the store's one location, stock tracked, no overselling, five pictures in order
+(1288 × 1288 cover, three 1288 × 1600, 1600 × 1600 size card), the cover as the variant's picture, description identical to
+`shopify/ship.json`. Attached to all six sales channels, so one switch to Active shows them everywhere; nothing is visible
+while they are drafts, and nothing was sent to Meta.
+
+| Listing | Handle | SKU | Shopify product |
+|---|---|---|---|
+| Amethyst Baguette Bracelet | `amethyst-baguette-bracelet` | ADT12-AM | 10439847411874 |
+| Navy Baguette Bracelet | `navy-baguette-bracelet` | ADT12-NV | 10439847510178 |
+| Pink Baguette Bracelet | `pink-baguette-bracelet` | ADT12-PK | 10439847608482 |
+| Rouge Baguette Bracelet | `rouge-baguette-bracelet` | ADT12-RG | 10439847674018 |
+| Noir Baguette Bracelet | `noir-baguette-bracelet` | ADT12-NR | 10439847772322 |
+| Crystal Baguette Bracelet | `crystal-baguette-bracelet` | ADT12-CL | 10439847805090 |
+| Crystal Baguette Bracelet — Silver | `crystal-baguette-bracelet-silver` | ADT12-CL-SV | 10439847870626 |
+
+The plain SKU `ADT12` already belongs to the draft Clover Station Bracelet; the seven new SKUs carry a colour suffix and
+collide with nothing.
