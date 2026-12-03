@@ -1,0 +1,38 @@
+{
+ "H": {
+  "job": "d743044c-dd96-4f25-a7d1-8a403e7188e4",
+  "file": "hf_20261203_220557_d743044c-dd96-4f25-a7d1-8a403e7188e4.png",
+  "base": "../aditya-bracelets/exports/clarte-baguette-bracelet-silver-05.jpg",
+  "model": "gpt_image_2_6 high 2k 4:5",
+  "credits": 2
+ },
+ "W1": {
+  "job": "ea564b37-5c9f-4dd3-80a5-f64152140f0e",
+  "file": "hf_20261203_220559_ea564b37-5c9f-4dd3-80a5-f64152140f0e.png",
+  "base": "../aditya-bracelets/exports/clarte-baguette-bracelet-silver-06.jpg",
+  "model": "gpt_image_2_6 high 2k 4:5",
+  "credits": 2
+ },
+ "W2": {
+  "job": "4e7ac938-3786-47c9-84ec-c11da5ec1a0c",
+  "file": "hf_20261203_220558_4e7ac938-3786-47c9-84ec-c11da5ec1a0c.png",
+  "base": "../aditya-bracelets/exports/clarte-baguette-bracelet-silver-07.jpg",
+  "model": "gpt_image_2_6 high 2k 4:5",
+  "credits": 2
+ },
+ "M": {
+  "job": "7824c82c-1633-4b22-b3b7-6d1d993df7c2",
+  "file": "hf_20261203_220558_7824c82c-1633-4b22-b3b7-6d1d993df7c2.png",
+  "base": "../aditya-bracelets/exports/clarte-baguette-bracelet-silver-08.jpg",
+  "model": "gpt_image_2_6 high 2k 4:5",
+  "credits": 2
+ },
+ "H2": {
+  "job": "1cb855b3-aa65-46c5-a194-c9d36b9b6cfb",
+  "file": "hf_20261203_221514_1cb855b3-aa65-46c5-a194-c9d36b9b6cfb.png",
+  "base": "amethyst H (job d743044c)",
+  "model": "gpt_image_2_6 high 2k 4:5",
+  "credits": 2,
+  "why": "fewer, wider stones: 47 round the loop"
+ }
+}

@@ -1,0 +1,62 @@
+{
+ "amethyst": {
+  "L": 40,
+  "C": 32,
+  "hue": 314,
+  "k_lo": 0.9,
+  "k_hi": 0.9,
+  "supplier": "hue 303 to 313, L 34 to 39: a deep blue violet"
+ },
+ "navy": {
+  "L": 17,
+  "C": 22,
+  "hue": 284,
+  "k_lo": 0.7,
+  "k_hi": 0.8,
+  "supplier": "hue 281 to 285, L 17 to 19: ink navy"
+ },
+ "pink": {
+  "L": 64,
+  "C": 20,
+  "hue": 14,
+  "k_lo": 0.62,
+  "k_hi": 0.62,
+  "supplier": "hue 15 to 24, L 48 to 55: a warm dusty rose, not a pale cool pink"
+ },
+ "rouge": {
+  "L": 32,
+  "C": 56,
+  "hue": 22,
+  "k_lo": 0.8,
+  "k_hi": 0.85,
+  "supplier": "hue 19 to 22, L 29 to 34: deep crimson red"
+ },
+ "noir": {
+  "L": 9,
+  "C": 2,
+  "hue": 280,
+  "k_lo": 0.45,
+  "k_hi": 1.15,
+  "chroma_keep": 0.3,
+  "supplier": "black, read from the pack behind the red one"
+ },
+ "crystal": {
+  "L": 82,
+  "C": 2.5,
+  "hue": 85,
+  "k_lo": 1.25,
+  "k_hi": 0.9,
+  "chroma_keep": 0.3,
+  "supplier": "clear"
+ },
+ "crystal-silver": {
+  "L": 82,
+  "C": 2,
+  "hue": 250,
+  "k_lo": 1.25,
+  "k_hi": 0.9,
+  "chroma_keep": 0.3,
+  "silver": 26,
+  "supplier": "clear, silver tone metal"
+ }
+}
