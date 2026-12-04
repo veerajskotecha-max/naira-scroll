@@ -36,7 +36,7 @@ size card. Higgsfield had 37 credits, so nothing was shot from scratch:
 5. `build/export.py` writes `exports/<handle>-01..04.jpg`, the size cards (`shopify/<handle>-size-guide.jpg`: 17.5 cm,
    "Baguettes about 5 × 2.5 mm, set crosswise") and `board.jpg` (each row: the supplier's photo, then the four listing photos).
 
-Credits: 10 (5 edits). 27.31 left.
+Credits: 10 (5 edits) for the photos in use; 12 more (6 edits) on a correction round that was not used (see Size check). 15.31 left.
 
 ## Listings
 
@@ -45,9 +45,27 @@ Credits: 10 (5 edits). 27.31 left.
 Carré colour bracelets, plain care line, no plating or tarnish claims, no compare-at price. Shopify pulls the photos from this
 repository's raw file addresses.
 
-Known limits: black had no photo of its own; the worn frames show about 18 stones across the wrist, right for a 3 mm pitch;
-the existing drafts Clarté Baguette Bracelet (gold tone, described as 6 × 3 mm) and Clarté Baguette Bracelet — Silver
-(Classic 6mm and Slim 5mm) overlap the two Crystal listings and were left as they are.
+Known limits: black had no photo of its own; the existing drafts Clarté Baguette Bracelet (gold tone, described as 6 × 3 mm)
+and Clarté Baguette Bracelet — Silver (Classic 6mm and Slim 5mm) overlap the two Crystal listings and were left as they are.
+
+## Size check (3 Dec 2026) and the owner's ruling
+
+Two reviewers measured the pack photos independently (`build/size_check.json`; `refs/supplier_setting_zoom.jpg`):
+
+- Labels: every legible one reads 17.5 and 2.5*5; the last field (76, 84) is a price code, not a stone count.
+- Stones per bracelet: navy and amethyst 49 to 50, red 48, pink and clear gold tone 47 (3 to 4 stones sit under the card's
+  tab on every pack, so plus or minus 1). The copy says "about 47".
+- One stone is about twice as long as wide; pitch about 3.0 mm; band about 5.2 mm over the claws. The thumb in the photos
+  agrees with the label only to about 12 %.
+- Setting on the real piece: plain crosswise baguettes, one bead claw at the middle of each short end, a thin line of metal
+  between stones. The listing photos draw step-cut stones in box frames with corner claws.
+- Their verdict on the first photos: packshot and close-up sized close enough; the two worn photos show 17 to 19 stones
+  across the wrist where their geometry expected 22 to 26.
+
+A correction round followed (6 edits, 12 credits, `build/jobs.json` under `_not_used_3_dec`, plus a no-credit re-scale of
+the worn frames to a 27 px pitch). **The owner, with the pieces in hand, then said the bigger images were correct.** So the
+listing photos are the first set, unchanged, and none of the correction round is on Shopify. One alternative is kept as an
+option only: a close-up with the pack photos' setting at the same stone size (job `52c3cb1f`).
 
 ## On Shopify (3 Dec 2026, 22:39 UTC)
 

@@ -34,5 +34,49 @@
   "model": "gpt_image_2_6 high 2k 4:5",
   "credits": 2,
   "why": "fewer, wider stones: 47 round the loop"
+ },
+ "_not_used_3_dec": {
+  "why": "Correction round after the size check. The owner then confirmed the first, larger rendering was right, so none of these replaced a listing photo. Files stay on Higgsfield under these names.",
+  "credits": 12,
+  "edits": [
+   {
+    "frame": "M",
+    "job": "1f55fcf7-a3b8-4d89-a3c9-322997d3f762",
+    "file": "hf_20261203_224934_1f55fcf7-a3b8-4d89-a3c9-322997d3f762.png",
+    "result": "setting as the pack photos (one bead claw at each short end, thin bar between stones); stones came out too slim"
+   },
+   {
+    "frame": "H",
+    "job": "26db2164-232d-48cb-806e-f9b7801effd9",
+    "file": "hf_20261203_224936_26db2164-232d-48cb-806e-f9b7801effd9.png",
+    "result": "setting as the pack photos; stones too slim, bars too thick"
+   },
+   {
+    "frame": "W1",
+    "job": "4640d9ca-205d-445d-aa7e-e6c3e3796e67",
+    "file": "hf_20261203_224938_4640d9ca-205d-445d-aa7e-e6c3e3796e67.png",
+    "result": "bracelet drawn far too thin (about 40 stones across the wrist)"
+   },
+   {
+    "frame": "W2",
+    "job": "73445f73-d35c-421c-b4d4-d5f1f00cd6f2",
+    "file": "hf_20261203_224939_73445f73-d35c-421c-b4d4-d5f1f00cd6f2.png",
+    "result": "bracelet drawn far too thin"
+   },
+   {
+    "frame": "M",
+    "job": "52c3cb1f-b2e2-47c2-8bf4-f28ab0093541",
+    "file": "hf_20261203_225706_52c3cb1f-b2e2-47c2-8bf4-f28ab0093541.png",
+    "base": "job 1f55fcf7",
+    "result": "close-up with the pack photos' setting and stones twice as long as wide: the one usable alternative, kept as an option"
+   },
+   {
+    "frame": "H",
+    "job": "91294a11-9688-417a-98f6-19fcbcf71068",
+    "file": "hf_20261203_225707_91294a11-9688-417a-98f6-19fcbcf71068.png",
+    "base": "job 26db2164",
+    "result": "packshot with the pack photos' setting; a few more, slightly slimmer stones than the first packshot"
+   }
+  ]
  }
 }
