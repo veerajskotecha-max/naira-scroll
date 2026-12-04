@@ -33,7 +33,7 @@ def stone_mask(L, C, h):
     goldlike = _ramp(h, 50, 62) * (1 - _ramp(h, 100, 112)) * _ramp(C, 20, 28)
     t = np.maximum(t, inner * (1 - goldlike))
     return core, cv2.GaussianBlur(t.astype(np.float32), (0, 0), 0.8)
-def recolour(path, tg):
+def recolour(path, tg, frame=""):
     lab, L, C, h = lab_of(path); core, t = stone_mask(L, C, h)
     Lm, Cm = np.median(L[core]), np.median(C[core])
     hm = np.degrees(np.arctan2(np.sin(np.radians(h[core])).mean(), np.cos(np.radians(h[core])).mean())) % 360
@@ -43,6 +43,18 @@ def recolour(path, tg):
     dh = ((h - hm + 180) % 360) - 180; h2 = np.radians(tg["hue"] + dh * 0.3)
     out = np.stack([L2, C2 * np.cos(h2), C2 * np.sin(h2)], -1)
     lab2 = lab * (1 - t)[..., None] + out * t[..., None]
+    if tg.get("wall") and frame in ("H", "M"):
+        # The inner walls of the settings carry a rose reflection of the master's purple stones (hue about 28, between pink
+        # and gold tone). On a black, clear or navy stone that reads as a pink tint, so there the wall goes back to plain
+        # shaded gold tone (or neutral, for silver tone). Only in the packshot and close-up, which hold no skin.
+        dist = cv2.distanceTransform((~core).astype(np.uint8), cv2.DIST_L2, 5)
+        rose = np.maximum((h >= 335).astype(np.float32), 1 - _ramp(h, 40, 50)) * _ramp(C, 8, 13) * (1 - _ramp(dist, 60, 75)) * (1 - t)
+        rose = cv2.GaussianBlur(rose.astype(np.float32), (0, 0), 0.8)
+        if tg["wall"] == "silver": wl = np.stack([lab2[..., 0], lab2[..., 1] * 0.05, lab2[..., 2] * 0.05 - 0.8], -1)
+        else:
+            hw = np.radians(66.0); cw = np.maximum(C * 1.35, 26)
+            wl = np.stack([lab2[..., 0], cw * np.cos(hw), cw * np.sin(hw)], -1)
+        lab2 = lab2 * (1 - rose)[..., None] + wl * rose[..., None]
     if tg.get("silver"):                                  # gold tone settings and clasp -> silver tone
         k = max(31, int(0.085 * L.shape[1]) | 1)
         region = cv2.morphologyEx((t > 0.3).astype(np.uint8), cv2.MORPH_CLOSE, cv2.getStructuringElement(cv2.MORPH_ELLIPSE, (5 * k, 5 * k)))
@@ -54,7 +66,7 @@ def recolour(path, tg):
         lab2 = lab2 * (1 - g)[..., None] + sil * g[..., None]
     return Image.fromarray((np.clip(cv2.cvtColor(lab2.astype(np.float32), cv2.COLOR_Lab2RGB), 0, 1) * 255 + 0.5).astype(np.uint8))
 if __name__ == "__main__":
-    for name in (sys.argv[1:] or list(T)):
+    for name in (sys.argv[1:] or [k for k in T if not k.startswith("_")]):
         for k, src in SRC.items():
-            recolour(os.path.join(OUT, src), T[name]).save(os.path.join(OUT, f"{name}_{k}.png"))
+            recolour(os.path.join(OUT, src), T[name], k).save(os.path.join(OUT, f"{name}_{k}.png"))
         print("done", name, T[name])

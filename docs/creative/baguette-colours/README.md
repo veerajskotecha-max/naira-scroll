@@ -67,6 +67,24 @@ the worn frames to a 27 px pitch). **The owner, with the pieces in hand, then sa
 listing photos are the first set, unchanged, and none of the correction round is on Shopify. One alternative is kept as an
 option only: a close-up with the pack photos' setting at the same stone size (job `52c3cb1f`).
 
+## Shade check (4 Dec 2026): corrected set prepared, not yet on Shopify
+
+An independent reviewer measured the pack photos and the first listing photos (`build/shade_check.md`). Verdicts on the
+first set: amethyst, navy, rouge close enough; crystal, crystal silver tone and noir right; **pink wrong** (13 L too light,
+a third too dull, 6 to 10 degrees too blue: a pale blush where the pack is a deeper warm rose). It also found a faint rose
+cast on the gold beside each stone in every close-up: the reflection of the purple master, which the re-colour had left.
+
+Prepared, at no credit cost (`build/recolour.py`, `build/targets.json`; the first set's targets are kept there under
+`_first_set_3_dec`):
+
+- Pink L 64 → 53, C 20 → 28, hue 14 → 19. Rouge hue 22 → 15 (lands at 17: crimson, less orange). Navy L 17 → 22.
+- Noir, Crystal, Navy and the silver tone packshot: the rose cast on the setting walls goes back to plain shaded metal
+  (packshot and close-up only, which hold no skin).
+- Amethyst unchanged.
+
+`shade_check.jpg` shows the pack photo, then cover and close-up as they are now and corrected. `exports/`, `build/out/` and
+the seven Shopify drafts still hold the first set until the owner says which to use.
+
 ## On Shopify (3 Dec 2026, 22:39 UTC)
 
 One request created all seven as drafts; read back and checked afterwards (`shopify/pushed.json`). Each: status DRAFT,
