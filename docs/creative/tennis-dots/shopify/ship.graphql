@@ -1,0 +1,36 @@
+mutation TennisDots($on: PublicationUpdateInput!, $off: PublicationUpdateInput!, $p0: ProductSetInput!, $p1: ProductSetInput!, $p2: ProductSetInput!, $p3: ProductSetInput!, $p4: ProductSetInput!, $p5: ProductSetInput!, $p6: ProductSetInput!, $p7: ProductSetInput!, $p8: ProductSetInput!, $p9: ProductSetInput!, $p10: ProductSetInput!, $p11: ProductSetInput!, $p12: ProductSetInput!, $p13: ProductSetInput!, $p14: ProductSetInput!, $p15: ProductSetInput!, $p16: ProductSetInput!, $p17: ProductSetInput!, $p18: ProductSetInput!, $p19: ProductSetInput!, $p20: ProductSetInput!, $p21: ProductSetInput!) {
+  on0: publicationUpdate(id: "gid://shopify/Publication/164676042914", input: $on) { publication { id autoPublish } userErrors { field message } }
+  on1: publicationUpdate(id: "gid://shopify/Publication/164676108450", input: $on) { publication { id autoPublish } userErrors { field message } }
+  on2: publicationUpdate(id: "gid://shopify/Publication/167637745826", input: $on) { publication { id autoPublish } userErrors { field message } }
+  on3: publicationUpdate(id: "gid://shopify/Publication/175106293922", input: $on) { publication { id autoPublish } userErrors { field message } }
+  on4: publicationUpdate(id: "gid://shopify/Publication/180607254690", input: $on) { publication { id autoPublish } userErrors { field message } }
+  on5: publicationUpdate(id: "gid://shopify/Publication/180607746210", input: $on) { publication { id autoPublish } userErrors { field message } }
+  p0: productSet(input: $p0, synchronous: true) { product { id handle status mediaCount { count } variants(first: 1) { nodes { sku price inventoryQuantity } } } userErrors { field message code } }
+  p1: productSet(input: $p1, synchronous: true) { product { id handle status mediaCount { count } variants(first: 1) { nodes { sku price inventoryQuantity } } } userErrors { field message code } }
+  p2: productSet(input: $p2, synchronous: true) { product { id handle status mediaCount { count } variants(first: 1) { nodes { sku price inventoryQuantity } } } userErrors { field message code } }
+  p3: productSet(input: $p3, synchronous: true) { product { id handle status mediaCount { count } variants(first: 1) { nodes { sku price inventoryQuantity } } } userErrors { field message code } }
+  p4: productSet(input: $p4, synchronous: true) { product { id handle status mediaCount { count } variants(first: 1) { nodes { sku price inventoryQuantity } } } userErrors { field message code } }
+  p5: productSet(input: $p5, synchronous: true) { product { id handle status mediaCount { count } variants(first: 1) { nodes { sku price inventoryQuantity } } } userErrors { field message code } }
+  p6: productSet(input: $p6, synchronous: true) { product { id handle status mediaCount { count } variants(first: 1) { nodes { sku price inventoryQuantity } } } userErrors { field message code } }
+  p7: productSet(input: $p7, synchronous: true) { product { id handle status mediaCount { count } variants(first: 1) { nodes { sku price inventoryQuantity } } } userErrors { field message code } }
+  p8: productSet(input: $p8, synchronous: true) { product { id handle status mediaCount { count } variants(first: 1) { nodes { sku price inventoryQuantity } } } userErrors { field message code } }
+  p9: productSet(input: $p9, synchronous: true) { product { id handle status mediaCount { count } variants(first: 1) { nodes { sku price inventoryQuantity } } } userErrors { field message code } }
+  p10: productSet(input: $p10, synchronous: true) { product { id handle status mediaCount { count } variants(first: 1) { nodes { sku price inventoryQuantity } } } userErrors { field message code } }
+  p11: productSet(input: $p11, synchronous: true) { product { id handle status mediaCount { count } variants(first: 1) { nodes { sku price inventoryQuantity } } } userErrors { field message code } }
+  p12: productSet(input: $p12, synchronous: true) { product { id handle status mediaCount { count } variants(first: 1) { nodes { sku price inventoryQuantity } } } userErrors { field message code } }
+  p13: productSet(input: $p13, synchronous: true) { product { id handle status mediaCount { count } variants(first: 1) { nodes { sku price inventoryQuantity } } } userErrors { field message code } }
+  p14: productSet(input: $p14, synchronous: true) { product { id handle status mediaCount { count } variants(first: 1) { nodes { sku price inventoryQuantity } } } userErrors { field message code } }
+  p15: productSet(input: $p15, synchronous: true) { product { id handle status mediaCount { count } variants(first: 1) { nodes { sku price inventoryQuantity } } } userErrors { field message code } }
+  p16: productSet(input: $p16, synchronous: true) { product { id handle status mediaCount { count } variants(first: 1) { nodes { sku price inventoryQuantity } } } userErrors { field message code } }
+  p17: productSet(input: $p17, synchronous: true) { product { id handle status mediaCount { count } variants(first: 1) { nodes { sku price inventoryQuantity } } } userErrors { field message code } }
+  p18: productSet(input: $p18, synchronous: true) { product { id handle status mediaCount { count } variants(first: 1) { nodes { sku price inventoryQuantity } } } userErrors { field message code } }
+  p19: productSet(input: $p19, synchronous: true) { product { id handle status mediaCount { count } variants(first: 1) { nodes { sku price inventoryQuantity } } } userErrors { field message code } }
+  p20: productSet(input: $p20, synchronous: true) { product { id handle status mediaCount { count } variants(first: 1) { nodes { sku price inventoryQuantity } } } userErrors { field message code } }
+  p21: productSet(input: $p21, synchronous: true) { product { id handle status mediaCount { count } variants(first: 1) { nodes { sku price inventoryQuantity } } } userErrors { field message code } }
+  off0: publicationUpdate(id: "gid://shopify/Publication/164676042914", input: $off) { publication { id autoPublish } userErrors { field message } }
+  off1: publicationUpdate(id: "gid://shopify/Publication/164676108450", input: $off) { publication { id autoPublish } userErrors { field message } }
+  off2: publicationUpdate(id: "gid://shopify/Publication/167637745826", input: $off) { publication { id autoPublish } userErrors { field message } }
+  off3: publicationUpdate(id: "gid://shopify/Publication/175106293922", input: $off) { publication { id autoPublish } userErrors { field message } }
+  off4: publicationUpdate(id: "gid://shopify/Publication/180607254690", input: $off) { publication { id autoPublish } userErrors { field message } }
+  off5: publicationUpdate(id: "gid://shopify/Publication/180607746210", input: $off) { publication { id autoPublish } userErrors { field message } }
+}

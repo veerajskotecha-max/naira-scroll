@@ -1,0 +1,81 @@
+# Dotted bracelet packs (4 Dec 2026)
+
+The owner sent seven photos of supplier packs at Aditya with green dots on the bracelets they are buying (two photos repeat
+a scene), and asked: check the stone sizing against the reference, add what is missing, and put everything in draft, 12
+pieces each. Price by the red mark on the pack: 27 → ₹1,299, 22 → ₹1,199, 19 → ₹1,099 (owner's answer). A colour that is
+already listed gets +12 on the existing listing (owner's answer). First photo always square (owner, same day).
+
+`refs_dotted_packs.jpg` shows the 26 dotted packs with their ids. `build/packs.json` has each pack's photo and box.
+
+## Sizing check
+
+Two measurers worked independently on the 738 × 1600 screenshots (`build/measure_one.json`, `build/measure_two.json`):
+one bracelet per pack traced, straightened, stones counted by script and by eye, scaled to 17.5 cm (every legible
+Aditya label says 17.5). At about 2 px per mm the counts are the reliable part; millimetre values carry ±15–20 %.
+
+| Packs | Mark | What they are | Evidence |
+|---|---|---|---|
+| A2 (green) | 27 | **Emerald Carré**, already listed: square, about 4 mm | 38–39 stones (Aditya's earlier Carré photo counts 37) |
+| D6 (navy) | 22 | **Midnight Rivière**, already listed: round, about 4 mm | pitch 3.8–4.3 mm, 30–32 counted |
+| B1 (clear) | 27 | **Rivière Classique**, already a draft: round, about 3.5 mm, box clasp | the 27 line below |
+| A3, B4 pink; B5 navy; B6 red; B2 purple; B3 and A1 multicolour | 27 | The Rivière Classique line in colour: round, about 3.5 mm, box clasp | 43–48 stones, pitch 3.1–3.6 mm: smaller than the Carré, larger than the 3 mm lines |
+| D5 (clear) | 22 | The Midnight line in clear: round, about 4 mm | same pixel step as D6 beside it |
+| C1 green, C2 red, C4 navy | 22 | A new design: oval stones set crosswise, spaced with short links | 24–26 stones (a touching line would have 38–50) |
+| C3 | 6735 / 6795 | A new design: fine rose or champagne tone chain with small stones | |
+| D1 black, D2 dark red, D3 lilac, D4 green | 22 | A new design: a twisted, rope-like line | a diagonal repeat; single stones cannot be seen |
+| E1–E7 | 19 | A fine round line of about 3 mm (2.5–3.4) in gold, silver and rose tone | 34–39 stones visible; ends partly hidden |
+
+No existing listing's size is contradicted: Carré 4 mm, Midnight 4 mm and Rivière Classique 3.5 mm all hold.
+
+## What was done
+
+Restocks (+12 each): Emerald Carré (ADT03), Midnight Rivière (ADT05), Rivière Classique (ADT04, also priced ₹1,299,
+as it was an unpriced draft). 22 new drafts, `shopify/listing.json`:
+
+| SKU | Draft | Pack | ₹ | Pcs | Photos |
+|---|---|---|---|---|---|
+| ADT50-PK | Pink Rivière Classique Bracelet | A3, B4 | 1,299 | 12 | 4 + card |
+| ADT50-NV | Navy Rivière Classique Bracelet | B5 | 1,299 | 12 | 4 + card |
+| ADT50-RG | Rouge Rivière Classique Bracelet | B6 | 1,299 | 12 | 4 + card |
+| ADT50-AM | Amethyst Rivière Classique Bracelet | B2 | 1,299 | 12 | 4 + card |
+| ADT50-MC | Confetti Rivière Bracelet (multicolour) | B3 (318, 11PCS) | 1,299 | 11 | 4 + card |
+| ADT50-MC-SV | Confetti Rivière Bracelet — Silver | A1 | 1,299 | 12 | 2 + card |
+| ADT05-CL | Crystal Rivière Bracelet (4 mm clear) | D5 | 1,199 | 12 | 3 + card |
+| ADT51-GN / RG / NV | Verdant, Rouge, Navy Ovale Bracelet | C1, C2, C4 | 1,199 | 12 each | card only |
+| ADT52 | Rosé Scatter Bracelet | C3 | 1,199 | 12 | card only |
+| ADT53-NR / BX / LV / GN | Noir, Bordeaux, Lilac, Verdant Torsade Bracelet | D1, D2 (335, 7PCS), D3, D4 | 1,199 | 12, 7, 12, 12 | card only |
+| ADT54-CL-RS | Crystal Filament Bracelet — Rose Tone | E1 (336, 6PCS) | 1,099 | 6 | 2 + card |
+| ADT54-CL | Crystal Filament Bracelet | E2 | 1,099 | 12 | 4 + card |
+| ADT54-CL-SV | Crystal Filament Bracelet — Silver | E3 | 1,099 | 12 | 2 + card |
+| ADT54-RG / GN | Rouge, Verdant Filament Bracelet | E4, E5 | 1,099 | 12 each | 4 + card |
+| ADT54-NR-SV / LV-SV | Noir, Lilac Filament Bracelet — Silver | E6, E7 | 1,099 | 12 each | 2 + card |
+
+Packs marked with a piece count (11PCS, 7PCS, 6PCS) are listed at that count, not 12. The two pink packs (A3 and B4) look
+like the same line and are one listing at 12.
+
+### Photos
+
+- **Rivière Classique colours.** Its four clear photos were edited once to navy (Higgsfield, 4 × 2 credits,
+  `build/masters/rcnavy_*`, one change only: stone colour), and every other colour was re-coloured from that master at no
+  cost (`build/recolour.py`): only the stones move in CIELab, keeping each pixel's shading. For light colours the gold cup
+  around each stone is taken from the clear original, since a dark stone sits in a dark ring. Multicolour gives each stone
+  its own colour in turn, found from the stone centres.
+- **Crystal Rivière (4 mm clear).** Re-colouring navy to clear came out milky, so three Midnight frames were edited to clear
+  stones (3 × 2 credits, `build/masters/clear4_*`).
+- **Filament (19 line).** From the Aquarelle Rivière frames (3 mm): Lavender re-coloured to red, green, black, lilac;
+  White as it is for clear. Silver and rose tone pieces have the metal turned in the packshot and close-up only (in a worn
+  frame the same change would tint the skin), so they have two photos.
+- **Ovale, Torsade, Rosé Scatter: size card only.** These designs cannot be seen clearly enough in the screenshots
+  (single stones of the twisted line are not visible; the ovals' setting is uncertain). Making photos from them would mean
+  inventing the design. They wait for one clear phone photo of each piece.
+- Every first photo is square: the packshot cut to 1288 × 1288, or the 1600 × 1600 size card.
+- `board.jpg`: each row starts with the owner's pack crop, then the listing photos and card.
+
+Credits: 14 (7 edits). 1.31 left.
+
+### Open points for the owner
+
+- Crystal Filament Bracelet (E2) may be the same piece as Aquarelle Rivière in White or as Petite Rivière (2 mm, with an
+  extender); the screenshots cannot tell. Its photos are Aquarelle White's.
+- The Filament sizes rest on partly hidden bracelets (2.5–3.4 mm); 3 mm is stated.
+- Navy Rivière Classique (3.5 mm) and Midnight Rivière (4 mm) are both navy; they are told apart by size in the copy.

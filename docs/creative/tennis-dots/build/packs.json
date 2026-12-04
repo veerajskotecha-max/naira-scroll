@@ -1,0 +1,42 @@
+{
+ "photos": {
+  "P1": "(owner upload) d02576f4-image.jpg",
+  "P2": "(owner upload) 4b78d9ce-image.jpg",
+  "P3": "(owner upload) 604a9011-image.jpg",
+  "P4": "(owner upload) e6d4cca5-image.jpg",
+  "P5": "(owner upload) 6c78077d-image.jpg",
+  "P6": "(owner upload) c44fc022-image.jpg",
+  "P7": "(owner upload) d139b218-image.jpg"
+ },
+ "note": "All photos are 738x1600 WhatsApp screenshots. P1 and P6 show the same scene (A); P2 and P5 the same scene (B). Boxes are rough [x0,y0,x1,y1] in original pixels; refine them yourself.",
+ "packs": [
+  {"id":"A1","photo":"P6","box":[40,290,410,760],"red_mark":"27","seen":"multicolour stones, silver tone"},
+  {"id":"A2","photo":"P1","box":[0,740,400,1420],"red_mark":"27","seen":"green stones, gold tone, link clasp"},
+  {"id":"A3","photo":"P1","box":[400,760,738,1420],"red_mark":"27","seen":"pink stones, gold tone, box clasp"},
+  {"id":"A0-undotted","photo":"P6","box":[350,250,738,760],"red_mark":"27","seen":"clear, silver tone (NOT chosen; measure only as a cross-check)"},
+  {"id":"B1","photo":"P2","box":[0,520,280,870],"red_mark":"27","seen":"clear stones, gold tone"},
+  {"id":"B2","photo":"P2","box":[280,520,525,880],"red_mark":"27","seen":"purple / violet, gold tone"},
+  {"id":"B3","photo":"P2","box":[520,560,738,900],"red_mark":"318, 11PCS","seen":"multicolour, gold tone (dotted in P2 only, not in P5)"},
+  {"id":"B4","photo":"P2","box":[0,880,260,1310],"red_mark":"27 (blue), 317?","seen":"pink, gold tone"},
+  {"id":"B5","photo":"P2","box":[265,880,500,1320],"red_mark":"27","seen":"navy, gold tone"},
+  {"id":"B6","photo":"P2","box":[500,880,738,1330],"red_mark":"27","seen":"red, gold tone"},
+  {"id":"C1","photo":"P3","box":[410,300,738,640],"red_mark":"22","seen":"green, larger oval-looking stones spaced apart, gold tone; packs lie horizontally"},
+  {"id":"C2","photo":"P3","box":[0,610,400,900],"red_mark":"22","seen":"red, same oval style"},
+  {"id":"C3","photo":"P3","box":[400,610,738,900],"red_mark":"handwritten 6735 / 6795?","seen":"rose or champagne tone chain with small clear stones"},
+  {"id":"C4","photo":"P3","box":[360,870,738,1200],"red_mark":"22","seen":"navy, oval style"},
+  {"id":"C0-undotted","photo":"P3","box":[0,870,360,1200],"red_mark":"22","seen":"clear, silver tone (NOT chosen; cross-check only)"},
+  {"id":"D1","photo":"P4","box":[40,420,270,760],"red_mark":"22","seen":"black, looks twisted / rope-like"},
+  {"id":"D2","photo":"P4","box":[460,420,690,760],"red_mark":"22, 335, 7PCS","seen":"dark red / brown, twisted, gold tone"},
+  {"id":"D3","photo":"P4","box":[0,720,245,960],"red_mark":"22","seen":"lilac / purple, twisted, gold tone"},
+  {"id":"D4","photo":"P4","box":[210,720,470,960],"red_mark":"22","seen":"green, twisted, gold tone"},
+  {"id":"D5","photo":"P4","box":[200,900,490,1420],"red_mark":"22","seen":"clear stones, gold tone"},
+  {"id":"D6","photo":"P4","box":[490,900,738,1420],"red_mark":"22","seen":"navy round stones, gold tone"},
+  {"id":"E1","photo":"P7","box":[270,430,470,720],"red_mark":"19 (blue), 336, 6PCS","seen":"thin, clear stones, rose or champagne tone"},
+  {"id":"E2","photo":"P7","box":[480,430,720,720],"red_mark":"19","seen":"thin, clear stones, gold tone"},
+  {"id":"E3","photo":"P7","box":[0,600,240,950],"red_mark":"19","seen":"thin, clear stones, silver tone"},
+  {"id":"E4","photo":"P7","box":[230,700,470,960],"red_mark":"19","seen":"thin, red stones, gold tone"},
+  {"id":"E5","photo":"P7","box":[0,900,300,1360],"red_mark":"19","seen":"thin, green stones, gold tone"},
+  {"id":"E6","photo":"P7","box":[300,900,530,1360],"red_mark":"19","seen":"thin, black stones"},
+  {"id":"E7","photo":"P7","box":[530,900,738,1360],"red_mark":"19","seen":"thin, purple stones, silver tone"}
+ ]
+}
