@@ -41,7 +41,7 @@ priced ₹1,299 (it was an unpriced draft). Read back: 15, 12, 17; ADT04 at ₹1
 | ADT50-AM | Amethyst Rivière Classique Bracelet | B2 | 1,299 | 12 | 4 + card |
 | ADT50-MC | Confetti Rivière Bracelet (multicolour) | B3 (318, 11PCS) | 1,299 | 11 | 4 + card |
 | ADT50-MC-SV | Confetti Rivière Bracelet — Silver | A1 | 1,299 | 12 | 2 + card |
-| ADT05-CL | Crystal Rivière Bracelet (4 mm clear) | D5 | 1,199 | 12 | 3 + card |
+| ADT05-CL | Crystal Rivière Bracelet (4 mm clear) | D5 | 1,199 | 12 | 2 + card |
 | ADT51-GN / RG / NV | Verdant, Rouge, Navy Ovale Bracelet | C1, C2, C4 | 1,199 | 12 each | card only |
 | ADT52 | Rosé Scatter Bracelet | C3 | 1,199 | 12 | card only |
 | ADT53-NR / BX / LV / GN | Noir, Bordeaux, Lilac, Verdant Torsade Bracelet | D1, D2 (335, 7PCS), D3, D4 | 1,199 | 12, 7, 12, 12 | card only |
@@ -62,7 +62,8 @@ like the same line and are one listing at 12.
   around each stone is taken from the clear original, since a dark stone sits in a dark ring. Multicolour gives each stone
   its own colour in turn, found from the stone centres.
 - **Crystal Rivière (4 mm clear).** Re-colouring navy to clear came out milky, so three Midnight frames were edited to clear
-  stones (3 × 2 credits, `build/masters/clear4_*`).
+  stones (3 × 2 credits, `build/masters/clear4_*`). The owner said the close-up looks AI, so it is not used
+  (`build/superseded/`); the listing has the cover and the worn photo.
 - **Filament (19 line).** From the Aquarelle Rivière frames (3 mm): Lavender re-coloured to red, green, black, lilac;
   White as it is for clear. Silver and rose tone pieces have the metal turned in the packshot and close-up only (in a worn
   frame the same change would tint the skin), so they have two photos.

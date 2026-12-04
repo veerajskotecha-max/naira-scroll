@@ -34,7 +34,7 @@ def plan(p):
     base, metal = src.split("-")[0], ("silver" if src.endswith("silver") else "rose" if src.endswith("rose") else None)
     multi = "multi" in src
     key = {"rc": "rc", "midnight": "midnight", "clear4": "clear4", "aq": "aqlav" if "lav" in src else "aqwhite"}[base]
-    frames = ("H", "M") if metal else ("H", "W1", "M") if key == "clear4" else ("H", "W1", "W2", "M")
+    frames = ("H", "M") if metal else ("H", "W1") if key == "clear4" else ("H", "W1", "W2", "M")   # clear4 close-up dropped: the owner said it looks AI
     return key, metal, multi, frames
 def square_cover(im, mask_box=None):
     W, Ht = im.size

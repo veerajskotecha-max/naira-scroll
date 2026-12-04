@@ -18,6 +18,7 @@ e = html.escape
 def alts(p, n):
     m = MT[p["metal"]]; frames = ["on a cream plaster block, the full piece", "worn on the model", "worn on the wrist, close",
                                   f"macro detail: {p['words']} stones in {m} claws"]
+    if p["photo_source"] == "clear4": return frames[:n]   # cover and worn only
     return frames if n == 4 else [frames[0], frames[1], frames[3]] if n == 3 else [frames[0], frames[3]] if n == 2 else []
 def product(p):
     t = p["title"]; card = f"{p['handle']}-size-guide.jpg"
