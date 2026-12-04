@@ -29,8 +29,9 @@ No existing listing's size is contradicted: Carré 4 mm, Midnight 4 mm and Rivi�
 
 ## What was done
 
-Restocks (+12 each): Emerald Carré (ADT03), Midnight Rivière (ADT05), Rivière Classique (ADT04, also priced ₹1,299,
-as it was an unpriced draft). 22 new drafts, `shopify/listing.json`:
+Restocks (+12 each, one `inventoryAdjustQuantities` with the read quantities as `changeFromQuantity`, 4 Dec ~08:15 UTC):
+Emerald Carré (ADT03, Active) 3 → 15, Midnight Rivière (ADT05, Active) 0 → 12, Rivière Classique (ADT04, Draft) 5 → 17 and
+priced ₹1,299 (it was an unpriced draft). Read back: 15, 12, 17; ADT04 at ₹1,299.00 with no compare-at price. 22 new drafts, `shopify/listing.json`:
 
 | SKU | Draft | Pack | ₹ | Pcs | Photos |
 |---|---|---|---|---|---|
