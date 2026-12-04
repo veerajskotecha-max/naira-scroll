@@ -108,3 +108,9 @@ while they are drafts, and nothing was sent to Meta.
 
 The plain SKU `ADT12` already belongs to the draft Clover Station Bracelet; the seven new SKUs carry a colour suffix and
 collide with nothing.
+
+## First photo square (4 Dec 2026)
+
+The owner moved the close-up (`-04`) to the front of each listing and asked for the first photo always to be square.
+The close-up on Shopify is now its top 1288 x 1288 (`../square-covers/dec4/`). `exports/<handle>-04.jpg` here stays the
+1288 x 1600 frame; re-exporting does not change Shopify.
