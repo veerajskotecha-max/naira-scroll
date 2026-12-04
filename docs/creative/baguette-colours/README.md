@@ -67,7 +67,7 @@ the worn frames to a 27 px pitch). **The owner, with the pieces in hand, then sa
 listing photos are the first set, unchanged, and none of the correction round is on Shopify. One alternative is kept as an
 option only: a close-up with the pack photos' setting at the same stone size (job `52c3cb1f`).
 
-## Shade check (4 Dec 2026): corrected set prepared, not yet on Shopify
+## Shade check (4 Dec 2026): corrected set, chosen by the owner and on Shopify
 
 An independent reviewer measured the pack photos and the first listing photos (`build/shade_check.md`). Verdicts on the
 first set: amethyst, navy, rouge close enough; crystal, crystal silver tone and noir right; **pink wrong** (13 L too light,
@@ -82,8 +82,11 @@ Prepared, at no credit cost (`build/recolour.py`, `build/targets.json`; the firs
   (packshot and close-up only, which hold no skin).
 - Amethyst unchanged.
 
-`shade_check.jpg` shows the pack photo, then cover and close-up as they are now and corrected. `exports/`, `build/out/` and
-the seven Shopify drafts still hold the first set until the owner says which to use.
+`shade_check.jpg` shows the pack photo, then cover and close-up before and corrected. The owner chose the corrected set
+(4 Dec). 17 photos were replaced in place on six drafts at 04:03 UTC with one `fileUpdate` (same media ids, alt texts,
+positions and variant pictures; sources pinned to commit `203b5e3`): Navy, Pink and Rouge all four photos; Noir and Crystal
+cover and close-up; Crystal — Silver cover. Read back: all READY, stored originals equal to `exports/` byte for byte in
+size, status DRAFT, ₹1,299 and 26 units untouched. Amethyst and every size card are unchanged.
 
 ## On Shopify (3 Dec 2026, 22:39 UTC)
 
