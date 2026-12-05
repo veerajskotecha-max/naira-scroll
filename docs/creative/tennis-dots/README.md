@@ -81,3 +81,22 @@ Credits: 14 (7 edits). 1.31 left.
   extender); the screenshots cannot tell. Its photos are Aquarelle White's.
 - The Filament sizes rest on partly hidden bracelets (2.5–3.4 mm); 3 mm is stated.
 - Navy Rivière Classique (3.5 mm) and Midnight Rivière (4 mm) are both navy; they are told apart by size in the copy.
+
+## On Shopify (5 Dec 2026)
+
+The owner said they will add the rest of the stock (about 400 pieces in all) later and asked for these to go live now.
+
+- **Created:** all 22 listings with `productSet` (`shopify/parts/01`–`04`), files pinned to commit `d001a31`. Read back:
+  prices and units as planned, no compare-at price, stock tracked with selling stopped at zero, the variant photo is the
+  first photo, the first photo is 1288 × 1288 (or the 1600 × 1600 card), and every card's link matches the one in its description.
+  Auto-publish had been left on for all six channels by an earlier, interrupted run. It was switched back off (`99_off`).
+  The new products had not been put on any channel.
+- **Live (Active, on all six channels):** the 14 with photos (ADT50-PK, NV, RG, AM, MC, MC-SV; ADT05-CL; ADT54-CL-RS,
+  CL, CL-SV, RG, GN, NR-SV, LV-SV) and Rivière Classique (ADT04, 17 pieces, its first photo now 1288 × 1288), in one
+  call (`shopify/parts/05_live.json`). All 15 appear in the public feed, priced, in stock.
+- **Still drafts:** the 8 with only a size card: Verdant, Rouge and Navy Ovale; Rosé Scatter; Noir, Bordeaux, Lilac and
+  Verdant Torsade. They are not live because Meta catalogue ads would show the size card as the picture. They need one clear
+  phone photo of each piece.
+- **Stock:** 252 pieces on the 22 new listings (161 live, 91 in draft) plus 36 restocked (Emerald Carré, Midnight Rivière,
+  Rivière Classique) = 288, against the owner's count of about 400.
+- `shopify/pushed.json` has every product id, status, units and media count.

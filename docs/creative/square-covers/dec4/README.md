@@ -20,3 +20,6 @@ untouched original, cut on a 16 px row and saved with the original's JPEG tables
 
 Written 07:40 UTC, sources pinned to commit `5f26a8d`; all 11 READY. The public feed afterwards: 0 of 205 live listings
 with a first photo that is not square.
+
+Rivière Classique Bracelet (ADT04) was cut the same way later on 4 Dec (y0 160, media `46553571754146`, in `covers.json`)
+while it was still a draft. It went live on 5 Dec, and its first photo reads back as 1288 x 1288.
