@@ -1,0 +1,391 @@
+{
+ "query": "mutation Fix($i0: ProductSetInput!, $i1: ProductSetInput!, $i2: ProductSetInput!, $i3: ProductSetInput!, $i4: ProductSetInput!, $i5: ProductSetInput!) {\n  p0: productSet(identifier: {id: \"gid://shopify/Product/10441820635298\"}, input: $i0, synchronous: true) { product { id handle title status mediaCount { count } variants(first: 1) { nodes { id sku price inventoryQuantity } } } userErrors { field message code } }\n  p1: productSet(identifier: {id: \"gid://shopify/Product/10441820995746\"}, input: $i1, synchronous: true) { product { id handle title status mediaCount { count } variants(first: 1) { nodes { id sku price inventoryQuantity } } } userErrors { field message code } }\n  p2: productSet(identifier: {id: \"gid://shopify/Product/10441821028514\"}, input: $i2, synchronous: true) { product { id handle title status mediaCount { count } variants(first: 1) { nodes { id sku price inventoryQuantity } } } userErrors { field message code } }\n  p3: productSet(identifier: {id: \"gid://shopify/Product/10441820471458\"}, input: $i3, synchronous: true) { product { id handle title status mediaCount { count } variants(first: 1) { nodes { id sku price inventoryQuantity } } } userErrors { field message code } }\n  p4: productSet(identifier: {id: \"gid://shopify/Product/10441820536994\"}, input: $i4, synchronous: true) { product { id handle title status mediaCount { count } variants(first: 1) { nodes { id sku price inventoryQuantity } } } userErrors { field message code } }\n  p5: productSet(identifier: {id: \"gid://shopify/Product/10441820569762\"}, input: $i5, synchronous: true) { product { id handle title status mediaCount { count } variants(first: 1) { nodes { id sku price inventoryQuantity } } } userErrors { field message code } }\n}",
+ "variables": {
+  "i0": {
+   "files": [
+    {
+     "originalSource": "https://raw.githubusercontent.com/veerajskotecha-max/naira-scroll/ee346ab85493df2bb92cd4ff3d2dfc57de3818be/docs/creative/tennis-dots/exports/noir-carre-bracelet-01.jpg",
+     "alt": "Noir Carré Bracelet — on a cream plaster block, the full piece",
+     "contentType": "IMAGE"
+    },
+    {
+     "originalSource": "https://raw.githubusercontent.com/veerajskotecha-max/naira-scroll/ee346ab85493df2bb92cd4ff3d2dfc57de3818be/docs/creative/tennis-dots/exports/noir-carre-bracelet-02.jpg",
+     "alt": "Noir Carré Bracelet — worn on the model",
+     "contentType": "IMAGE"
+    },
+    {
+     "originalSource": "https://raw.githubusercontent.com/veerajskotecha-max/naira-scroll/ee346ab85493df2bb92cd4ff3d2dfc57de3818be/docs/creative/tennis-dots/exports/noir-carre-bracelet-03.jpg",
+     "alt": "Noir Carré Bracelet — worn on the wrist, close",
+     "contentType": "IMAGE"
+    },
+    {
+     "originalSource": "https://raw.githubusercontent.com/veerajskotecha-max/naira-scroll/ee346ab85493df2bb92cd4ff3d2dfc57de3818be/docs/creative/tennis-dots/exports/noir-carre-bracelet-04.jpg",
+     "alt": "Noir Carré Bracelet — macro detail: square black stones in square gold tone claw settings",
+     "contentType": "IMAGE"
+    },
+    {
+     "originalSource": "https://raw.githubusercontent.com/veerajskotecha-max/naira-scroll/ee346ab85493df2bb92cd4ff3d2dfc57de3818be/docs/creative/tennis-dots/shopify/noir-carre-bracelet-size-guide.jpg",
+     "filename": "noir-carre-bracelet-size-guide.jpg",
+     "alt": "Size guide — Noir Carré Bracelet",
+     "contentType": "IMAGE"
+    }
+   ],
+   "productOptions": [
+    {
+     "name": "Title",
+     "values": [
+      {
+       "name": "Default Title"
+      }
+     ]
+    }
+   ],
+   "variants": [
+    {
+     "id": "gid://shopify/ProductVariant/51081935847586",
+     "optionValues": [
+      {
+       "optionName": "Title",
+       "name": "Default Title"
+      }
+     ],
+     "file": {
+      "originalSource": "https://raw.githubusercontent.com/veerajskotecha-max/naira-scroll/ee346ab85493df2bb92cd4ff3d2dfc57de3818be/docs/creative/tennis-dots/exports/noir-carre-bracelet-01.jpg",
+      "contentType": "IMAGE"
+     },
+     "sku": "ADT03-NR",
+     "price": "1199.00"
+    }
+   ],
+   "title": "Noir Carré Bracelet",
+   "handle": "noir-carre-bracelet",
+   "descriptionHtml": "<p>A tennis bracelet of square princess cut black cubic zirconia of about 4mm, each stone in its own square gold tone four claw setting and linked edge to edge, so the line reads as one unbroken band of colour.</p><p><strong>STYLING TIP:</strong> Stack it beside a clear line bracelet for black against light.</p><p><strong>Details</strong></p><ul>\n<li>Length: Approximately 17.5cm</li>\n<li>Stone: Square princess cut black cubic zirconia, approximately 4mm each</li>\n<li>Setting: Individual square gold tone four claw settings linked edge to edge</li>\n<li>Closure: Fold over clasp</li>\n<li>Finish: Polished gold tone</li>\n</ul><p><img src=\"https://cdn.shopify.com/s/files/1/0680/9606/5698/files/noir-carre-bracelet-size-guide.jpg\" alt=\"Size guide — Noir Carré Bracelet\" width=\"420\"></p><p><strong>Care</strong></p><p>Keep it dry and away from perfume and harsh chemicals. Wipe with a soft dry cloth and store it flat in its pouch.</p><p>You will receive your piece in a Naira Petite box.</p>",
+   "status": "DRAFT",
+   "seo": {
+    "title": "Noir Carré Bracelet — Bracelet | Naira Petite",
+    "description": "A tennis bracelet of square princess cut black cubic zirconia of about 4mm, each stone in its own square gold tone four claw setting and linked edge to edge, so the line reads as one unbroken band of colour. Noir Carré Bracelet by Naira Petite."
+   },
+   "tags": [
+    "18k Gold Tone Plated",
+    "Aditya",
+    "Bracelet",
+    "Cubic Zirconia",
+    "Demi Fine",
+    "Naira Petite",
+    "Tennis"
+   ]
+  },
+  "i1": {
+   "files": [
+    {
+     "originalSource": "https://raw.githubusercontent.com/veerajskotecha-max/naira-scroll/ee346ab85493df2bb92cd4ff3d2dfc57de3818be/docs/creative/tennis-dots/exports/bordeaux-carre-bracelet-01.jpg",
+     "alt": "Bordeaux Carré Bracelet — on a cream plaster block, the full piece",
+     "contentType": "IMAGE"
+    },
+    {
+     "originalSource": "https://raw.githubusercontent.com/veerajskotecha-max/naira-scroll/ee346ab85493df2bb92cd4ff3d2dfc57de3818be/docs/creative/tennis-dots/exports/bordeaux-carre-bracelet-02.jpg",
+     "alt": "Bordeaux Carré Bracelet — worn on the model",
+     "contentType": "IMAGE"
+    },
+    {
+     "originalSource": "https://raw.githubusercontent.com/veerajskotecha-max/naira-scroll/ee346ab85493df2bb92cd4ff3d2dfc57de3818be/docs/creative/tennis-dots/exports/bordeaux-carre-bracelet-03.jpg",
+     "alt": "Bordeaux Carré Bracelet — worn on the wrist, close",
+     "contentType": "IMAGE"
+    },
+    {
+     "originalSource": "https://raw.githubusercontent.com/veerajskotecha-max/naira-scroll/ee346ab85493df2bb92cd4ff3d2dfc57de3818be/docs/creative/tennis-dots/exports/bordeaux-carre-bracelet-04.jpg",
+     "alt": "Bordeaux Carré Bracelet — macro detail: square deep wine red stones in square gold tone claw settings",
+     "contentType": "IMAGE"
+    },
+    {
+     "originalSource": "https://raw.githubusercontent.com/veerajskotecha-max/naira-scroll/ee346ab85493df2bb92cd4ff3d2dfc57de3818be/docs/creative/tennis-dots/shopify/bordeaux-carre-bracelet-size-guide.jpg",
+     "filename": "bordeaux-carre-bracelet-size-guide.jpg",
+     "alt": "Size guide — Bordeaux Carré Bracelet",
+     "contentType": "IMAGE"
+    }
+   ],
+   "productOptions": [
+    {
+     "name": "Title",
+     "values": [
+      {
+       "name": "Default Title"
+      }
+     ]
+    }
+   ],
+   "variants": [
+    {
+     "id": "gid://shopify/ProductVariant/51081936175266",
+     "optionValues": [
+      {
+       "optionName": "Title",
+       "name": "Default Title"
+      }
+     ],
+     "file": {
+      "originalSource": "https://raw.githubusercontent.com/veerajskotecha-max/naira-scroll/ee346ab85493df2bb92cd4ff3d2dfc57de3818be/docs/creative/tennis-dots/exports/bordeaux-carre-bracelet-01.jpg",
+      "contentType": "IMAGE"
+     },
+     "sku": "ADT03-BX",
+     "price": "1199.00"
+    }
+   ],
+   "title": "Bordeaux Carré Bracelet",
+   "handle": "bordeaux-carre-bracelet",
+   "descriptionHtml": "<p>A tennis bracelet of square princess cut deep wine red cubic zirconia of about 4mm, each stone in its own square gold tone four claw setting and linked edge to edge, so the line reads as one unbroken band of colour.</p><p><strong>STYLING TIP:</strong> Wear it with cream or black for a deep, warm line of colour.</p><p><strong>Details</strong></p><ul>\n<li>Length: Approximately 17.5cm</li>\n<li>Stone: Square princess cut deep wine red cubic zirconia, approximately 4mm each</li>\n<li>Setting: Individual square gold tone four claw settings linked edge to edge</li>\n<li>Closure: Fold over clasp</li>\n<li>Finish: Polished gold tone</li>\n</ul><p><img src=\"https://cdn.shopify.com/s/files/1/0680/9606/5698/files/bordeaux-carre-bracelet-size-guide.jpg\" alt=\"Size guide — Bordeaux Carré Bracelet\" width=\"420\"></p><p><strong>Care</strong></p><p>Keep it dry and away from perfume and harsh chemicals. Wipe with a soft dry cloth and store it flat in its pouch.</p><p>You will receive your piece in a Naira Petite box.</p>",
+   "status": "DRAFT",
+   "seo": {
+    "title": "Bordeaux Carré Bracelet — Bracelet | Naira Petite",
+    "description": "A tennis bracelet of square princess cut deep wine red cubic zirconia of about 4mm, each stone in its own square gold tone four claw setting and linked edge to edge, so the line reads as one unbroken band of colour. Bordeaux Carré Bracelet by Naira Petite."
+   },
+   "tags": [
+    "18k Gold Tone Plated",
+    "Aditya",
+    "Bracelet",
+    "Cubic Zirconia",
+    "Demi Fine",
+    "Naira Petite",
+    "Tennis"
+   ]
+  },
+  "i2": {
+   "files": [
+    {
+     "originalSource": "https://raw.githubusercontent.com/veerajskotecha-max/naira-scroll/ee346ab85493df2bb92cd4ff3d2dfc57de3818be/docs/creative/tennis-dots/exports/lilac-carre-bracelet-01.jpg",
+     "alt": "Lilac Carré Bracelet — on a cream plaster block, the full piece",
+     "contentType": "IMAGE"
+    },
+    {
+     "originalSource": "https://raw.githubusercontent.com/veerajskotecha-max/naira-scroll/ee346ab85493df2bb92cd4ff3d2dfc57de3818be/docs/creative/tennis-dots/exports/lilac-carre-bracelet-02.jpg",
+     "alt": "Lilac Carré Bracelet — worn on the model",
+     "contentType": "IMAGE"
+    },
+    {
+     "originalSource": "https://raw.githubusercontent.com/veerajskotecha-max/naira-scroll/ee346ab85493df2bb92cd4ff3d2dfc57de3818be/docs/creative/tennis-dots/exports/lilac-carre-bracelet-03.jpg",
+     "alt": "Lilac Carré Bracelet — worn on the wrist, close",
+     "contentType": "IMAGE"
+    },
+    {
+     "originalSource": "https://raw.githubusercontent.com/veerajskotecha-max/naira-scroll/ee346ab85493df2bb92cd4ff3d2dfc57de3818be/docs/creative/tennis-dots/exports/lilac-carre-bracelet-04.jpg",
+     "alt": "Lilac Carré Bracelet — macro detail: square soft lilac stones in square gold tone claw settings",
+     "contentType": "IMAGE"
+    },
+    {
+     "originalSource": "https://raw.githubusercontent.com/veerajskotecha-max/naira-scroll/ee346ab85493df2bb92cd4ff3d2dfc57de3818be/docs/creative/tennis-dots/shopify/lilac-carre-bracelet-size-guide.jpg",
+     "filename": "lilac-carre-bracelet-size-guide.jpg",
+     "alt": "Size guide — Lilac Carré Bracelet",
+     "contentType": "IMAGE"
+    }
+   ],
+   "productOptions": [
+    {
+     "name": "Title",
+     "values": [
+      {
+       "name": "Default Title"
+      }
+     ]
+    }
+   ],
+   "variants": [
+    {
+     "id": "gid://shopify/ProductVariant/51081936208034",
+     "optionValues": [
+      {
+       "optionName": "Title",
+       "name": "Default Title"
+      }
+     ],
+     "file": {
+      "originalSource": "https://raw.githubusercontent.com/veerajskotecha-max/naira-scroll/ee346ab85493df2bb92cd4ff3d2dfc57de3818be/docs/creative/tennis-dots/exports/lilac-carre-bracelet-01.jpg",
+      "contentType": "IMAGE"
+     },
+     "sku": "ADT03-LV",
+     "price": "1199.00"
+    }
+   ],
+   "title": "Lilac Carré Bracelet",
+   "handle": "lilac-carre-bracelet",
+   "descriptionHtml": "<p>A tennis bracelet of square princess cut soft lilac cubic zirconia of about 4mm, each stone in its own square gold tone four claw setting and linked edge to edge, so the line reads as one unbroken band of colour.</p><p><strong>STYLING TIP:</strong> Wear it with white linen or soft pastels.</p><p><strong>Details</strong></p><ul>\n<li>Length: Approximately 17.5cm</li>\n<li>Stone: Square princess cut soft lilac cubic zirconia, approximately 4mm each</li>\n<li>Setting: Individual square gold tone four claw settings linked edge to edge</li>\n<li>Closure: Fold over clasp</li>\n<li>Finish: Polished gold tone</li>\n</ul><p><img src=\"https://cdn.shopify.com/s/files/1/0680/9606/5698/files/lilac-carre-bracelet-size-guide.jpg\" alt=\"Size guide — Lilac Carré Bracelet\" width=\"420\"></p><p><strong>Care</strong></p><p>Keep it dry and away from perfume and harsh chemicals. Wipe with a soft dry cloth and store it flat in its pouch.</p><p>You will receive your piece in a Naira Petite box.</p>",
+   "status": "DRAFT",
+   "seo": {
+    "title": "Lilac Carré Bracelet — Bracelet | Naira Petite",
+    "description": "A tennis bracelet of square princess cut soft lilac cubic zirconia of about 4mm, each stone in its own square gold tone four claw setting and linked edge to edge, so the line reads as one unbroken band of colour. Lilac Carré Bracelet by Naira Petite."
+   },
+   "tags": [
+    "18k Gold Tone Plated",
+    "Aditya",
+    "Bracelet",
+    "Cubic Zirconia",
+    "Demi Fine",
+    "Naira Petite",
+    "Tennis"
+   ]
+  },
+  "i3": {
+   "files": [
+    {
+     "originalSource": "https://raw.githubusercontent.com/veerajskotecha-max/naira-scroll/ee346ab85493df2bb92cd4ff3d2dfc57de3818be/docs/creative/tennis-dots/exports/verdant-ovale-bracelet-01.jpg",
+     "alt": "Verdant Ovale Bracelet — on a cream plaster block, the full piece",
+     "contentType": "IMAGE"
+    },
+    {
+     "originalSource": "https://raw.githubusercontent.com/veerajskotecha-max/naira-scroll/ee346ab85493df2bb92cd4ff3d2dfc57de3818be/docs/creative/tennis-dots/exports/verdant-ovale-bracelet-02.jpg",
+     "alt": "Verdant Ovale Bracelet — worn on the model",
+     "contentType": "IMAGE"
+    },
+    {
+     "originalSource": "https://raw.githubusercontent.com/veerajskotecha-max/naira-scroll/ee346ab85493df2bb92cd4ff3d2dfc57de3818be/docs/creative/tennis-dots/exports/verdant-ovale-bracelet-03.jpg",
+     "alt": "Verdant Ovale Bracelet — worn on the wrist, close",
+     "contentType": "IMAGE"
+    },
+    {
+     "originalSource": "https://raw.githubusercontent.com/veerajskotecha-max/naira-scroll/ee346ab85493df2bb92cd4ff3d2dfc57de3818be/docs/creative/tennis-dots/exports/verdant-ovale-bracelet-04.jpg",
+     "alt": "Verdant Ovale Bracelet — macro detail: oval deep green stones in gold tone claw frames",
+     "contentType": "IMAGE"
+    },
+    {
+     "id": "gid://shopify/MediaImage/47226162086050"
+    }
+   ],
+   "productOptions": [
+    {
+     "name": "Title",
+     "values": [
+      {
+       "name": "Default Title"
+      }
+     ]
+    }
+   ],
+   "variants": [
+    {
+     "id": "gid://shopify/ProductVariant/51081935716514",
+     "optionValues": [
+      {
+       "optionName": "Title",
+       "name": "Default Title"
+      }
+     ],
+     "file": {
+      "originalSource": "https://raw.githubusercontent.com/veerajskotecha-max/naira-scroll/ee346ab85493df2bb92cd4ff3d2dfc57de3818be/docs/creative/tennis-dots/exports/verdant-ovale-bracelet-01.jpg",
+      "contentType": "IMAGE"
+     }
+    }
+   ]
+  },
+  "i4": {
+   "files": [
+    {
+     "originalSource": "https://raw.githubusercontent.com/veerajskotecha-max/naira-scroll/ee346ab85493df2bb92cd4ff3d2dfc57de3818be/docs/creative/tennis-dots/exports/rouge-ovale-bracelet-01.jpg",
+     "alt": "Rouge Ovale Bracelet — on a cream plaster block, the full piece",
+     "contentType": "IMAGE"
+    },
+    {
+     "originalSource": "https://raw.githubusercontent.com/veerajskotecha-max/naira-scroll/ee346ab85493df2bb92cd4ff3d2dfc57de3818be/docs/creative/tennis-dots/exports/rouge-ovale-bracelet-02.jpg",
+     "alt": "Rouge Ovale Bracelet — worn on the model",
+     "contentType": "IMAGE"
+    },
+    {
+     "originalSource": "https://raw.githubusercontent.com/veerajskotecha-max/naira-scroll/ee346ab85493df2bb92cd4ff3d2dfc57de3818be/docs/creative/tennis-dots/exports/rouge-ovale-bracelet-03.jpg",
+     "alt": "Rouge Ovale Bracelet — worn on the wrist, close",
+     "contentType": "IMAGE"
+    },
+    {
+     "originalSource": "https://raw.githubusercontent.com/veerajskotecha-max/naira-scroll/ee346ab85493df2bb92cd4ff3d2dfc57de3818be/docs/creative/tennis-dots/exports/rouge-ovale-bracelet-04.jpg",
+     "alt": "Rouge Ovale Bracelet — macro detail: oval deep red stones in gold tone claw frames",
+     "contentType": "IMAGE"
+    },
+    {
+     "id": "gid://shopify/MediaImage/47226162118818"
+    }
+   ],
+   "productOptions": [
+    {
+     "name": "Title",
+     "values": [
+      {
+       "name": "Default Title"
+      }
+     ]
+    }
+   ],
+   "variants": [
+    {
+     "id": "gid://shopify/ProductVariant/51081935749282",
+     "optionValues": [
+      {
+       "optionName": "Title",
+       "name": "Default Title"
+      }
+     ],
+     "file": {
+      "originalSource": "https://raw.githubusercontent.com/veerajskotecha-max/naira-scroll/ee346ab85493df2bb92cd4ff3d2dfc57de3818be/docs/creative/tennis-dots/exports/rouge-ovale-bracelet-01.jpg",
+      "contentType": "IMAGE"
+     }
+    }
+   ]
+  },
+  "i5": {
+   "files": [
+    {
+     "originalSource": "https://raw.githubusercontent.com/veerajskotecha-max/naira-scroll/ee346ab85493df2bb92cd4ff3d2dfc57de3818be/docs/creative/tennis-dots/exports/navy-ovale-bracelet-01.jpg",
+     "alt": "Navy Ovale Bracelet — on a cream plaster block, the full piece",
+     "contentType": "IMAGE"
+    },
+    {
+     "originalSource": "https://raw.githubusercontent.com/veerajskotecha-max/naira-scroll/ee346ab85493df2bb92cd4ff3d2dfc57de3818be/docs/creative/tennis-dots/exports/navy-ovale-bracelet-02.jpg",
+     "alt": "Navy Ovale Bracelet — worn on the model",
+     "contentType": "IMAGE"
+    },
+    {
+     "originalSource": "https://raw.githubusercontent.com/veerajskotecha-max/naira-scroll/ee346ab85493df2bb92cd4ff3d2dfc57de3818be/docs/creative/tennis-dots/exports/navy-ovale-bracelet-03.jpg",
+     "alt": "Navy Ovale Bracelet — worn on the wrist, close",
+     "contentType": "IMAGE"
+    },
+    {
+     "originalSource": "https://raw.githubusercontent.com/veerajskotecha-max/naira-scroll/ee346ab85493df2bb92cd4ff3d2dfc57de3818be/docs/creative/tennis-dots/exports/navy-ovale-bracelet-04.jpg",
+     "alt": "Navy Ovale Bracelet — macro detail: oval deep navy blue stones in gold tone claw frames",
+     "contentType": "IMAGE"
+    },
+    {
+     "id": "gid://shopify/MediaImage/47226162151586"
+    }
+   ],
+   "productOptions": [
+    {
+     "name": "Title",
+     "values": [
+      {
+       "name": "Default Title"
+      }
+     ]
+    }
+   ],
+   "variants": [
+    {
+     "id": "gid://shopify/ProductVariant/51081935782050",
+     "optionValues": [
+      {
+       "optionName": "Title",
+       "name": "Default Title"
+      }
+     ],
+     "file": {
+      "originalSource": "https://raw.githubusercontent.com/veerajskotecha-max/naira-scroll/ee346ab85493df2bb92cd4ff3d2dfc57de3818be/docs/creative/tennis-dots/exports/navy-ovale-bracelet-01.jpg",
+      "contentType": "IMAGE"
+     }
+    }
+   ]
+  }
+ },
+ "keys": [
+  "noircarre",
+  "bordeauxcarre",
+  "lilaccarre",
+  "verdantoval",
+  "rougeoval",
+  "navyoval"
+ ]
+}

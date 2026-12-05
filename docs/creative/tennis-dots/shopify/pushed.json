@@ -102,10 +102,11 @@
    "pack": "C1",
    "price": "1199.00",
    "units": 12,
-   "media": 1,
+   "media": 5,
    "status": "DRAFT",
    "channels": 0,
-   "first_photo": "1600x1600 size card"
+   "first_photo": "1288x1288 packshot",
+   "note": "set back to draft and off all channels by the owner from Shopify Mobile, 2026-12-05 09:53-09:54 UTC; left as set"
   },
   {
    "sku": "ADT51-RG",
@@ -115,10 +116,11 @@
    "pack": "C2",
    "price": "1199.00",
    "units": 12,
-   "media": 1,
+   "media": 5,
    "status": "DRAFT",
    "channels": 0,
-   "first_photo": "1600x1600 size card"
+   "first_photo": "1288x1288 packshot",
+   "note": "set back to draft and off all channels by the owner from Shopify Mobile, 2026-12-05 09:53-09:54 UTC; left as set"
   },
   {
    "sku": "ADT51-NV",
@@ -128,10 +130,11 @@
    "pack": "C4",
    "price": "1199.00",
    "units": 12,
-   "media": 1,
-   "status": "DRAFT",
-   "channels": 0,
-   "first_photo": "1600x1600 size card"
+   "media": 4,
+   "status": "ACTIVE",
+   "channels": 6,
+   "first_photo": "1288x1288 packshot",
+   "note": "owner deleted the close-up (photo 4, the Y-shaped hanging strand) from Shopify Mobile, 2026-12-05 09:53 UTC; still live"
   },
   {
    "sku": "ADT52",
@@ -144,46 +147,51 @@
    "media": 1,
    "status": "DRAFT",
    "channels": 0,
-   "first_photo": "1600x1600 size card"
+   "first_photo": "1600x1600 size card",
+   "note": "redundant: pack C3 is the Crystal Filament Rose Tone piece (small round), +12 there; deleting waits for the owner"
   },
   {
-   "sku": "ADT53-NR",
-   "title": "Noir Torsade Bracelet",
-   "handle": "noir-torsade-bracelet",
+   "sku": "ADT03-NR",
+   "title": "Noir Carré Bracelet",
+   "handle": "noir-carre-bracelet",
    "product": "gid://shopify/Product/10441820635298",
    "pack": "D1",
    "price": "1199.00",
    "units": 12,
-   "media": 1,
-   "status": "DRAFT",
-   "channels": 0,
-   "first_photo": "1600x1600 size card"
+   "media": 5,
+   "status": "ACTIVE",
+   "channels": 6,
+   "first_photo": "1288x1288 packshot",
+   "was": "ADT53-NR Noir Torsade Bracelet"
   },
   {
-   "sku": "ADT53-BX",
-   "title": "Bordeaux Torsade Bracelet",
-   "handle": "bordeaux-torsade-bracelet",
+   "sku": "ADT03-BX",
+   "title": "Bordeaux Carré Bracelet",
+   "handle": "bordeaux-carre-bracelet",
    "product": "gid://shopify/Product/10441820995746",
    "pack": "D2 (335, 7PCS)",
    "price": "1199.00",
    "units": 7,
-   "media": 1,
+   "media": 5,
    "status": "DRAFT",
    "channels": 0,
-   "first_photo": "1600x1600 size card"
+   "first_photo": "1288x1288 packshot",
+   "was": "ADT53-BX Bordeaux Torsade Bracelet",
+   "note": "set back to draft and off all channels by the owner from Shopify Mobile, 2026-12-05 09:53-09:54 UTC; left as set"
   },
   {
-   "sku": "ADT53-LV",
-   "title": "Lilac Torsade Bracelet",
-   "handle": "lilac-torsade-bracelet",
+   "sku": "ADT03-LV",
+   "title": "Lilac Carré Bracelet",
+   "handle": "lilac-carre-bracelet",
    "product": "gid://shopify/Product/10441821028514",
    "pack": "D3",
    "price": "1199.00",
    "units": 12,
-   "media": 1,
-   "status": "DRAFT",
-   "channels": 0,
-   "first_photo": "1600x1600 size card"
+   "media": 5,
+   "status": "ACTIVE",
+   "channels": 6,
+   "first_photo": "1288x1288 packshot",
+   "was": "ADT53-LV Lilac Torsade Bracelet"
   },
   {
    "sku": "ADT53-GN",
@@ -196,7 +204,8 @@
    "media": 1,
    "status": "DRAFT",
    "channels": 0,
-   "first_photo": "1600x1600 size card"
+   "first_photo": "1600x1600 size card",
+   "note": "redundant: pack D4 is Emerald Carre (square), +12 there; deleting waits for the owner"
   },
   {
    "sku": "ADT54-CL-RS",
@@ -301,8 +310,12 @@
   "first_photo": "1288x1288 (square cut, y0 160)"
  },
  "restocks": {
-  "ADT03": "3 -> 15",
+  "ADT03": "3 -> 15 (4 Dec, pack A2) -> 27 (5 Dec, pack D4)",
   "ADT05": "0 -> 12",
-  "ADT04": "5 -> 17"
- }
+  "ADT04": "5 -> 17",
+  "ADT54-CL-RS": "6 -> 18 (5 Dec, pack C3), adjustment group 72592740843682"
+ },
+ "fixed": "2026-12-05, Torsade D1-D3 rewritten as Carre and Ovale photos added with productSet (parts/06_fix22.json), sources pinned to ee346ab85493df2bb92cd4ff3d2dfc57de3818be",
+ "made_live_2": "2026-12-05 09:51 UTC, the six corrected listings, productUpdate ACTIVE + publishablePublish to the six publications",
+ "owner_drafted": "2026-12-05 09:53-09:54 UTC, Shopify Mobile: Bordeaux Carre, Rouge Ovale, Verdant Ovale back to draft, off all channels"
 }
