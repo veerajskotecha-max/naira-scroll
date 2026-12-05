@@ -100,3 +100,11 @@ The owner said they will add the rest of the stock (about 400 pieces in all) lat
 - **Stock:** 252 pieces on the 22 new listings (161 live, 91 in draft) plus 36 restocked (Emerald Carré, Midnight Rivière,
   Rivière Classique) = 288, against the owner's count of about 400.
 - `shopify/pushed.json` has every product id, status, units and media count.
+
+### After going live (5 Dec 2026)
+
+- Collections and extra fields match the older Aditya bracelets (Shop All, Bracelets, discount scope; Google and Facebook
+  category fields; SEO title and description).
+- Meta catalogue (read only): all 15 live listings are in it, eligible for ads, in stock, at the right price, picture
+  fetched. Meta still holds the earlier tall close-up for Blush and Amethyst Carré (padded to a square with white). It
+  picks up the square version at its next sync.
