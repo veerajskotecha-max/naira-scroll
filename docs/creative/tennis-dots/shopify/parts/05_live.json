@@ -1,0 +1,42 @@
+{
+ "query": "mutation Live($pubs: [PublicationInput!]!) {\n  s0: productUpdate(product: {id: \"gid://shopify/Product/10441819914402\", status: ACTIVE}) { product { id handle status } userErrors { field message } }\n  u0: publishablePublish(id: \"gid://shopify/Product/10441819914402\", input: $pubs) { userErrors { field message } }\n  s1: productUpdate(product: {id: \"gid://shopify/Product/10441819947170\", status: ACTIVE}) { product { id handle status } userErrors { field message } }\n  u1: publishablePublish(id: \"gid://shopify/Product/10441819947170\", input: $pubs) { userErrors { field message } }\n  s2: productUpdate(product: {id: \"gid://shopify/Product/10441819979938\", status: ACTIVE}) { product { id handle status } userErrors { field message } }\n  u2: publishablePublish(id: \"gid://shopify/Product/10441819979938\", input: $pubs) { userErrors { field message } }\n  s3: productUpdate(product: {id: \"gid://shopify/Product/10441820012706\", status: ACTIVE}) { product { id handle status } userErrors { field message } }\n  u3: publishablePublish(id: \"gid://shopify/Product/10441820012706\", input: $pubs) { userErrors { field message } }\n  s4: productUpdate(product: {id: \"gid://shopify/Product/10441820045474\", status: ACTIVE}) { product { id handle status } userErrors { field message } }\n  u4: publishablePublish(id: \"gid://shopify/Product/10441820045474\", input: $pubs) { userErrors { field message } }\n  s5: productUpdate(product: {id: \"gid://shopify/Product/10441820078242\", status: ACTIVE}) { product { id handle status } userErrors { field message } }\n  u5: publishablePublish(id: \"gid://shopify/Product/10441820078242\", input: $pubs) { userErrors { field message } }\n  s6: productUpdate(product: {id: \"gid://shopify/Product/10441820438690\", status: ACTIVE}) { product { id handle status } userErrors { field message } }\n  u6: publishablePublish(id: \"gid://shopify/Product/10441820438690\", input: $pubs) { userErrors { field message } }\n  s7: productUpdate(product: {id: \"gid://shopify/Product/10441821126818\", status: ACTIVE}) { product { id handle status } userErrors { field message } }\n  u7: publishablePublish(id: \"gid://shopify/Product/10441821126818\", input: $pubs) { userErrors { field message } }\n  s8: productUpdate(product: {id: \"gid://shopify/Product/10441821159586\", status: ACTIVE}) { product { id handle status } userErrors { field message } }\n  u8: publishablePublish(id: \"gid://shopify/Product/10441821159586\", input: $pubs) { userErrors { field message } }\n  s9: productUpdate(product: {id: \"gid://shopify/Product/10441821192354\", status: ACTIVE}) { product { id handle status } userErrors { field message } }\n  u9: publishablePublish(id: \"gid://shopify/Product/10441821192354\", input: $pubs) { userErrors { field message } }\n  s10: productUpdate(product: {id: \"gid://shopify/Product/10441823223970\", status: ACTIVE}) { product { id handle status } userErrors { field message } }\n  u10: publishablePublish(id: \"gid://shopify/Product/10441823223970\", input: $pubs) { userErrors { field message } }\n  s11: productUpdate(product: {id: \"gid://shopify/Product/10441823289506\", status: ACTIVE}) { product { id handle status } userErrors { field message } }\n  u11: publishablePublish(id: \"gid://shopify/Product/10441823289506\", input: $pubs) { userErrors { field message } }\n  s12: productUpdate(product: {id: \"gid://shopify/Product/10441823387810\", status: ACTIVE}) { product { id handle status } userErrors { field message } }\n  u12: publishablePublish(id: \"gid://shopify/Product/10441823387810\", input: $pubs) { userErrors { field message } }\n  s13: productUpdate(product: {id: \"gid://shopify/Product/10441823453346\", status: ACTIVE}) { product { id handle status } userErrors { field message } }\n  u13: publishablePublish(id: \"gid://shopify/Product/10441823453346\", input: $pubs) { userErrors { field message } }\n  s14: productUpdate(product: {id: \"gid://shopify/Product/10353405001890\", status: ACTIVE}) { product { id handle status } userErrors { field message } }\n  u14: publishablePublish(id: \"gid://shopify/Product/10353405001890\", input: $pubs) { userErrors { field message } }\n}",
+ "variables": {
+  "pubs": [
+   {
+    "publicationId": "gid://shopify/Publication/164676042914"
+   },
+   {
+    "publicationId": "gid://shopify/Publication/164676108450"
+   },
+   {
+    "publicationId": "gid://shopify/Publication/167637745826"
+   },
+   {
+    "publicationId": "gid://shopify/Publication/175106293922"
+   },
+   {
+    "publicationId": "gid://shopify/Publication/180607254690"
+   },
+   {
+    "publicationId": "gid://shopify/Publication/180607746210"
+   }
+  ]
+ },
+ "skus": [
+  "ADT50-PK",
+  "ADT50-NV",
+  "ADT50-RG",
+  "ADT50-AM",
+  "ADT50-MC",
+  "ADT50-MC-SV",
+  "ADT05-CL",
+  "ADT54-CL-RS",
+  "ADT54-CL",
+  "ADT54-CL-SV",
+  "ADT54-RG",
+  "ADT54-GN",
+  "ADT54-NR-SV",
+  "ADT54-LV-SV",
+  "ADT04"
+ ]
+}
