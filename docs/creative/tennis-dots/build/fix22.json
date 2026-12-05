@@ -1,0 +1,89 @@
+[
+ {
+  "key": "noircarre",
+  "draft": "noirtw",
+  "title": "Noir Carré Bracelet",
+  "handle": "noir-carre-bracelet",
+  "sku": "ADT03-NR",
+  "units": 12,
+  "pack": "D1",
+  "words": "black",
+  "tip": "Stack it beside a clear line bracelet for black against light.",
+  "src": [
+   "carre",
+   "noir"
+  ],
+  "note": "Square stones about 4 mm. Measurements are approximate, give or take 1 mm.",
+  "cover_y0": 312
+ },
+ {
+  "key": "bordeauxcarre",
+  "draft": "bordeauxtw",
+  "title": "Bordeaux Carré Bracelet",
+  "handle": "bordeaux-carre-bracelet",
+  "sku": "ADT03-BX",
+  "units": 7,
+  "pack": "D2",
+  "words": "deep wine red",
+  "tip": "Wear it with cream or black for a deep, warm line of colour.",
+  "src": [
+   "carre",
+   "bordeaux"
+  ],
+  "note": "Square stones about 4 mm. Measurements are approximate, give or take 1 mm.",
+  "cover_y0": 312
+ },
+ {
+  "key": "lilaccarre",
+  "draft": "lilactw",
+  "title": "Lilac Carré Bracelet",
+  "handle": "lilac-carre-bracelet",
+  "sku": "ADT03-LV",
+  "units": 12,
+  "pack": "D3",
+  "words": "soft lilac",
+  "tip": "Wear it with white linen or soft pastels.",
+  "src": [
+   "carre",
+   "lilac"
+  ],
+  "note": "Square stones about 4 mm. Measurements are approximate, give or take 1 mm.",
+  "cover_y0": 312
+ },
+ {
+  "key": "verdantoval",
+  "draft": "verdantoval",
+  "title": "Verdant Ovale Bracelet",
+  "handle": "verdant-ovale-bracelet",
+  "pack": "C1",
+  "src": [
+   "ovale",
+   "green"
+  ],
+  "cover_y0": 322
+ },
+ {
+  "key": "rougeoval",
+  "draft": "rougeoval",
+  "title": "Rouge Ovale Bracelet",
+  "handle": "rouge-ovale-bracelet",
+  "pack": "C2",
+  "src": [
+   "ovale",
+   "red"
+  ],
+  "cover_y0": 322
+ },
+ {
+  "key": "navyoval",
+  "draft": "navyoval",
+  "title": "Navy Ovale Bracelet",
+  "handle": "navy-ovale-bracelet",
+  "pack": "C4",
+  "src": [
+   "ovale",
+   "navy"
+  ],
+  "cover_y0": 322
+ }
+]
