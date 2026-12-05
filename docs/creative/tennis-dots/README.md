@@ -178,3 +178,69 @@ pack alone. `packs_to_confirm.jpg` is the labelled sheet sent to the owner.
 - Delete Verdant Torsade and Rosé Scatter?
 - Price: the new Carré colours are ₹1,199 (the 22 mark), while Emerald, Blush, Sapphire, Champagne and Amethyst Carré
   sell at ₹999 with compare-at prices of ₹1,149–1,429. The same design is at two prices.
+
+## Second pass (5 Dec 2026, afternoon)
+
+Between 09:52 and 10:52 UTC the owner moved eight listings back to draft from Shopify Mobile (product event log) and
+deleted Navy Ovale's close-up. Then they wrote: remove the "wrong AI looking crossover image" from the Ovale bracelets and
+put in good close-ups, finish every design in every colour, "do everything end to end", and sent a photo of the Confetti
+pack: square stones, 16 cm with a 3 cm extender.
+
+| Listing | What was wrong | Fix | Now |
+|---|---|---|---|
+| Rouge, Verdant, Navy Ovale | The close-up: a strand crossing itself and hanging in a Y | New close-up, one straight run (below) | Live |
+| Confetti (gold), ADT50-MC | Round stones, 17.5 cm, box clasp | Rebuilt as **Confetti Carré**: square stones about 4 mm, 16 cm + 3 cm extender, fold over clasp; new photos, card, copy, handle (old link redirects) | Live |
+| Confetti — Silver, ADT50-MC-SV | Same, and gold left on the clasp | Same build in silver tone, cover and close-up | Live |
+| Noir, Lilac Filament — Silver | Gold left on the clasp and the far side of the loop; pale pink patches on the black stones | Silver conversion fixed; black stones fixed | Live |
+| Crystal Filament — Silver, Rose Tone (still live) | The same faults, less visible | Photos replaced in place | Live |
+| Bordeaux Carré | No fault found in its photos; colour matches the dark red pack | — | Draft, for the owner |
+| Crystal Filament (clear, gold) | Its photos are Aquarelle Rivière White's: likely the same piece | — | Draft, for the owner |
+
+- **Ovale close-up.** One edit (Higgsfield job 0289436f, 2 credits): the Emerald Carré close-up with only the stones changed
+  to the navy ovals of the Ovale cover, one straight diagonal run. A second try was rejected: its ovals run end to end. On the
+  sharp stones the kept one measures 1.46–1.64 across/along against 1.10 for the Carré squares in the same view, so the
+  ovals are about 1.35 times longer across the band than along it, as on the packs. Red and green recoloured from it at
+  no cost (`build/ovale_closeup.py`, `masters2/ovale_M3.png`).
+- **Confetti Carré.** The owner's photo shows the Carré build (square stones in four claw settings, linked edge to edge,
+  fold over clasp) with an end that curls into the extender. The earlier stone count for the pack, 43–48, fits about 4 mm
+  over 16 + 3 cm. Photos are the four Emerald Carré photos with each stone recoloured on its own in the pack's mix (green,
+  pink, blush, yellow, blue, violet, red, olive; no colour three times in a row), split stones merged so each stone takes
+  one colour (`build/confetti_carre.py`, no credits). Card: adjustable 16–19 cm, fits wrists about 13.5–17.5 cm. Price
+  and stock kept (₹1,299; 11 and 12).
+- **Silver tone.** The conversion had been limited to a set distance from stones it could detect, which left the clasp
+  and the blurred far side gold. It now works from the gold itself: chroma above 30 is only ever the metal (the plaster
+  measures about 10, the shaded block face up to 26, the wall 17–19), plus a narrow margin (`build/recolour.py`). The
+  cover crop is framed on the gold source frame. Black stones made from the lavender frames had kept the source's pale
+  facets; these now go dark grey, with only the brightest glints white.
+- **Duplicates deleted** (owner's go-ahead): Verdant Torsade (ADT53-GN) and Rosé Scatter (ADT52).
+- **Shopify** (`shopify/parts/07_dec5b.json`, built by `build/dec5b_ship.py`, sources pinned to `e6eeb7c`): productSet
+  for the two Confetti listings and Navy Ovale, `fileUpdate` in place for ten photos, two redirects, then six listings
+  made Active on the six channels. Read back: 18 of the 20 new listings live on 6 channels, each with a 1288 × 1288
+  first photo that is also the variant photo; both Confetti card links match the description. Public feed: 224 products,
+  no first photo that is not square.
+- **Credits:** 4 (2 tries). 1,185 left.
+
+### Every design and colour from the dotted packs
+
+| Stone shape | Line | Colours | State |
+|---|---|---|---|
+| Square, about 4 mm (Carré) | older listings, ₹999 | Emerald (27 pcs), Blush, Sapphire, Champagne, Amethyst | Live |
+| | 22 packs, ₹1,199 | Noir, Lilac | Live |
+| | | Bordeaux | Draft (owner) |
+| | Confetti, ₹1,299, 16 + 3 cm | Multicolour gold, multicolour silver | Live |
+| Oval, 5 × 4 mm across the band (Ovale) | 22 packs, ₹1,199 | Verdant, Rouge, Navy | Live |
+| Round, about 3.5 mm (Rivière Classique) | 27 packs, ₹1,299 | Clear (17), Pink, Navy, Rouge, Amethyst | Live |
+| Round, about 4 mm | 22 packs | Navy (Midnight Rivière), Clear (Crystal Rivière) | Live |
+| Round, about 3 mm (Filament) | 19 packs, ₹1,099 | Rose tone clear (18), silver clear, Rouge, Verdant, Noir silver, Lilac silver | Live |
+| | | Clear gold | Draft (owner) |
+| Baguette, slim 2.5 × 5 mm | ₹1,299 | Amethyst, Navy, Pink, Rouge, Noir, Crystal, Crystal silver | Live |
+
+### Open points for the owner (second pass)
+
+- Bordeaux Carré: what should change, or should it go live?
+- Crystal Filament (clear, gold): the same piece as Aquarelle Rivière — White (live, 0 in stock)? If so, its 12 move there
+  and the listing goes.
+- Pink, Navy, Rouge and Amethyst Rivière Classique (photo 2, 27 mark): the navy pack has the same curled extender ends
+  as the Confetti pack. Are these also 16 cm + 3 cm, and are their stones round or square? The listings say round 3.5 mm,
+  17.5 cm, box clasp.
+- Price: the new Carré colours are ₹1,199, the older ones ₹999.

@@ -57,8 +57,8 @@
   },
   {
    "sku": "ADT50-MC",
-   "title": "Confetti Rivière Bracelet",
-   "handle": "confetti-riviere-bracelet",
+   "title": "Confetti Carré Bracelet",
+   "handle": "confetti-carre-bracelet",
    "product": "gid://shopify/Product/10441820045474",
    "pack": "B3 (318, 11PCS)",
    "price": "1299.00",
@@ -66,12 +66,14 @@
    "media": 5,
    "status": "ACTIVE",
    "channels": 6,
-   "first_photo": "1288x1288 packshot"
+   "first_photo": "1288x1288 packshot",
+   "was": "Confetti Rivière Bracelet (round, 17.5 cm)",
+   "note": "square stones about 4 mm, 16 cm + 3 cm extender (owner photo, 5 Dec); /products/confetti-riviere-bracelet redirects"
   },
   {
    "sku": "ADT50-MC-SV",
-   "title": "Confetti Rivière Bracelet — Silver",
-   "handle": "confetti-riviere-bracelet-silver",
+   "title": "Confetti Carré Bracelet — Silver",
+   "handle": "confetti-carre-bracelet-silver",
    "product": "gid://shopify/Product/10441820078242",
    "pack": "A1",
    "price": "1299.00",
@@ -79,7 +81,9 @@
    "media": 3,
    "status": "ACTIVE",
    "channels": 6,
-   "first_photo": "1288x1288 packshot"
+   "first_photo": "1288x1288 packshot",
+   "was": "Confetti Rivière Bracelet — Silver",
+   "note": "same build in silver tone; old handle redirects"
   },
   {
    "sku": "ADT05-CL",
@@ -103,10 +107,10 @@
    "price": "1199.00",
    "units": 12,
    "media": 5,
-   "status": "DRAFT",
-   "channels": 0,
+   "status": "ACTIVE",
+   "channels": 6,
    "first_photo": "1288x1288 packshot",
-   "note": "set back to draft and off all channels by the owner from Shopify Mobile, 2026-12-05 09:53-09:54 UTC; left as set"
+   "note": "close-up replaced (straight run) and made live again, 2026-12-05 ~11:20 UTC"
   },
   {
    "sku": "ADT51-RG",
@@ -117,10 +121,10 @@
    "price": "1199.00",
    "units": 12,
    "media": 5,
-   "status": "DRAFT",
-   "channels": 0,
+   "status": "ACTIVE",
+   "channels": 6,
    "first_photo": "1288x1288 packshot",
-   "note": "set back to draft and off all channels by the owner from Shopify Mobile, 2026-12-05 09:53-09:54 UTC; left as set"
+   "note": "close-up replaced (straight run) and made live again, 2026-12-05 ~11:20 UTC"
   },
   {
    "sku": "ADT51-NV",
@@ -130,11 +134,11 @@
    "pack": "C4",
    "price": "1199.00",
    "units": 12,
-   "media": 4,
+   "media": 5,
    "status": "ACTIVE",
    "channels": 6,
    "first_photo": "1288x1288 packshot",
-   "note": "owner deleted the close-up (photo 4, the Y-shaped hanging strand) from Shopify Mobile, 2026-12-05 09:53 UTC; still live"
+   "note": "new straight-run close-up added back as photo 4 after the owner deleted the crossing one"
   },
   {
    "sku": "ADT52",
@@ -145,10 +149,10 @@
    "price": "1199.00",
    "units": 12,
    "media": 1,
-   "status": "DRAFT",
+   "status": "DELETED",
    "channels": 0,
    "first_photo": "1600x1600 size card",
-   "note": "redundant: pack C3 is the Crystal Filament Rose Tone piece (small round), +12 there; deleting waits for the owner"
+   "note": "deleted 2026-12-05 ~11:20 UTC with the owner's go-ahead (duplicate; pack counted on the existing listing)"
   },
   {
    "sku": "ADT03-NR",
@@ -177,7 +181,7 @@
    "channels": 0,
    "first_photo": "1288x1288 packshot",
    "was": "ADT53-BX Bordeaux Torsade Bracelet",
-   "note": "set back to draft and off all channels by the owner from Shopify Mobile, 2026-12-05 09:53-09:54 UTC; left as set"
+   "note": "owner drafted it 09:53 UTC; no fault found; question open"
   },
   {
    "sku": "ADT03-LV",
@@ -202,10 +206,10 @@
    "price": "1199.00",
    "units": 12,
    "media": 1,
-   "status": "DRAFT",
+   "status": "DELETED",
    "channels": 0,
    "first_photo": "1600x1600 size card",
-   "note": "redundant: pack D4 is Emerald Carre (square), +12 there; deleting waits for the owner"
+   "note": "deleted 2026-12-05 ~11:20 UTC with the owner's go-ahead (duplicate; pack counted on the existing listing)"
   },
   {
    "sku": "ADT54-CL-RS",
@@ -218,7 +222,8 @@
    "media": 3,
    "status": "ACTIVE",
    "channels": 6,
-   "first_photo": "1288x1288 packshot"
+   "first_photo": "1288x1288 packshot",
+   "note": "photos replaced in place 2026-12-05 (silver / rose conversion fixed)"
   },
   {
    "sku": "ADT54-CL",
@@ -229,9 +234,10 @@
    "price": "1099.00",
    "units": 12,
    "media": 5,
-   "status": "ACTIVE",
-   "channels": 6,
-   "first_photo": "1288x1288 packshot"
+   "status": "DRAFT",
+   "channels": 0,
+   "first_photo": "1288x1288 packshot",
+   "note": "owner drafted it 09:52 UTC; likely the same piece as Aquarelle Riviere White (same photos); question open"
   },
   {
    "sku": "ADT54-CL-SV",
@@ -244,7 +250,8 @@
    "media": 3,
    "status": "ACTIVE",
    "channels": 6,
-   "first_photo": "1288x1288 packshot"
+   "first_photo": "1288x1288 packshot",
+   "note": "photos replaced in place 2026-12-05 (silver / rose conversion fixed)"
   },
   {
    "sku": "ADT54-RG",
@@ -283,7 +290,8 @@
    "media": 3,
    "status": "ACTIVE",
    "channels": 6,
-   "first_photo": "1288x1288 packshot"
+   "first_photo": "1288x1288 packshot",
+   "note": "owner drafted it 09:52 UTC; silver photos fixed (no gold left; black stones fixed) and made live again ~11:20 UTC"
   },
   {
    "sku": "ADT54-LV-SV",
@@ -296,7 +304,8 @@
    "media": 3,
    "status": "ACTIVE",
    "channels": 6,
-   "first_photo": "1288x1288 packshot"
+   "first_photo": "1288x1288 packshot",
+   "note": "owner drafted it 09:52 UTC; silver photos fixed (no gold left; black stones fixed) and made live again ~11:20 UTC"
   }
  ],
  "also_live": {
@@ -317,5 +326,6 @@
  },
  "fixed": "2026-12-05, Torsade D1-D3 rewritten as Carre and Ovale photos added with productSet (parts/06_fix22.json), sources pinned to ee346ab85493df2bb92cd4ff3d2dfc57de3818be",
  "made_live_2": "2026-12-05 09:51 UTC, the six corrected listings, productUpdate ACTIVE + publishablePublish to the six publications",
- "owner_drafted": "2026-12-05 09:53-09:54 UTC, Shopify Mobile: Bordeaux Carre, Rouge Ovale, Verdant Ovale back to draft, off all channels"
+ "owner_drafted": "2026-12-05 09:53-09:54 UTC, Shopify Mobile: Bordeaux Carre, Rouge Ovale, Verdant Ovale back to draft, off all channels",
+ "second_pass": "2026-12-05 ~11:19 UTC: parts/07_dec5b.json (productSet x3, fileUpdate x10, 2 redirects), then 6 listings made Active on six channels and 2 duplicates deleted"
 }

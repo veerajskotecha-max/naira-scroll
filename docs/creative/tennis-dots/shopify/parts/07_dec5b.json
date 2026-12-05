@@ -1,0 +1,190 @@
+{
+ "query": "mutation Dec5b($g: ProductSetInput!, $s: ProductSetInput!, $n: ProductSetInput!, $u: [FileUpdateInput!]!) {\n  g: productSet(identifier: {id: \"gid://shopify/Product/10441820045474\"}, input: $g, synchronous: true) { product { id handle title status mediaCount { count } variants(first: 1) { nodes { id sku price inventoryQuantity } } } userErrors { field message code } }\n  s: productSet(identifier: {id: \"gid://shopify/Product/10441820078242\"}, input: $s, synchronous: true) { product { id handle title status mediaCount { count } variants(first: 1) { nodes { id sku price inventoryQuantity } } } userErrors { field message code } }\n  n: productSet(identifier: {id: \"gid://shopify/Product/10441820569762\"}, input: $n, synchronous: true) { product { id handle title status mediaCount { count } variants(first: 1) { nodes { id sku price inventoryQuantity } } } userErrors { field message code } }\n  u: fileUpdate(files: $u) { files { id fileStatus } userErrors { field message code } }\n  r1: urlRedirectCreate(urlRedirect: {path: \"/products/confetti-riviere-bracelet\", target: \"/products/confetti-carre-bracelet\"}) { urlRedirect { id path target } userErrors { field message } }\n  r2: urlRedirectCreate(urlRedirect: {path: \"/products/confetti-riviere-bracelet-silver\", target: \"/products/confetti-carre-bracelet-silver\"}) { urlRedirect { id path target } userErrors { field message } }\n}",
+ "variables": {
+  "g": {
+   "title": "Confetti Carré Bracelet",
+   "handle": "confetti-carre-bracelet",
+   "descriptionHtml": "<p>A tennis bracelet of square princess cut cubic zirconia of about 4mm in mixed colours, green, pink, yellow, blue, violet and red, each stone in its own square gold tone four claw setting and linked edge to edge, closed with a fold over clasp and a 3cm extender.</p><p><strong>STYLING TIP:</strong> Wear it with plain white or denim and let the colours do the work.</p><p><strong>Details</strong></p><ul>\n<li>Length: Approximately 16cm, plus a 3cm extender (adjusts from 16 to 19cm)</li>\n<li>Stone: Square princess cut cubic zirconia in mixed colours, approximately 4mm each</li>\n<li>Setting: Individual square gold tone four claw settings linked edge to edge</li>\n<li>Closure: Fold over clasp with a 3cm extender</li>\n<li>Finish: Polished gold tone</li>\n</ul><p><img src=\"https://cdn.shopify.com/s/files/1/0680/9606/5698/files/confetti-carre-bracelet-size-guide.jpg\" alt=\"Size guide — Confetti Carré Bracelet\" width=\"420\"></p><p><strong>Care</strong></p><p>Keep it dry and away from perfume and harsh chemicals. Wipe with a soft dry cloth and store it flat in its pouch.</p><p>You will receive your piece in a Naira Petite box.</p>",
+   "status": "DRAFT",
+   "seo": {
+    "title": "Confetti Carré Bracelet — Bracelet | Naira Petite",
+    "description": "A tennis bracelet of square princess cut cubic zirconia of about 4mm in mixed colours, in square gold tone four claw settings, 16cm with a 3cm extender. Confetti Carré Bracelet by Naira Petite."
+   },
+   "files": [
+    {
+     "originalSource": "https://raw.githubusercontent.com/veerajskotecha-max/naira-scroll/e6eeb7cedc85066de0ab570caa7f5375ab40bb1e/docs/creative/tennis-dots/exports/confetti-carre-bracelet-01.jpg",
+     "alt": "Confetti Carré Bracelet — on a cream plaster block, the full piece",
+     "contentType": "IMAGE"
+    },
+    {
+     "originalSource": "https://raw.githubusercontent.com/veerajskotecha-max/naira-scroll/e6eeb7cedc85066de0ab570caa7f5375ab40bb1e/docs/creative/tennis-dots/exports/confetti-carre-bracelet-02.jpg",
+     "alt": "Confetti Carré Bracelet — worn on the model",
+     "contentType": "IMAGE"
+    },
+    {
+     "originalSource": "https://raw.githubusercontent.com/veerajskotecha-max/naira-scroll/e6eeb7cedc85066de0ab570caa7f5375ab40bb1e/docs/creative/tennis-dots/exports/confetti-carre-bracelet-03.jpg",
+     "alt": "Confetti Carré Bracelet — worn on the wrist, close",
+     "contentType": "IMAGE"
+    },
+    {
+     "originalSource": "https://raw.githubusercontent.com/veerajskotecha-max/naira-scroll/e6eeb7cedc85066de0ab570caa7f5375ab40bb1e/docs/creative/tennis-dots/exports/confetti-carre-bracelet-04.jpg",
+     "alt": "Confetti Carré Bracelet — macro detail: square stones in mixed colours in square gold tone claw settings",
+     "contentType": "IMAGE"
+    },
+    {
+     "originalSource": "https://raw.githubusercontent.com/veerajskotecha-max/naira-scroll/e6eeb7cedc85066de0ab570caa7f5375ab40bb1e/docs/creative/tennis-dots/shopify/confetti-carre-bracelet-size-guide.jpg",
+     "filename": "confetti-carre-bracelet-size-guide.jpg",
+     "alt": "Size guide — Confetti Carré Bracelet",
+     "contentType": "IMAGE"
+    }
+   ],
+   "productOptions": [
+    {
+     "name": "Title",
+     "values": [
+      {
+       "name": "Default Title"
+      }
+     ]
+    }
+   ],
+   "variants": [
+    {
+     "id": "gid://shopify/ProductVariant/51081934930082",
+     "optionValues": [
+      {
+       "optionName": "Title",
+       "name": "Default Title"
+      }
+     ],
+     "file": {
+      "originalSource": "https://raw.githubusercontent.com/veerajskotecha-max/naira-scroll/e6eeb7cedc85066de0ab570caa7f5375ab40bb1e/docs/creative/tennis-dots/exports/confetti-carre-bracelet-01.jpg",
+      "contentType": "IMAGE"
+     },
+     "sku": "ADT50-MC",
+     "price": "1299.00"
+    }
+   ]
+  },
+  "s": {
+   "title": "Confetti Carré Bracelet — Silver",
+   "handle": "confetti-carre-bracelet-silver",
+   "descriptionHtml": "<p>A tennis bracelet of square princess cut cubic zirconia of about 4mm in mixed colours, green, pink, yellow, blue, violet and red, each stone in its own square silver tone four claw setting and linked edge to edge, closed with a fold over clasp and a 3cm extender.</p><p><strong>STYLING TIP:</strong> Wear it with a silver tone watch or rings so the colours stay cool and bright.</p><p><strong>Details</strong></p><ul>\n<li>Length: Approximately 16cm, plus a 3cm extender (adjusts from 16 to 19cm)</li>\n<li>Stone: Square princess cut cubic zirconia in mixed colours, approximately 4mm each</li>\n<li>Setting: Individual square silver tone four claw settings linked edge to edge</li>\n<li>Closure: Fold over clasp with a 3cm extender</li>\n<li>Finish: Polished silver tone</li>\n</ul><p><img src=\"https://cdn.shopify.com/s/files/1/0680/9606/5698/files/confetti-carre-bracelet-silver-size-guide.jpg\" alt=\"Size guide — Confetti Carré Bracelet — Silver\" width=\"420\"></p><p><strong>Care</strong></p><p>Keep it dry and away from perfume and harsh chemicals. Wipe with a soft dry cloth and store it flat in its pouch.</p><p>You will receive your piece in a Naira Petite box.</p>",
+   "status": "DRAFT",
+   "seo": {
+    "title": "Confetti Carré Bracelet — Silver — Bracelet | Naira Petite",
+    "description": "A tennis bracelet of square princess cut cubic zirconia of about 4mm in mixed colours, in square silver tone four claw settings, 16cm with a 3cm extender. Confetti Carré Bracelet — Silver by Naira Petite."
+   },
+   "files": [
+    {
+     "originalSource": "https://raw.githubusercontent.com/veerajskotecha-max/naira-scroll/e6eeb7cedc85066de0ab570caa7f5375ab40bb1e/docs/creative/tennis-dots/exports/confetti-carre-bracelet-silver-01.jpg",
+     "alt": "Confetti Carré Bracelet — Silver — on a cream plaster block, the full piece",
+     "contentType": "IMAGE"
+    },
+    {
+     "originalSource": "https://raw.githubusercontent.com/veerajskotecha-max/naira-scroll/e6eeb7cedc85066de0ab570caa7f5375ab40bb1e/docs/creative/tennis-dots/exports/confetti-carre-bracelet-silver-02.jpg",
+     "alt": "Confetti Carré Bracelet — Silver — macro detail: square stones in mixed colours in square silver tone claw settings",
+     "contentType": "IMAGE"
+    },
+    {
+     "originalSource": "https://raw.githubusercontent.com/veerajskotecha-max/naira-scroll/e6eeb7cedc85066de0ab570caa7f5375ab40bb1e/docs/creative/tennis-dots/shopify/confetti-carre-bracelet-silver-size-guide.jpg",
+     "filename": "confetti-carre-bracelet-silver-size-guide.jpg",
+     "alt": "Size guide — Confetti Carré Bracelet — Silver",
+     "contentType": "IMAGE"
+    }
+   ],
+   "productOptions": [
+    {
+     "name": "Title",
+     "values": [
+      {
+       "name": "Default Title"
+      }
+     ]
+    }
+   ],
+   "variants": [
+    {
+     "id": "gid://shopify/ProductVariant/51081934962850",
+     "optionValues": [
+      {
+       "optionName": "Title",
+       "name": "Default Title"
+      }
+     ],
+     "file": {
+      "originalSource": "https://raw.githubusercontent.com/veerajskotecha-max/naira-scroll/e6eeb7cedc85066de0ab570caa7f5375ab40bb1e/docs/creative/tennis-dots/exports/confetti-carre-bracelet-silver-01.jpg",
+      "contentType": "IMAGE"
+     },
+     "sku": "ADT50-MC-SV",
+     "price": "1299.00"
+    }
+   ]
+  },
+  "n": {
+   "files": [
+    {
+     "id": "gid://shopify/MediaImage/47235273949346"
+    },
+    {
+     "id": "gid://shopify/MediaImage/47235273982114"
+    },
+    {
+     "id": "gid://shopify/MediaImage/47235274014882"
+    },
+    {
+     "originalSource": "https://raw.githubusercontent.com/veerajskotecha-max/naira-scroll/e6eeb7cedc85066de0ab570caa7f5375ab40bb1e/docs/creative/tennis-dots/exports/navy-ovale-bracelet-04.jpg",
+     "contentType": "IMAGE",
+     "alt": "Navy Ovale Bracelet — macro detail: oval navy stones set across the band in gold tone claw frames"
+    },
+    {
+     "id": "gid://shopify/MediaImage/47226162151586"
+    }
+   ]
+  },
+  "u": [
+   {
+    "id": "gid://shopify/MediaImage/47235272507554",
+    "originalSource": "https://raw.githubusercontent.com/veerajskotecha-max/naira-scroll/e6eeb7cedc85066de0ab570caa7f5375ab40bb1e/docs/creative/tennis-dots/exports/rouge-ovale-bracelet-04.jpg",
+    "alt": "Rouge Ovale Bracelet — macro detail: oval deep red stones set across the band in gold tone claw frames"
+   },
+   {
+    "id": "gid://shopify/MediaImage/47233507754146",
+    "originalSource": "https://raw.githubusercontent.com/veerajskotecha-max/naira-scroll/e6eeb7cedc85066de0ab570caa7f5375ab40bb1e/docs/creative/tennis-dots/exports/verdant-ovale-bracelet-04.jpg",
+    "alt": "Verdant Ovale Bracelet — macro detail: oval deep green stones set across the band in gold tone claw frames"
+   },
+   {
+    "id": "gid://shopify/MediaImage/47226172997794",
+    "originalSource": "https://raw.githubusercontent.com/veerajskotecha-max/naira-scroll/e6eeb7cedc85066de0ab570caa7f5375ab40bb1e/docs/creative/tennis-dots/exports/noir-filament-bracelet-silver-01.jpg"
+   },
+   {
+    "id": "gid://shopify/MediaImage/47226173030562",
+    "originalSource": "https://raw.githubusercontent.com/veerajskotecha-max/naira-scroll/e6eeb7cedc85066de0ab570caa7f5375ab40bb1e/docs/creative/tennis-dots/exports/noir-filament-bracelet-silver-02.jpg"
+   },
+   {
+    "id": "gid://shopify/MediaImage/47226173391010",
+    "originalSource": "https://raw.githubusercontent.com/veerajskotecha-max/naira-scroll/e6eeb7cedc85066de0ab570caa7f5375ab40bb1e/docs/creative/tennis-dots/exports/lilac-filament-bracelet-silver-01.jpg"
+   },
+   {
+    "id": "gid://shopify/MediaImage/47226173423778",
+    "originalSource": "https://raw.githubusercontent.com/veerajskotecha-max/naira-scroll/e6eeb7cedc85066de0ab570caa7f5375ab40bb1e/docs/creative/tennis-dots/exports/lilac-filament-bracelet-silver-02.jpg"
+   },
+   {
+    "id": "gid://shopify/MediaImage/47226164412578",
+    "originalSource": "https://raw.githubusercontent.com/veerajskotecha-max/naira-scroll/e6eeb7cedc85066de0ab570caa7f5375ab40bb1e/docs/creative/tennis-dots/exports/crystal-filament-bracelet-silver-01.jpg"
+   },
+   {
+    "id": "gid://shopify/MediaImage/47226164445346",
+    "originalSource": "https://raw.githubusercontent.com/veerajskotecha-max/naira-scroll/e6eeb7cedc85066de0ab570caa7f5375ab40bb1e/docs/creative/tennis-dots/exports/crystal-filament-bracelet-silver-02.jpg"
+   },
+   {
+    "id": "gid://shopify/MediaImage/47226164150434",
+    "originalSource": "https://raw.githubusercontent.com/veerajskotecha-max/naira-scroll/e6eeb7cedc85066de0ab570caa7f5375ab40bb1e/docs/creative/tennis-dots/exports/crystal-filament-bracelet-rose-tone-01.jpg"
+   },
+   {
+    "id": "gid://shopify/MediaImage/47226164183202",
+    "originalSource": "https://raw.githubusercontent.com/veerajskotecha-max/naira-scroll/e6eeb7cedc85066de0ab570caa7f5375ab40bb1e/docs/creative/tennis-dots/exports/crystal-filament-bracelet-rose-tone-02.jpg"
+   }
+  ]
+ }
+}
