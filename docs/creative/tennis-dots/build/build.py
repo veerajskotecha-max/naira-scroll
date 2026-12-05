@@ -70,10 +70,11 @@ if __name__ == "__main__":
             outs.append((f, im))
         n = 1
         for f, im in outs:
+            path = files[f]
             dst = f"{EXP}/{p['handle']}-0{n}.jpg"
             if f == "H":
                 tmp = f"/tmp/claude-0/-home-user-naira-scroll/81f6e48f-a340-5398-99b2-f7e22fb69d37/scratchpad/_h.png"; im.save(tmp)
-                sq, y0 = square_cover(im, bracelet_box(tmp)); sq.save(dst, quality=93, subsampling=0)
+                sq, y0 = square_cover(im, bracelet_box(path if metal else tmp)); sq.save(dst, quality=93, subsampling=0)   # silver or rose: no gold left to find, so frame on the gold source
             else: tall(im).save(dst, quality=93, subsampling=0)
             n += 1
         log[p["key"]] = {"photos": len(outs), "frames": [f for f, _ in outs]}

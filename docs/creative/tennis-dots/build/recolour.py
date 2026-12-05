@@ -80,15 +80,28 @@ def recolour(path, src, tg, metal=None, frame="", orig=None):
         w = zone * (1 - _r(L, 34, 50)) * _r(olab[..., 0] - L, 2, 10)
         w = cv2.GaussianBlur(w.astype(np.float32), (0, 0), 1.2)
         lab2 = lab2 * (1 - w)[..., None] + olab * w[..., None]
+    if not tg.get("multi") and tg.get("L", 50) < 15 and (t > 0.45).sum() > 50:
+        # 5 Dec: black stones. The pale facets of the lavender source sit outside the colour mask and stayed pale pink,
+        # which the owner rejected; in a black stone they read as dark grey, with only the brightest glints kept white.
+        dist = cv2.distanceTransform((t > 0.45).astype(np.uint8), cv2.DIST_L2, 5)
+        rk = max(5, int(2 * np.percentile(dist[dist > 0], 97)) | 1)
+        near = cv2.dilate((t > 0.3).astype(np.uint8), cv2.getStructuringElement(cv2.MORPH_ELLIPSE, (rk, rk))) > 0
+        pinkish = (hue_in(h, 270, 360) | hue_in(h, 0, 25)) & (C > 3) & near
+        Lc = lab2[..., 0]
+        dark = np.stack([np.where(Lc > 88, Lc, 12 + (Lc - 12) * 0.35), lab2[..., 1] * 0.05, lab2[..., 2] * 0.05], -1)
+        w = cv2.GaussianBlur(pinkish.astype(np.float32), (0, 0), 0.8)[..., None]
+        lab2 = lab2 * (1 - w) + dark * w
     whole = bool(metal) and metal.startswith("whole-")
     if whole: metal = metal[6:]
     if metal in ("silver", "rose"):
-        W = L.shape[1]; k = max(31, int(0.085 * W) | 1)
-        st = (t > 0.3).astype(np.uint8)
-        region = cv2.morphologyEx(st, cv2.MORPH_CLOSE, cv2.getStructuringElement(cv2.MORPH_ELLIPSE, (5 * k, 5 * k)))
-        region = cv2.dilate(cv2.bitwise_and(region, cv2.dilate(st, cv2.getStructuringElement(cv2.MORPH_ELLIPSE, (9 * k, 9 * k)))),
-                            cv2.getStructuringElement(cv2.MORPH_ELLIPSE, (k, k)))
-        if whole or (t > 0.3).sum() < 50: region = np.ones_like(region)
+        # 5 Dec: the metal is found from the metal itself. Strongly coloured gold (chroma above 30) is only ever the piece,
+        # never the plaster (about 10 on top, up to 26 on the shaded face) or the wall (17 to 19); the zone is that gold
+        # plus a narrow margin for its paler edges and highlights. The earlier zone (a set distance from detected stones)
+        # left the clasp and the blurred far side of the loop gold, which the owner rejected.
+        W = L.shape[1]; warm = (h > 52) & (h < 112)
+        strong = cv2.morphologyEx((warm & (C > 30)).astype(np.uint8), cv2.MORPH_OPEN, cv2.getStructuringElement(cv2.MORPH_ELLIPSE, (3, 3)))
+        kk = max(9, int(0.02 * W) | 1)
+        region = cv2.dilate(strong, cv2.getStructuringElement(cv2.MORPH_ELLIPSE, (kk, kk)))
         g = _r(h, 52, 66) * (1 - _r(h, 100, 112)) * _r(C, 18, 26) * region * (1 - t)
         g = cv2.GaussianBlur(g.astype(np.float32), (0, 0), 0.8)
         if metal == "silver":
