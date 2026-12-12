@@ -93,3 +93,31 @@ Bracelet listings tied to the dotted packs (status, SKU, stock, price):
 Stainless steel designs from the 4 Dec Albyluxe order: none listed yet. Older Albyluxe items (1 Nov) exist (rings, Cascade
 Pear Drop Earrings, Bow and Heart Gift Set). Similar but different products: Pear Point Open Cuff (YF8221), Crystal Pear Ear Cuff.
 Catalogue names from the owner's own cards: "Molten Crystal Pendant · Petite", "Emerald-cut Solitaire Studs".
+
+## Stainless pieces vs live store and held 7 Nov listings (checked 12 Dec, Shopify read only)
+Retail at 4 x unit cost for new pieces (exact; house prices usually end in 99, rounding is the owner's call).
+| # | piece (sources) | qty x cost | match | retail |
+|---|---|---|---|---|
+| 1 | Molten heart studs: heart stone in a thick molten bezel (catalogue 04, hand photo, video 2 t 0.1) | 10 x 355 (owner asked 12) | NEW. Not Heart Solitaire Drop Studs, Heart Solitaire Huggies, Twin Heart Studs or Pave Open Heart | 1,420 |
+| 2 | Framed marquise studs: marquise in a thin continuous gold rim with four claws, open gallery; bag JDE0303325-2 (catalogue 08, video 2 t 59.9-61.9) | 11 x 355 | NEW. Live Marquise Solitaire Studs ADT31 has open claws and no rim | 1,420 |
+| 3 | Emerald-cut solitaire studs: rectangle stone, thin open frame, four corner claws, worn landscape; bag JDE0303325-1 (catalogue 01, video 2 t 10.3; the clear bead is the earring back) | 5 x 355 (owner asked 20) | NEW. Held L15 Emerald-Cut Bezel Studs is a closed milgrain bezel | 1,420 |
+| 4 | Four-stone linear drops (catalogue 02, owner photo IMG_8669, video 2 t 5.8-8.5) | 9 x 344 | NEW | 1,376 |
+| 5 | Wavy pear fringe necklace: wavy chain, 5 graduated pear bezel drops; barcode JDN0207070, card "8 Pcs" (owner photo IMG_8668, video 2 t 54-57) | 8 x 440 | NEW. Draft Trillion Fringe Necklace is a rope chain with 7 trillion drops | 1,760 |
+| 6 | Fish drop earrings, white and blue (WA photo) | 10 x 399 (4 white, 6 blue) | NEW, 2 variants | 1,596 |
+| 7 | Molten Crystal Pendant · Petite: hexagon stone in a molten frame; barcode JDN0105315-WT (catalogue 05, video 2 t 25.9) | 11 x 386 (owner asked 20) | NEW. Molten Solitaire Pendant (MSP) is a round stone on a bail | 1,544 |
+| 8 | Cushion bezel set: studs + pendant on a fine chain (video 2 t 31.9, WA photo) | 10 x 399 (card may say "8 Pc": ask) | NEW. Live Cushion Bezel Pendant (CBP) is a single pendant on a bail and snake chain | 1,596 |
+| 9 | Round bezel set: studs + pendant (video 2 t 18.8, WA photo) | 11 x 423 | NEW. Round Solitaire Pendant is claw set | 1,692 |
+| 10 | Trillion bezel set: studs + pendant, card "6Pcs" (video 2 t 44.6) | 6 x 399 | NEW | 1,596 |
+| 11 | Climber earrings of graduated pears | 8 x 410 | RESTOCK of Cascade Pear Drop Earrings (CPDE, live, 8 in stock) | +8 needs a yes |
+| 12 | Pear-tip open cuff (WA photos; owner's wrist photo) | 6 x 450 | RESTOCK of Pear Point Open Cuff (YF8221, live, 4 in stock, 1,599) | +6 needs a yes |
+| 13 | Pear Tusk Earrings (owner photo 3): thin tapered tusk, pear in three claws, point up | not among the supplier lines (the 2100 or 410 line?) | RESTOCK of live ADT41 (12 in stock, 1,299). Correction: earlier matched to held L11 Teardrop Pear Hoops, which is a chunky puffed hoop, a different design | count to ask |
+| 14 | Lilac butterfly studs, XUPING (bag shows "6", owner asked "10 pcs"; 2100 = 10 x 210?) | ? | Held L04 Lilac Flutter Studs (4 photos, painted sparkle to fix) | ask count |
+| 15 | "260" sheet: 12 stud cards, clear cushion/rectangle stones in claws (video 2 t 53.3) | ? | Unidentified; possibly a restock of Cushion Solitaire Studs ADT39 | ask |
+
+## Bracelet close-up sweep (12 Dec, after the owner flagged the Y-shaped clear close-up as AI)
+- Read all 47 bracelet listings (active, draft, unlisted) and all 229 photos on them. No live or draft listing has the
+  Y / crossover close-up or merged claws. Midnight Rivière (ADT05) and Crystal Rivière (ADT05-CL) carry packshot, worn and
+  size card only. The flagged image is build/superseded/crystal-riviere-bracelet-03_closeup_looked_ai.jpg, on no listing.
+- The six new 4 mm close-ups (Midnight, Crystal, Noir silver, Amethyst, Rouge, Vert) are one straight run, each stone in
+  its own four-claw basket with two rails, the same setting as the live Midnight and Crystal packshots (checked at 100%).
+  Navy close-up L 22 / C 25 / hue 290 vs live Midnight packshot L 25 / C 24 / hue 288: OK. Owner to pass them.
