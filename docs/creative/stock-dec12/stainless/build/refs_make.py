@@ -8,8 +8,8 @@ def up(f): return Image.open(os.path.join(U, f)).convert('RGB')
 def fr(n): return Image.open(os.path.join(V, f'f_{n:04d}.jpg')).convert('RGB')
 SPEC = {  # key: (loader, crop box, [white-out boxes in source coordinates])
  'MHS_phone': (lambda: up('32251098-image.jpg'), (150, 100, 520, 520), []),
- 'MHS_cat':   (lambda: up('70e02338-image.jpg'), (60, 95, 930, 560), [(78, 98, 152, 160), (700, 80, 900, 176)]),
- 'FMS_cat':   (lambda: up('b3221a8e-image.jpg'), (120, 100, 1080, 620), [(190, 115, 268, 180), (842, 104, 1050, 200)]),
+ 'MHS_cat':   (lambda: up('70e02338-image.jpg'), (60, 95, 480, 430), [(78, 98, 152, 160)]),   # the front view only: the rating badge sat over the side view's stone
+ 'FMS_cat':   (lambda: up('b3221a8e-image.jpg'), (120, 100, 600, 580), [(190, 115, 268, 180)]),   # the front view only, as MHS_cat; FMS_vid shows the open side
  'FMS_vid':   (lambda: fr(611), (700, 520, 1260, 1000), []),
  'ECS_cat':   (lambda: up('0f6d5cd2-image.jpg'), (120, 50, 1060, 470), [(170, 60, 236, 114), (795, 40, 995, 132)]),
  'ECS_vid':   (lambda: fr(104), (450, 200, 1350, 1100), []),
