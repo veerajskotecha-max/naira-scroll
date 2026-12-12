@@ -3,6 +3,11 @@
 # picture or the owner's photo), IMAGE 2 the actual stock piece (a phone photo or a video still), then the house plate. Once a packshot is
 # approved, the worn frames and the macro are made from it. One change from the copy: a set's worn close-up (W2) is made from its earrings
 # packshot (E), as its earring macro is, so the necklace does not come along into an ear close-up. No palm shot (P) is made any more.
+# 12 Dec: the first rectangle-stud packshot came back with a drawn star glint on one stone, so the light line now describes the sparkle as
+# small round facet reflections instead of asking for "a hard white point".
+# 12 Dec, later: "ehero" makes a set's earrings packshot from its approved set packshot (the cushion studs kept growing claws from
+# the supplier photo alone), and "hplate" lays a packshot out like an approved one (the four-stone drops came out standing up
+# with three stones; they now hang down the cube's front face like the approved fish drops, so all four stones show).
 # Usage: build.py SKU:SHOT,SKU:SHOT,... start_index -> prints requests JSON (and writes idx_<start>.json).
 import json, re, sys, os
 H = os.path.dirname(os.path.abspath(__file__))
@@ -21,11 +26,14 @@ FAM = {"MHS": "ec", "FMS": "heart", "ECS": "heart", "FLD": "ec", "FDB": "ec", "F
        "WPN": "ec", "MCP": "heart", "CBS": "heart", "RBS": "ec", "TBS": "ec"}
 
 def P(k, plate, shot):
+    if plate == "block" and shot == "H" and S[k].get("hplate"):   # a packshot laid out like an approved one (FLD hangs like the fish drops)
+        return A[S[k]["hplate"]]
     neck = S[k]["kind"] in ("necklace", "set") and ((plate == "block" and shot == "H") or (plate == "macro" and shot in ("M", "MN") and not (S[k]["kind"] == "set" and shot == "M")))
     return PLATES["neck" if neck else FAM[k]][plate]
 
 LIGHT = ("Soft large key from camera-left, one soft shadow, plus ONE small hard specular kicker from the right, so the metal shows a bright "
-         "moving highlight and a dark rolled edge on every curve, and every stone shows internal sparkle and a hard white point, never flat colour.")
+         "moving highlight and a dark rolled edge on every curve, and every stone shows internal sparkle as crisp white facet reflections, small and "
+         "round as a real camera records them, never flat colour.")
 MODEL = ("THE PLATE: A young Indian woman, late twenties, warm mid-brown skin with golden undertones. Long dark brown hair in loose natural waves. "
          "Bare shoulders, marigold-saffron silk camisole with narrow spaghetti straps. Nails short, bare, pale nude, no polish colour. "
          "Warm cream seamless with a gentle gradient falloff, never sand, tan, beige or golden. Soft large key from camera-left, one soft shadow.")
@@ -61,7 +69,8 @@ def refs(s, plate, hero=None, worn=False):        # plate: the plate's media id,
 def prompt(k, shot):
     s = S[k]; kind = s["kind"]; m = METAL[s["metal"]]; hero = A.get(s["mhero"] if shot in ("M", "W2") and s.get("mhero") else f"{k}_H") if shot != "H" else None
     if shot in ("H", "E"):
-        ids, rn, n = refs(s, P(k, "block", shot))
+        eh = shot == "E" and s.get("ehero")        # a set whose earrings packshot is made from its approved set packshot
+        ids, rn, n = refs(s, P(k, "block", shot), hero if eh else None, worn=bool(eh))
         what = (f"ONE {s.get('noun') or NOUN.get(kind, kind)} only, {s['place']}" if shot == "H" else
                 f"ONLY the PAIR OF EARRINGS from this set (the necklace is NOT in this picture), {s['eplace']}")
         p = (f"SHOT: Straight-on e-commerce packshot, 4:5. {what}, on a cream plaster cube. "
@@ -143,7 +152,7 @@ def prompt(k, shot):
     if s.get("stoneless"):                 # a plain metal piece: drop the house lines about stones, so none are invented
         p = (p.replace(", its metal colour and its stone colour EXACTLY", " and its metal colour EXACTLY")
               .replace(", metal colour and stone colour EXACTLY", " and metal colour EXACTLY")
-              .replace(", and every stone shows internal sparkle and a hard white point, never flat colour.", ", never flat colour.")
+              .replace(", and every stone shows internal sparkle as crisp white facet reflections, small and round as a real camera records them, never flat colour.", ", never flat colour.")
               .replace("razor-sharp on the stones and the metal edges", "razor-sharp on the metal edges and the twist"))
     return ids, p
 
