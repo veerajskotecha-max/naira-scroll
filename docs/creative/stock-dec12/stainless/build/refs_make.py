@@ -1,4 +1,4 @@
-# Reference crops for the 12 Dec stainless pieces (owner's catalogue cards, owner photos, order photos, video 2 frames).
+# Reference crops for the 12 Dec stainless pieces (supplier catalogue cards and photos, owner photos, order-chat photos, video 2 frames).
 # Labels, badges and printed marks are painted out so no lettering reaches a generation. Usage: python3 -I refs_make.py UPLOADS FRAMES
 import sys, os
 from PIL import Image, ImageDraw
@@ -25,6 +25,7 @@ SPEC = {  # key: (loader, crop box, [white-out boxes in source coordinates])
  'CBS_vid':   (lambda: fr(320), (350, 0, 1040, 1100), []),
  'RBS_order': (lambda: up('ab63ee8c-image.png'), (200, 1060, 700, 1640), []),
  'RBS_vid':   (lambda: fr(189), (600, 150, 1300, 1200), []),
+ 'TBS_order': (lambda: up('23ad59bf-image.png'), (150, 980, 700, 1360), []),   # the supplier's own photo of the set, from the order chat
  'TBS_vid':   (lambda: fr(447), (650, 150, 1250, 900), []),
  'TBS_det':   (lambda: fr(447), (780, 380, 1180, 820), []),
 }
