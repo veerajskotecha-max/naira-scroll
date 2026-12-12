@@ -17,12 +17,22 @@ Aquarelle White -08..11, Midnight Riviere midnight-riviere-bracelet-01..04 (4 mm
 
 | # | listing | base | change | ref | status |
 |---|---|---|---|---|---|
-| A | Rouge Filament (ADT54-RG, draft) | Aquarelle Lavender x4 | stones deep red | refs/fine_red.jpg | queued |
-| B | Verdant Filament (ADT54-GN, draft) | Aquarelle Lavender x4 | stones deep green | refs/fine_green.jpg | queued |
-| C | Noir Filament - Silver (ADT54-NR-SV, draft) | Aquarelle Lavender x4 | stones black, metal silver | refs/fine_black_silver.jpg | queued |
-| D | Crystal Filament - Rose Tone (ADT54-CL-RS, draft) | Aquarelle White x4 | metal rose gold | - | queued |
-| E | black 4 mm round, silver tone (photo-4 pack D1; now wrongly Noir Carre) | Midnight x4 | stones black, metal silver | refs/round22_black.jpg | queued |
+| A | Rouge Filament (ADT54-RG, draft) | Aquarelle Lavender x4 | stones deep red | refs/fine_red.jpg | DONE: jobs b16635cd 712ed7e9 970e97d4 b6f8c033, checked at 100%, exported |
+| B | Verdant Filament (ADT54-GN, draft) | Aquarelle Lavender x4 | stones deep green | refs/fine_green.jpg | DONE: jobs 2d143cf1 66d32221 3d44ab94 cf6f5a97, checked at 100%, exported |
+| C | Noir Filament - Silver (ADT54-NR-SV, draft) | Aquarelle Lavender x4 | stones black, metal silver | refs/fine_black_silver.jpg | DONE: jobs f75e8e22 eb05cf15 8305560c 457f63d5, checked, exported (4 photos now) |
+| D | Crystal Filament - Rose Tone (ADT54-CL-RS, draft) | Aquarelle White x4 | metal rose gold | - | DONE: jobs 132846aa 949c9bb0 9109a28b bd02457a, checked, exported (4 photos now) |
+| E | black 4 mm round, silver tone (photo-4 pack D1; now wrongly Noir Carre) | Midnight x4 | stones black, metal silver | refs/round22_black.jpg | running: 23462b6a b5d00764 69020974 159ce4db |
 | F | purple 4 mm round (D3; now wrongly Lilac Carre) | Midnight x4 | stones dusky purple | refs/round22_purple.jpg | queued |
 | G | green 4 mm round (D4; its 12 went to Emerald Carre) | Midnight x4 | stones deep green | refs/round22_green.jpg | queued |
 | H | dark red 4 mm round, 7 pcs (D2; now wrongly Bordeaux Carre) | Midnight x4 | stones deep wine red | refs/round22_darkred.jpg | queued |
 | S | 12 stainless steel designs (Albyluxe 4 Dec) | video 2 frames | new photo sets | video 2 | after A-H |
+
+Higgsfield media ids (imported from commit 5ed354b): lavender H 3a4c0560-282c-4f26-8927-f5af90223123, W1
+d594a851-0f89-436d-a711-f5cc3097a10f, W2 995ed71e-cb7d-4d80-a4d5-abd46b78b901, M f378d1d9-b2dc-4d67-ab94-626884ae3afb;
+refs fine_red 73227d38-8035-4437-86b5-945963c56fc7, fine_green 1338d685-a588-47d9-8636-121cc08188b3,
+fine_black_silver 48068f5f-d980-4b55-8dab-bcad4eccb6ed.
+More ids: white H b04c672d-f783-4773-973e-01ffba185bda, W1 821c03c6-ae13-4876-b727-7b25efe170c5, W2
+73c891e4-8a6e-413a-9d47-376faf3d07ff, M 72cdbaeb-64be-4ff3-a934-6c6fd19c6515; midnight H dbcc3f99-7d0a-43f6-8a3f-5ccbc6c73b4c,
+W1 15778695-a850-43b7-8069-5d3c7b400fea, W2 f10b5ef9-0db2-4305-b290-4837d57528b1, M a8f2a701-9192-4d8d-9856-05c53d26ad53;
+refs round22_black 1e90cd1a-1aaa-4a05-b734-bf16980daf3b, purple 04c2ab98-9db4-486d-b585-e284d86536c1, green
+555299aa-d52e-4d96-adcb-77f1108f3ae2, darkred 8d5afaa3-8379-4be2-afff-31560263f08f.
