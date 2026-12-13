@@ -73,3 +73,36 @@ Classique (3.5 mm); "Verdant Rivière" is already taken, hence Vert Rivière.
 Next: S, the stainless steel designs (Albyluxe, 4 Dec), only those that are not already listed or held from 7 Nov.
 
 Credits this redo: about 40 (20 jobs).
+
+## S. Stainless steel designs (Albyluxe, 4 Dec order), 13 Dec
+
+Ten new products (eleven SKUs: the fish drops come in blue and white). Every photo is a Higgsfield frame, checked at 100%
+and on a 10 px grid for size (ear height about 60 mm as the scale). Picks are in stainless/build/approved.json (job ids)
+and approved_files.json (result files); the full job log with every verdict is stainless/build/jobs_log.md.
+
+| product | photos | sizes checked against |
+|---|---|---|
+| Molten Heart Studs (MHS) | packshot, worn, worn close, macro + card | stud 14 mm, heart stone 11 mm |
+| Framed Marquise Studs (FMS) | 4 + card | stud 18 x 10 mm |
+| Emerald-cut Solitaire Studs (ECS) | 4 + card | stud 16 x 12 mm, worn landscape |
+| Four-Stone Linear Drops (FLD) | 4 + card | drop about 36 mm, four 6 mm stones |
+| Fish Drop Earrings, Blue / White (FDB, FDW) | 4 per colour + card | drop 50 mm, oval 8 x 10 mm |
+| Wavy Pear Fringe Necklace (WPN) | 4 + card | owner asked 20-40% smaller: pears now 6-10 mm, span about 4 cm |
+| Molten Crystal Pendant Petite (MCP) | 4 + card | owner asked 20-40% smaller: pendant 12 x 9 mm |
+| Cushion / Round / Trillion Bezel Sets (CBS, RBS, TBS) | packshot, two worn, studs, macro, necklace + card | pendant and studs 9-10 mm |
+
+Fixes made on the way: the trillion studs point down in every frame now (they pointed up in the packshot, studs and
+macro, unlike the owner's video and order photos); the MCP worn frame lost the aged-print border it inherited from its
+source plate; every frame's edges were checked for borders, and the top 300 px of every worn frame for eyes (none).
+
+Exports: stainless/exports/<handle>-NN.jpg (photo 01 1288 x 1288, the rest 1288 x 1600), made by stainless/build/export.py
+from the picked files. Size cards: stainless/cards/<handle>-size-guide.jpg (1600 x 1600), from stainless/cards.json via
+stainless/build/cards.py, which reuses the house card code in size-cards/build/cards.py.
+
+Never ran (kept for the record): req_100/idx_100, idx_115, req_119/idx_119.
+
+Open points for the owner: hands show in several worn frames; the W2 frames made from live plates sit close to live
+poses, and many W1 frames share one pose; the WPN waves are drawn a little longer than the real chain; FLD 36 mm and the
+45 cm chains are estimates (measure one before publishing); the RBS worn stud reads about 13% small.
+
+Credits for the stainless photos: about 74.

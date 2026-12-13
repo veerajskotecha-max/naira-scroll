@@ -1,0 +1,195 @@
+{
+ "cards": [
+  {
+   "handle": "molten-heart-studs",
+   "title": "Molten Heart Studs",
+   "kind": "photo",
+   "path": "exports/molten-heart-studs-01.jpg",
+   "crop": [
+    0,
+    150,
+    1288
+   ],
+   "callouts": [
+    [
+     "h",
+     333,
+     638,
+     440,
+     "14 mm"
+    ]
+   ],
+   "line": "Stud 14 mm across · heart stone 11 mm",
+   "basis": "Supplier size (14 mm, heart 11 mm); bar across the left stud's frame on photo 01."
+  },
+  {
+   "handle": "framed-marquise-studs",
+   "title": "Framed Marquise Studs",
+   "kind": "photo",
+   "path": "exports/framed-marquise-studs-01.jpg",
+   "crop": [
+    0,
+    142,
+    1288
+   ],
+   "callouts": [
+    [
+     "v",
+     391,
+     800,
+     345,
+     "18 mm",
+     "left"
+    ],
+    [
+     "h",
+     380,
+     606,
+     361,
+     "10 mm"
+    ]
+   ],
+   "line": "Stud 18 mm long · 10 mm wide",
+   "basis": "Supplier size 18 x 10 mm with the rim; the photo's stud is 409 x 226 px, 1.81:1."
+  },
+  {
+   "handle": "emerald-cut-solitaire-studs",
+   "title": "Emerald-cut Solitaire Studs",
+   "kind": "photo",
+   "path": "exports/emerald-cut-solitaire-studs-01.jpg",
+   "crop": [
+    0,
+    132,
+    1288
+   ],
+   "callouts": [
+    [
+     "h",
+     274,
+     605,
+     760,
+     "16 mm",
+     "below"
+    ],
+    [
+     "v",
+     432,
+     707,
+     244,
+     "12 mm",
+     "left"
+    ]
+   ],
+   "line": "Stud 16 mm wide · 12 mm tall",
+   "basis": "Supplier size 16 x 12 mm; the stud lies tilted back on the block, so its height reads a little short in the photo."
+  },
+  {
+   "handle": "quartet-round-drop-earrings",
+   "title": "Quartet Round Drop Earrings",
+   "kind": "photo",
+   "path": "exports/quartet-round-drop-earrings-01.jpg",
+   "crop": [
+    0,
+    159,
+    1288
+   ],
+   "callouts": [
+    [
+     "v",
+     180,
+     1075,
+     372,
+     "36 mm",
+     "left"
+    ]
+   ],
+   "line": "Drop 36 mm · four 6 mm stones",
+   "note": "The drop length is approximate.",
+   "basis": "Estimate: four 6 mm stones; the supplier's catalogue earring is about six stone-widths long."
+  },
+  {
+   "handle": "fish-drop-earrings",
+   "title": "Fish Drop Earrings",
+   "kind": "photo",
+   "path": "exports/fish-drop-earrings-01.jpg",
+   "crop": [
+    0,
+    112,
+    1288
+   ],
+   "callouts": [
+    [
+     "v",
+     222,
+     937,
+     394,
+     "50 mm",
+     "left"
+    ]
+   ],
+   "line": "Drop 50 mm · oval stone 8 × 10 mm",
+   "basis": "Supplier drop 50 mm; on photo 01 the oval and tail agree with it within 1 mm."
+  },
+  {
+   "handle": "pear-fringe-wave-necklace",
+   "title": "Pear Fringe Wave Necklace",
+   "kind": "necklace",
+   "lengths": [
+    42,
+    47
+   ],
+   "line": "42 cm, 47 cm with the extender · pears 6 to 10 mm",
+   "note": "Chain lengths are approximate.",
+   "estimate": true,
+   "basis": "Build spec 42 cm with a 5 cm extender; not measured."
+  },
+  {
+   "handle": "molten-crystal-pendant-petite",
+   "title": "Molten Crystal Pendant · Petite",
+   "kind": "necklace",
+   "lengths": [
+    45
+   ],
+   "line": "45 cm · pendant 12 × 9 mm",
+   "note": "Chain length is approximate.",
+   "estimate": true,
+   "basis": "Estimate from where the pendant sits in the worn photos; not measured."
+  },
+  {
+   "handle": "cushion-bezel-set",
+   "title": "Cushion Bezel Set",
+   "kind": "necklace",
+   "lengths": [
+    45
+   ],
+   "line": "45 cm · pendant and studs 10 mm",
+   "note": "Chain length is approximate.",
+   "estimate": true,
+   "basis": "Estimate from where the pendant sits in the worn photos; not measured."
+  },
+  {
+   "handle": "round-bezel-set",
+   "title": "Round Bezel Set",
+   "kind": "necklace",
+   "lengths": [
+    45
+   ],
+   "line": "45 cm · pendant and studs 9 mm",
+   "note": "Chain length is approximate.",
+   "estimate": true,
+   "basis": "Estimate from where the pendant sits in the worn photos; not measured."
+  },
+  {
+   "handle": "trillion-bezel-set",
+   "title": "Trillion Bezel Set",
+   "kind": "necklace",
+   "lengths": [
+    45
+   ],
+   "line": "45 cm · pendant and studs 10 mm",
+   "note": "Chain length is approximate.",
+   "estimate": true,
+   "basis": "Estimate from where the pendant sits in the worn photos; not measured."
+  }
+ ]
+}
