@@ -1,0 +1,39 @@
+{
+  "v": 5,
+  "createdOnFiles": { "v": 1, "at": "2026-12-13T09:58:14Z" },
+  "lists": "css",
+  "format": { "v": 1, "shared": ["project/deck.css"] },
+  "title": "Naira Petite · The New Launch",
+  "cover": "cover",
+  "order": [
+    "cover", "letter",
+    "ch-earrings", "e-01", "e-02", "e-03", "e-tusk", "e-04", "e-fish", "e-05", "e-06",
+    "ch-rings", "r-triad", "r-01", "r-02", "r-03", "r-04", "r-05",
+    "ch-necklaces", "n-01", "n-02", "n-03", "n-sets",
+    "ch-bracelets", "b-01", "b-baguette", "b-classique", "b-riviere", "b-ovale-carre", "b-filament",
+    "index-1", "index-2", "order", "back"
+  ],
+  "sections": {
+    "intro": { "description": "The cover and a note from the studio: sixty-six new pieces.", "start": "cover" },
+    "earrings": { "description": "Chapter I: fourteen new earrings, N° 01 to 14.", "start": "ch-earrings" },
+    "rings": { "description": "Chapter II: eleven new rings, N° 15 to 25.", "start": "ch-rings" },
+    "necklaces": { "description": "Chapter III: nine new necklaces and sets, N° 26 to 34.", "start": "ch-necklaces" },
+    "bracelets": { "description": "Chapter IV: thirty-two new bracelets, N° 35 to 66.", "start": "ch-bracelets" },
+    "ordering": { "description": "Every piece and price at a glance, and how to order.", "start": "index-1" }
+  },
+  "faces": {
+    "velista": { "family": "Velista", "src": "project/ds/naira/fonts/VELISTA.ttf" },
+    "cormorant-garamond": { "family": "Cormorant Garamond", "href": "https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;1,300;1,400&display=swap" },
+    "jost": { "family": "Jost", "href": "https://fonts.googleapis.com/css2?family=Jost:wght@300;400;500&display=swap" },
+    "poppins": { "family": "Poppins", "href": "https://fonts.googleapis.com/css2?family=Poppins:wght@300;400&display=swap" }
+  },
+  "designSystems": [
+    {
+      "title": "Naira Flore Design System",
+      "namespace": "naira",
+      "artifact": "https://claude.ai/artifact/BN4Kuz9BiWoZ2ADnEivLsJ",
+      "version": "1795183844-dc2b",
+      "copiedAt": "2026-12-13T09:58:14Z"
+    }
+  ]
+}
