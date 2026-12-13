@@ -1,0 +1,6 @@
+mutation StockDec12Drafts3($p0: ProductSetInput!, $p1: ProductSetInput!, $p2: ProductSetInput!, $p3: ProductSetInput!) {
+  p0: productSet(input: $p0, synchronous: true) { product { id handle status mediaCount { count } variants(first: 2) { nodes { sku price inventoryQuantity } } } userErrors { field message code } }
+  p1: productSet(input: $p1, synchronous: true) { product { id handle status mediaCount { count } variants(first: 2) { nodes { sku price inventoryQuantity } } } userErrors { field message code } }
+  p2: productSet(input: $p2, synchronous: true) { product { id handle status mediaCount { count } variants(first: 2) { nodes { sku price inventoryQuantity } } } userErrors { field message code } }
+  p3: productSet(input: $p3, synchronous: true) { product { id handle status mediaCount { count } variants(first: 2) { nodes { sku price inventoryQuantity } } } userErrors { field message code } }
+}
