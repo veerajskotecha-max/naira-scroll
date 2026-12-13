@@ -32,14 +32,13 @@ and referenced as `/_blob/<id>` (map in `build/blobs.json`).
 
 One system across all 34 pages, so the catalogue reads as one piece:
 
-- Grounds: cream for every product, list and order page; sage for the cover, the four chapter openers and the back
-  cover. No colour per chapter.
+- Ground: cream on every page, the cover, chapter openers and back cover included. No colour per chapter.
 - One ornament: the Naira flower from the design system, cut in paper. Its stem-and-leaves piece and four petals
-  are separate layers with soft shadows, sage stems and cream or blush petals. It appears as a bouquet on the sage
-  pages and as one small posy between the two pieces on paired pages, under the 66 on the letter and under the
-  "To Order" heading.
+  are separate layers with soft shadows, in one colourway everywhere: sage stems, and blush, pale pink and
+  paper-white petals. It appears as a bouquet on the cover, the chapter openers and the back cover, and as one
+  small posy between the two pieces on paired pages, under the 66 on the letter and under the "To Order" heading.
 - Photographs: straight white-matted prints and discs with one soft shadow; the disc overlaps its print.
-- Type and colour: Naira Flore Design System (tokens, Velista, the wordmark in sage and in white), Cormorant
+- Type and colour: Naira Flore Design System (tokens, Velista, the sage wordmark), Cormorant
   Garamond and Jost. Jost has no ₹, so the rupee sign falls back to Poppins.
 
 ## Photo corrections (13 December 2026)

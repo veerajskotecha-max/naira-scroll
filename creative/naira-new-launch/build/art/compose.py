@@ -99,12 +99,62 @@ def bg_back(scale):
     return cv
 
 
+# On cream the bouquets take the posy's colourway: the pale bloom turns blush, blush turns soft,
+# soft turns paper-white; the farthest stem is the lightest sage.
+SWAP = {P_CREAM: P_BLUSH, P_BLUSH: P_SOFT, P_SOFT: P_CREAM}
+
+
+def on_cream(spec):
+    out = []
+    for i, (x, y, L, lean, flip, stem, pet, lift) in enumerate(spec):
+        stem = 'sage' if i == 0 else 'sage700'
+        out.append((x, y, L, lean, flip, stem, SWAP[pet], lift))
+    return out
+
+
+COVER = [
+    (1722, 262, 640, 10, True, 'sage700', P_CREAM, 1.0),
+    (1730, 640, 520, 14, True, 'sage700', P_BLUSH, 1.12),
+    (1010, 330, 420, -22, False, 'sage900', P_SOFT, 1.2),
+]
+BACK_R = [
+    (1560, 640, 520, -12, False, 'sage700', P_CREAM, 1.0),
+    (1790, 720, 420, 14, True, 'sage700', P_BLUSH, 1.12),
+    (1450, 860, 300, -28, False, 'sage900', P_SOFT, 1.25),
+]
+
+
+def opener_cream(seed, scale):
+    cv = cream(scale)
+    rnd = random.Random(seed)
+    spec = [(x + rnd.uniform(-12, 12), y + rnd.uniform(-12, 12), L, lean + rnd.uniform(-3, 3), f, st, pe, li)
+            for (x, y, L, lean, f, st, pe, li) in OPENER]
+    posy(cv, on_cream(spec))
+    return cv
+
+
+def cover_cream(scale):
+    cv = cream(scale)
+    posy(cv, on_cream(COVER))
+    return cv
+
+
+def back_cream(scale):
+    cv = cream(scale)
+    posy(cv, on_cream(BACK_R))
+    posy(cv, on_cream(BACK_R), cx=960)
+    return cv
+
+
 TARGETS = {
     'op2-earrings': (lambda s: opener(1, s), 'jpg'), 'op2-rings': (lambda s: opener(2, s), 'jpg'),
     'op2-necklaces': (lambda s: opener(3, s), 'jpg'), 'op2-bracelets': (lambda s: opener(4, s), 'jpg'),
     'bg2-duo-a': (lambda s: bg_duo('a', s), 'jpg'), 'bg2-duo-b': (lambda s: bg_duo('b', s), 'jpg'),
     'bg2-cover': (bg_cover, 'jpg'), 'bg2-back': (bg_back, 'jpg'),
     'bg2-letter': (bg_letter, 'jpg'), 'bg2-order': (bg_order, 'jpg'),
+    'op3-earrings': (lambda s: opener_cream(1, s), 'jpg'), 'op3-rings': (lambda s: opener_cream(2, s), 'jpg'),
+    'op3-necklaces': (lambda s: opener_cream(3, s), 'jpg'), 'op3-bracelets': (lambda s: opener_cream(4, s), 'jpg'),
+    'bg3-cover': (cover_cream, 'jpg'), 'bg3-back': (back_cream, 'jpg'),
 }
 
 if __name__ == '__main__':

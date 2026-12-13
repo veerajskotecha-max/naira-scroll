@@ -47,16 +47,15 @@ section { counter-increment: page; background: var(--nf-cream); box-sizing: bord
 h1, h2, h3, p { margin: 0; }
 img { display: block; }
 
-/* One system: cream pages; sage pages for the cover, the chapter openers and the back.
+/* One system: every page on cream, sage and blush as accents.
    Photographs are white-matted prints and discs with one soft shadow. */
-.sage { background: var(--nf-sage); }
 .bg { position: absolute; left: 0; top: 0; width: 1920px; height: 1080px; object-fit: cover; }
 .card, .disc { position: absolute; box-sizing: border-box; border: 10px solid #FFFFFF; object-fit: cover; box-shadow: 0 1px 3px rgba(26,22,20,.08), 0 12px 28px rgba(26,22,20,.10), 0 32px 64px rgba(26,22,20,.10); }
 .disc { border-radius: 50%; }
 
 /* Shared type */
 .eyebrow { font-family: var(--sans); font-weight: 500; font-size: 24px; line-height: 1.4; letter-spacing: 0.24em; color: var(--nf-stone); white-space: nowrap; }
-.sage .eyebrow, .ink { color: var(--nf-ink); }
+.ink { color: var(--nf-ink); }
 .runhead { display: flex; justify-content: space-between; margin-bottom: 48px; }
 .name { font-family: var(--display); font-weight: 400; font-size: 44px; line-height: 1.15; letter-spacing: -0.01em; color: var(--nf-ink); margin-top: 30px; }
 .lede { font-family: var(--serif); font-style: italic; font-weight: 400; font-size: 34px; line-height: 1.25; color: var(--nf-charcoal); margin-top: 8px; }
@@ -72,7 +71,6 @@ img { display: block; }
 .foot { position: absolute; left: 128px; bottom: 64px; width: 1664px; display: flex; justify-content: space-between; }
 .foot-hero { left: 816px; width: 976px; }
 .foot p { font-family: var(--sans); font-weight: 400; font-size: 24px; line-height: 1.4; letter-spacing: 0.18em; color: var(--nf-stone); white-space: nowrap; }
-.sage .foot p { color: var(--nf-ink); }
 .pg::after { content: counter(page); }
 
 /* Cover */
@@ -80,8 +78,8 @@ img { display: block; }
 .cover-text { width: 900px; height: 1080px; box-sizing: border-box; padding: 96px 64px 88px 128px; display: flex; flex-direction: column; justify-content: space-between; }
 .logo-s { width: 300px; height: 67px; object-fit: contain; }
 .cover-title { font-family: var(--display); font-weight: 400; font-size: 200px; line-height: 0.92; letter-spacing: -0.02em; color: var(--nf-ink); margin-top: 28px; }
-.cover-new { color: var(--nf-cream); }
-.cover-dek { font-family: var(--serif); font-style: italic; font-weight: 400; font-size: 44px; line-height: 1.2; color: var(--nf-ink); }
+.cover-new { color: var(--nf-sage-700); }
+.cover-dek { font-family: var(--serif); font-style: italic; font-weight: 400; font-size: 44px; line-height: 1.2; color: var(--nf-charcoal); }
 .cover-url { margin-top: 20px; }
 .cover-art { position: relative; width: 1020px; height: 1080px; }
 .cv1 { left: 250px; top: 128px; width: 440px; height: 550px; }
@@ -100,12 +98,12 @@ img { display: block; }
 .toc-name { flex: 1; font-family: var(--serif); font-style: italic; font-weight: 400; font-size: 36px; line-height: 1.2; color: var(--nf-ink); }
 .toc-meta { font-family: var(--sans); font-weight: 400; font-size: 24px; line-height: 1.4; color: var(--nf-stone); white-space: nowrap; }
 
-/* Chapter openers: sage, the bouquet is the backdrop */
+/* Chapter openers: the bouquet is the backdrop */
 .opener { padding: 0; display: flex; }
 .op-text { width: 960px; height: 1080px; box-sizing: border-box; padding: 112px 96px 96px 128px; display: flex; flex-direction: column; justify-content: space-between; }
 .op-title { font-family: var(--display); font-weight: 400; font-size: 128px; line-height: 1; letter-spacing: -0.02em; color: var(--nf-ink); margin-top: 28px; }
-.op-dek { font-family: var(--serif); font-style: italic; font-weight: 400; font-size: 44px; line-height: 1.2; color: var(--nf-ink); margin-top: 32px; width: 640px; }
-.op-num { font-family: var(--display); font-weight: 400; font-size: 280px; line-height: 0.9; letter-spacing: -0.02em; color: var(--nf-cream); margin-bottom: 16px; }
+.op-dek { font-family: var(--serif); font-style: italic; font-weight: 400; font-size: 44px; line-height: 1.2; color: var(--nf-charcoal); margin-top: 32px; width: 640px; }
+.op-num { font-family: var(--display); font-weight: 400; font-size: 280px; line-height: 0.9; letter-spacing: -0.02em; color: var(--nf-sage-700); margin-bottom: 16px; }
 
 /* Duo: two pieces, a print and a disc each, mirrored about the centre */
 .duo { padding: 128px 128px 160px; }
@@ -179,5 +177,5 @@ img { display: block; }
 /* Back cover */
 .back { padding: 0 128px; display: flex; flex-direction: column; align-items: center; justify-content: center; }
 .back-logo { width: 720px; height: 162px; object-fit: contain; }
-.back-line { font-family: var(--serif); font-style: italic; font-weight: 400; font-size: 48px; line-height: 1.2; color: var(--nf-ink); margin-top: 48px; }
+.back-line { font-family: var(--serif); font-style: italic; font-weight: 400; font-size: 48px; line-height: 1.2; color: var(--nf-charcoal); margin-top: 48px; }
 .foot-c { justify-content: center; }

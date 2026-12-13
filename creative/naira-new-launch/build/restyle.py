@@ -1,4 +1,4 @@
-"""Rebuild the deck's slides from the old slide files: one cream ground, sage chapter pages, one paper-flower motif.
+"""Rebuild the deck's slides from the old slide files: every page on cream, one paper-flower motif.
 New pictures are referenced as asset:<file> until uploaded (publish swaps in /_blob ids)."""
 import html
 import os
@@ -114,13 +114,13 @@ for sid in ('e-tusk', 'e-fish', 'r-triad'):
 </section>'''
 
 # ------------------------------------------------------------------ openers
-_OPALT = 'Three Naira flowers in cut paper, cream and blush on sage stems, rising from the lower right'
+_OPALT = 'Three Naira flowers in cut paper, blush, pale pink and white on sage stems, rising from the lower right'
 _OPART = 'The artwork: the Naira flower, cut in paper.'
 OPN = {
-    'ch-earrings': ('op2-earrings.jpg', _OPALT, _OPART, ''),
-    'ch-rings': ('op2-rings.jpg', _OPALT, _OPART, ''),
-    'ch-necklaces': ('op2-necklaces.jpg', _OPALT, _OPART, ''),
-    'ch-bracelets': ('op2-bracelets.jpg', _OPALT, _OPART, ''),
+    'ch-earrings': ('op3-earrings.jpg', _OPALT, _OPART, ''),
+    'ch-rings': ('op3-rings.jpg', _OPALT, _OPART, ''),
+    'ch-necklaces': ('op3-necklaces.jpg', _OPALT, _OPART, ''),
+    'ch-bracelets': ('op3-bracelets.jpg', _OPALT, _OPART, ''),
 }
 for sid, (bg, alt, art, dark) in OPN.items():
     s = soup(sid)
@@ -129,17 +129,17 @@ for sid, (bg, alt, art, dark) in OPN.items():
     ps = s.select('.op-text p, .op-text h2')
     eyebrow, title, dek, num, numlab = [txt(p) for p in ps]
     title = inner(s.select_one('.op-title'))
-    out[sid] = f'''<section id="{sid}" class="opener sage" data-transition="fade">
+    out[sid] = f'''<section id="{sid}" class="opener" data-transition="fade">
   <img class="bg" src="asset:{bg}" alt="{E(alt, quote=True)}">
   <div class="op-text">
     <div>
-      <p class="eyebrow ink">{eyebrow}</p>
+      <p class="eyebrow">{eyebrow}</p>
       <h2 class="op-title">{title}</h2>
       <p class="op-dek">{dek}</p>
     </div>
     <div>
       <p class="op-num">{num}</p>
-      <p class="eyebrow ink">{numlab}</p>
+      <p class="eyebrow">{numlab}</p>
     </div>
   </div>
   <aside>{E(aside)}</aside>
@@ -210,10 +210,10 @@ for sid, bg in (('index-1', 'bg-index-1.jpg'), ('index-2', 'bg-index-2.jpg')):
     out[sid] = raw.strip()
 
 # ------------------------------------------------------------------ cover, letter, order, back
-out['cover'] = '''<section id="cover" class="cover sage" data-transition="fade">
-  <img class="bg" src="asset:bg2-cover.jpg" alt="">
+out['cover'] = '''<section id="cover" class="cover" data-transition="fade">
+  <img class="bg" src="asset:bg3-cover.jpg" alt="">
   <div class="cover-text">
-    <img class="logo-s" src="project/ds/naira/assets/logo-naira-white.png" alt="Naira logo">
+    <img class="logo-s" src="project/ds/naira/assets/logo-naira-sage.png" alt="Naira logo">
     <div>
       <p class="eyebrow">NAIRA PETITE · DECEMBER 2026</p>
       <h1 class="cover-title">The<br><span class="cover-new">New</span><br>Edit</h1>
@@ -262,9 +262,9 @@ out['order'] = f'''<section id="order" class="order" data-transition="fade">
   {s.aside}
 </section>'''
 
-out['back'] = '''<section id="back" class="back sage" data-transition="fade">
-  <img class="bg" src="asset:bg2-back.jpg" alt="">
-  <img class="back-logo" src="project/ds/naira/assets/logo-naira-white.png" alt="Naira logo">
+out['back'] = '''<section id="back" class="back" data-transition="fade">
+  <img class="bg" src="asset:bg3-back.jpg" alt="">
+  <img class="back-logo" src="project/ds/naira/assets/logo-naira-sage.png" alt="Naira logo">
   <p class="back-line">made to stay gold.</p>
   <div class="foot foot-c"><p>NAIRAFLORE.COM</p></div>
   <aside>Thank you for looking through the new edit. made to stay gold.</aside>
