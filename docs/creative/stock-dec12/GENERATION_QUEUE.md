@@ -49,6 +49,7 @@ the crossover / Y composition the owner rejected on the Ovales. So the 4 mm roun
 | Rouge Filament (draft) | 4 | 99f9150a 5d63a62b 993709d8 adfdb5ca | redone in rouge, checked |
 | Verdant Filament (draft) | 4 | ee30f2c4 1f376724 f95ae08f e5b621fa | redone in Emerald Carré green, checked |
 | Noir Filament - Silver, Crystal Filament - Rose Tone (drafts) | 4 each | f75e8e22 eb05cf15 8305560c 457f63d5; 132846aa 949c9bb0 9109a28b bd02457a | unchanged, checked earlier |
+| Amethyst Filament Bracelet - Silver (draft, listed as Lilac Filament - Silver) | 4 + card | 3938aafe 1e0231a7 451f6a44 5b2f5dfa (13 Dec) | done, checked; stone colour L / C / hue: packshot 38.5 / 33.5 / 314, worn 38.9 / 26.0 / 318, worn close 47.4 / 28.6 / 315, close-up 42.9 / 41.8 / 314 (a little more vivid than the house amethyst, like the Verdant close-up). The rename from Lilac needs the owner's yes |
 
 Measured stone colour (L / C / hue):
 
@@ -73,6 +74,8 @@ Classique (3.5 mm); "Verdant Rivière" is already taken, hence Vert Rivière.
 Next: S, the stainless steel designs (Albyluxe, 4 Dec), only those that are not already listed or held from 7 Nov.
 
 Credits this redo: about 40 (20 jobs).
+
+13 Dec: the purple silver Filament pack (stock video 1, 13-14.5 s: fine round stones, medium purple, silver metal) is plain amethyst by the owner's rule, so its four photos were made the same way as Noir - Silver (Aquarelle Lavender sources, amethyst reference d5dc0fc3, stones and metal changed only), 8 credits. Exports: tennis-dots/exports/amethyst-filament-bracelet-silver-01..04, card tennis-dots/shopify/amethyst-filament-bracelet-silver-size-guide.jpg (tennis-dots/build/amethyst_filament.py). The four Filament worn-close photos (-03) were re-cropped at the upper lip with no generation (tennis-dots/build/recrop_w2.py).
 
 ## S. Stainless steel designs (Albyluxe, 4 Dec order), 13 Dec
 

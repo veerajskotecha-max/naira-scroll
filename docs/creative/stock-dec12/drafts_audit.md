@@ -226,3 +226,20 @@ None of the four exists. I searched by title, handle and SKU across all statuses
 | Crystal Filament — Rose Tone | 1, 2, 3 | crystal-filament-bracelet-rose-tone-01, -02, -04 | Photos yes, card no | Card ⊠. 03 shows the nose. |
 | Bordeaux Carré | 1–5 | rouge-riviere-bracelet-01..04 + shopify/rouge-riviere-bracelet-size-guide.jpg | After the owner's OK | Convert to Rouge Rivière (title, handle, SKU, copy). Fix the hue of one stone in 01. |
 | Confetti Carré — Silver | 1, 2, 3 | nothing ready | No | No replacement photos or card. No silver pack seen in the video. |
+
+## 13 Dec follow-up
+
+- **Worn-close photos.** The four Filament `-03` exports (Noir — Silver, Verdant, Rouge, Rose Tone) are re-cropped at the
+  upper lip from their masters (`tennis-dots/build/recrop_w2.py`; the old files are in `build/superseded/*-03_nose.jpg`).
+  Checked: no nose, bracelet clean at 100%.
+- **Cards.** The "⊠" cards were redrawn on 13 Dec (`recard_dash.py`). All titles with a dash now print it.
+- **Lilac Filament — Silver.** The pack is plain amethyst purple on silver, so there is a new set:
+  `exports/amethyst-filament-bracelet-silver-01..04` and `shopify/amethyst-filament-bracelet-silver-size-guide.jpg`.
+  The proposed name is Amethyst Filament Bracelet — Silver (handle and SKU ADT54-AM-SV are free). The rename needs the owner's yes.
+- **Status read 13 Dec.** All 8 are DRAFT, with no channel changes and none of the photos changed in Shopify. Lilac Filament — Silver is DRAFT, not active.
+  - The live Crystal Filament — Silver now opens on its close-up rather than its packshot. The photo order was changed outside this session at 02:41 UTC on 13 Dec, and has not been touched here.
+- **Ready to run after a yes:** `tennis-dots/build/swap_dec13.py <sha>` writes `tennis-dots/shopify/swap_dec13.json`, which holds the swaps for Rouge, Verdant, Noir — Silver, Rose Tone and Amethyst, plus the other changes listed there.
+- **Still the owner's call:**
+  - Crystal Filament (gold): a possible duplicate of Aquarelle White.
+  - Confetti Carré — Silver: no silver pack was seen in the video.
+  - Bordeaux Carré: archive it, because its 7 units are the Rouge Rivière draft.
