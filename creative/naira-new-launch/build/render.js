@@ -24,13 +24,16 @@ for (const id of order) {
   let s = fs.readFileSync(DECK + 'slides/' + id + '.html', 'utf8');
   s = s.replace(/\/_blob\/[0-9a-f]{32}/g, u => { if (!rev[u]) { console.error('UNKNOWN BLOB', id, u); return u; } return 'file://' + BUILD + 'img/' + rev[u]; });
   s = s.replace(/project\/ds\/naira\/assets\//g, 'file://' + DS + 'assets/');
+  s = s.replace(/asset:([A-Za-z0-9._-]+)/g, (m, n) => { const f = BUILD + 'img/flora/' + n; if (!fs.existsSync(f)) console.error('MISSING ASSET', id, n); return 'file://' + f; });
+  if (process.env.IMGDIR) s = s.split('file://' + BUILD + 'img/').join('file://' + process.env.IMGDIR + '/');
   html += s + '\n';
 }
 const page = `<!doctype html><html><head><meta charset="utf-8"><title>Naira Petite · The New Edit</title><style>${fontCss}
 @font-face{font-family:'Velista';src:url(file:///home/user/naira-scroll/public/fonts/Velista.ttf)}
 ${fs.readFileSync(DECK + 'deck.css', 'utf8')}
 html,body{margin:0;padding:0}
-section{position:relative;width:1920px;height:1080px;overflow:hidden;display:block}
+section{position:relative;width:1920px;height:1080px;overflow:hidden;display:block;isolation:isolate}
+section > .bg{z-index:-1}
 section aside{display:none}
 @page{size:1920px 1080px;margin:0}
 section{break-after:page}
@@ -68,7 +71,7 @@ fs.writeFileSync(ROOT + 'qa/harness.html', page);
           el.dataset.lines = lines;
           if (hasFoot && !el.closest('.foot') && cs.position !== 'absolute' && y + r.height > 921) msgs.push(`into footer band ${el.className} bottom=${Math.round(y + r.height)} "${el.textContent.trim().slice(0, 40)}"`);
         }
-        if (el.tagName === 'IMG' && hasFoot && y + r.height > 921 && !el.classList.contains('hero-img') && !el.classList.contains('op-img')) msgs.push(`img into footer band ${el.className} bottom=${Math.round(y + r.height)}`);
+        if (el.tagName === 'IMG' && hasFoot && y + r.height > 921 && !el.classList.contains('hero-img') && !el.classList.contains('op-img') && !el.classList.contains('bg')) msgs.push(`img into footer band ${el.className} bottom=${Math.round(y + r.height)}`);
       }
       // multi-line names
       for (const el of sec.querySelectorAll('.name,.hero-name,.bname,.ix-name,.op-title,.band-title,.lede,.toc-name')) if (+el.dataset.lines > 1) msgs.push(`wraps ${el.dataset.lines} lines: ${el.className} "${el.textContent.trim().slice(0, 50)}"`);
