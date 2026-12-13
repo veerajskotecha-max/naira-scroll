@@ -243,3 +243,24 @@ None of the four exists. I searched by title, handle and SKU across all statuses
   - Crystal Filament (gold): a possible duplicate of Aquarelle White.
   - Confetti Carré — Silver: no silver pack was seen in the video.
   - Bordeaux Carré: archive it, because its 7 units are the Rouge Rivière draft.
+
+## 13 Dec — applied (owner's go-ahead)
+
+Full record: `tennis-dots/shopify/swap_dec13_done.json`.
+
+- **Rouge, Verdant, Noir — Silver and Rose Tone Filament.** New photos are in. Noir and Rose Tone gained their worn and worn-close photos. All four now run packshot, worn, worn close, macro, card, and the cards print the dash.
+- **Lilac Filament — Silver.** This draft is now Amethyst Filament Bracelet — Silver (ADT54-AM-SV), with its new set and card. The old address redirects to the new one.
+- **Crystal Filament (gold).** The photo showing the nose is off; four photos are left. It is still a draft and still a possible duplicate of Aquarelle White.
+- **Bordeaux Carré.** Archived. Its 7 units are the Rouge Rivière draft.
+- **The 14 new drafts.** All are on the six channels, and the ten stainless pieces have rounded prices.
+  - Vert Rivière was set live by the owner from the Shopify iPhone app at 09:15 UTC.
+- **Live listings.**
+  - Crystal Filament — Silver has the fixed card and opens on its packshot again.
+  - Midnight Rivière and Crystal Rivière have their new close-ups.
+  - Cascade Pear Drop Earrings are at 16 and Pear Point Open Cuff at 10.
+- **CDN note.** After an in-place card swap, the plain card address in a description can keep serving the old card from the CDN cache. That happened on Rose Tone. The three swapped cards' descriptions now load the card with its `?v=` version.
+- **Untouched, the owner's call:**
+  - Confetti Carré — Silver
+  - the Carré stock counts
+  - the Pear Tusk and butterfly stud counts
+  - the "260" card sheet

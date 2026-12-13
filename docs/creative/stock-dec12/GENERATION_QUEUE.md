@@ -109,3 +109,7 @@ poses, and many W1 frames share one pose; the WPN waves are drawn a little longe
 45 cm chains are estimates (measure one before publishing); the RBS worn stud reads about 13% small.
 
 Credits for the stainless photos: about 74.
+
+13 Dec, applied in Shopify: the Filament swaps (Rouge, Verdant, Noir — Silver, Rose Tone), the Amethyst Filament — Silver
+set (renamed from Lilac), and the Midnight and Crystal Rivière close-ups. See tennis-dots/shopify/swap_dec13_done.json.
+No new generations for this step.

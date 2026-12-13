@@ -1,0 +1,180 @@
+{
+ "applied": "2026-12-13, about 09:00-09:20 UTC, after the owner's go-ahead ('stop asking permission do it without it')",
+ "source_payload": "tennis-dots/shopify/swap_dec13.json (photos from commit 9cd82e4)",
+ "draft_photo_swaps": {
+  "in_place_fileUpdate": {
+   "count": 14,
+   "errors": 0,
+   "note": "same media ids and URLs, new content; alts kept",
+   "Rouge Filament Bracelet": [
+    "01",
+    "02",
+    "03",
+    "04"
+   ],
+   "Verdant Filament Bracelet": [
+    "01",
+    "02",
+    "03",
+    "04"
+   ],
+   "Noir Filament Bracelet — Silver": [
+    "01",
+    "macro (file -02.jpg) <- export -04",
+    "size card"
+   ],
+   "Crystal Filament Bracelet — Rose Tone": [
+    "01",
+    "macro (file -02.jpg) <- export -04",
+    "size card"
+   ]
+  },
+  "added": {
+   "Noir Filament Bracelet — Silver": {
+    "02 worn on the model": "gid://shopify/MediaImage/47411469484194",
+    "03 worn on the wrist, close": "gid://shopify/MediaImage/47411469516962"
+   },
+   "Crystal Filament Bracelet — Rose Tone": {
+    "02 worn on the model": "gid://shopify/MediaImage/47411469549730",
+    "03 worn on the wrist, close": "gid://shopify/MediaImage/47411469582498"
+   }
+  },
+  "order_now": "packshot, worn, worn close, macro, size card (both)",
+  "description_card_src": "Noir and Rose Tone descriptions now load the card with its ?v= version; the plain Rose Tone card address was still serving the old card from the CDN cache"
+ },
+ "amethyst_rename": {
+  "product": "gid://shopify/Product/10441823453346",
+  "was": "Lilac Filament Bracelet — Silver (lilac-filament-bracelet-silver, ADT54-LV-SV)",
+  "now": "Amethyst Filament Bracelet — Silver (amethyst-filament-bracelet-silver, ADT54-AM-SV)",
+  "status": "DRAFT",
+  "redirect": "/products/lilac-filament-bracelet-silver -> /products/amethyst-filament-bracelet-silver",
+  "media": [
+   "gid://shopify/MediaImage/47411579748514",
+   "gid://shopify/MediaImage/47411579781282",
+   "gid://shopify/MediaImage/47411579814050",
+   "gid://shopify/MediaImage/47411579846818",
+   "gid://shopify/MediaImage/47411579879586"
+  ],
+  "detached_old_media": [
+   "gid://shopify/MediaImage/47226173391010",
+   "gid://shopify/MediaImage/47226173423778",
+   "gid://shopify/MediaImage/47226173456546"
+  ],
+  "description_card": "files/amethyst-filament-bracelet-silver-size-guide.jpg returns 200 and matches the new card"
+ },
+ "crystal_filament_gold": {
+  "product": "gid://shopify/Product/10441821159586",
+  "removed_from_product": "gid://shopify/MediaImage/47226164314274",
+  "why": "worn close photo showed the nose",
+  "photos_left": 4,
+  "status": "DRAFT"
+ },
+ "bordeaux_carre": {
+  "product": "gid://shopify/Product/10441820995746",
+  "status": "ARCHIVED",
+  "why": "its 7 units are the Rouge Rivière draft (ADT05-RG)"
+ },
+ "new_drafts_channels": {
+  "count": 14,
+  "publications": [
+   "Online Store",
+   "Point of Sale",
+   "Facebook & Instagram",
+   "Google & YouTube",
+   "Naira Headless",
+   "Lovable"
+  ],
+  "result": "13 still DRAFT with the six channels staged (isPublished false)",
+  "vert_riviere": "Vert Rivière Bracelet (ADT05-GN) was set ACTIVE by the owner from Shopify Mobile for iPhone at 09:15:16 UTC (event log); left as the owner set it"
+ },
+ "prices": {
+  "MHS": [
+   "1420.00",
+   "1399.00"
+  ],
+  "FMS": [
+   "1420.00",
+   "1399.00"
+  ],
+  "ECS": [
+   "1420.00",
+   "1399.00"
+  ],
+  "FLD": [
+   "1376.00",
+   "1399.00"
+  ],
+  "FDB": [
+   "1596.00",
+   "1599.00"
+  ],
+  "FDW": [
+   "1596.00",
+   "1599.00"
+  ],
+  "WPN": [
+   "1760.00",
+   "1799.00"
+  ],
+  "MCP": [
+   "1544.00",
+   "1499.00"
+  ],
+  "CBS": [
+   "1596.00",
+   "1599.00"
+  ],
+  "RBS": [
+   "1692.00",
+   "1699.00"
+  ],
+  "TBS": [
+   "1596.00",
+   "1599.00"
+  ],
+  "compareAtPrice": "null on all"
+ },
+ "live_listings": {
+  "Crystal Filament Bracelet — Silver": {
+   "product": "gid://shopify/Product/10441821192354",
+   "card": "replaced in place (gid://shopify/MediaImage/47226164478114), no ⊠",
+   "order": "packshot first again",
+   "description_card_src": "now loads the card with its ?v= version",
+   "status": "ACTIVE (unchanged)"
+  },
+  "Midnight Rivière Bracelet": {
+   "product": "gid://shopify/Product/10353413259426",
+   "added": "gid://shopify/MediaImage/47411841663138",
+   "order": "packshot, worn close, macro (new), size card"
+  },
+  "Crystal Rivière Bracelet": {
+   "product": "gid://shopify/Product/10441820438690",
+   "added": "gid://shopify/MediaImage/47411841695906",
+   "order": "packshot, worn, macro (new), size card"
+  }
+ },
+ "restocks": {
+  "location": "gid://shopify/Location/76267389090",
+  "reason": "received",
+  "group": "gid://shopify/InventoryAdjustmentGroup/72775434338466",
+  "CPDE Cascade Pear Drop Earrings": [
+   8,
+   16
+  ],
+  "YF8221 Pear Point Open Cuff": [
+   4,
+   10
+  ]
+ },
+ "checks": {
+  "served_images_vs_local_files": "30 of 30 match (HTTP 200, right size, mean pixel difference 0.25-1.8 from CDN re-encoding)",
+  "new_draft_cards": "14 of 14 titles render cleanly (—, · and è), at both the versioned and plain addresses",
+  "not_done_needs_owner": [
+   "Pear Tusk Earrings and lilac butterfly stud counts",
+   "what the '260' sheet of 12 clear stud cards is",
+   "whether a silver Confetti pack exists (Confetti Carré — Silver draft untouched)",
+   "Noir, Lilac and Emerald Carré stock (not reduced)",
+   "any name changes"
+  ]
+ }
+}
