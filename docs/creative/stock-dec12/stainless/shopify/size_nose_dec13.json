@@ -1,0 +1,73 @@
+{
+ "date": "2026-12-13",
+ "why": "Owner: the Round Bezel Set is 20-40% bigger than its photos showed. Also the house no-nose rule on the stainless worn photos (13 Dec QA).",
+ "source_commit": "b3b31cb75bf6bc452ec180734c725172885e81d8",
+ "fileUpdate_in_place": {
+  "round-bezel-set (DRAFT)": {
+   "01": 47410055708834,
+   "02": 47410055741602,
+   "03": 47410055774370,
+   "04": 47410055807138,
+   "size-guide": 47410055905442
+  },
+  "molten-heart-studs (ACTIVE)": {
+   "02": 47408722477218,
+   "03": 47408722509986
+  },
+  "framed-marquise-studs (ACTIVE)": {
+   "02": 47408724410530,
+   "03": 47408724443298
+  },
+  "emerald-cut-solitaire-studs (ACTIVE)": {
+   "02": 47408725917858,
+   "03": 47408725950626
+  },
+  "quartet-round-drop-earrings (ACTIVE)": {
+   "02": 47408728998050,
+   "03": 47408729030818
+  },
+  "fish-drop-earrings (ACTIVE)": {
+   "02": 47408730341538,
+   "03": 47408730374306,
+   "06": 47408730472610,
+   "07": 47408730505378
+  },
+  "pear-fringe-wave-necklace (ACTIVE)": {
+   "03": 47410055184546
+  },
+  "molten-crystal-pendant-petite (ACTIVE)": {
+   "02": 47410055315618,
+   "03": 47410055348386
+  },
+  "cushion-bezel-set (ACTIVE)": {
+   "02": 47410055479458,
+   "03": 47410055512226
+  },
+  "trillion-bezel-set (ACTIVE)": {
+   "02": 47410055970978,
+   "03": 47410056003746
+  }
+ },
+ "served_versions": "v=1797159315 / 1797159316, all READY; media ids, file names and alt text unchanged",
+ "cdn_check": "24 of 24 served images 1288x1288 / 1288x1600 / 1600x1600 as exported; mean abs diff against the new exports 0.26-2.18 (recompression), against the old 10.2-65.6",
+ "productUpdate": {
+  "round-bezel-set": "descriptionHtml: 'each about 9mm across', 'Pendant: Approximately 9mm', 'Earrings: Approximately 9mm' -> 11mm; seo.description 'about 9mm across' -> 11mm. Title, price, status untouched (still DRAFT, 1699 / compare-at 1949 as the owner set)."
+ },
+ "measured": {
+  "before": {
+   "02 stud": "7.9mm",
+   "02 pendant": "8.2mm",
+   "03 stud": "9.1mm",
+   "01 studs on block": "170px",
+   "04 studs": "255px"
+  },
+  "after": {
+   "02 stud": "10.2mm",
+   "02 pendant": "about 10mm",
+   "03 stud": "10.5mm",
+   "01 studs on block": "about 207px (trillion 200-215)",
+   "04 studs": "about 293px (trillion 290)"
+  },
+  "reference": "ear = 60mm; supplier card photos give the round stud 1.55-1.61 card-hole widths against 1.44 for the trillion, about 0.85-0.9 of a thumbnail: about 11mm"
+ }
+}
