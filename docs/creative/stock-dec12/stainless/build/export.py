@@ -1,7 +1,8 @@
 # 13 Dec: listing exports for the ten stainless pieces (eleven SKUs) from the approved frames in approved.json.
 # Usage: export.py SRC_DIR  -> ../exports/<handle>-NN.jpg
 #   SRC_DIR holds KEY.png for every key in approved.json (each is the Higgsfield result named in approved_files.json).
-# House format (as tennis-dots/build/build.py): photo 01 is a 1288 x 1288 square, the rest 1288 x 1600, JPEG q93, no
+# House format (as tennis-dots/build/build.py): photo 01 (and each further colour's packshot) is a 1288 x 1288 square,
+# the rest 1288 x 1600, JPEG q93, no
 # chroma subsampling. Every frame first loses 1.5% on each edge (generated frames can carry a faint border), is then cut
 # to 4:5 about its centre and resized; nothing inside the frame is moved, pasted or rescaled on its own.
 # Photo 01 is the square about the piece: the median height of its gold pixels, so a thin chain does not pull it up.
@@ -22,6 +23,7 @@ ORDER = {   # house ladder: cover, worn, worn close, (studs alone), macro, (pend
     "trillion-bezel-set": ["TBS_H", "TBS_W1", "TBS_W2", "TBS_E", "TBS_M", "TBS_MN"],
 }
 TOP = {"TBS_W1": 60}   # extra px off the top: the far eye's lashes reach the top-left edge in this frame
+SQUARE = {"FDW_H"}   # each colour's packshot is square, as on the live Aquarelle Rivière (it is the variant image)
 INSET = 0.015
 def gold_rows(im):
     a = np.asarray(im, dtype=float) / 255.0
@@ -54,6 +56,6 @@ if __name__ == "__main__":
     for handle, ks in ORDER.items():
         for n, k in enumerate(ks, 1):
             im = Image.open(os.path.join(src, k + ".png")).convert("RGB")
-            out = square(im) if n == 1 else tall(im, TOP.get(k, 0))
+            out = square(im) if n == 1 or k in SQUARE else tall(im, TOP.get(k, 0))
             out.save(os.path.join(OUT, f"{handle}-{n:02d}.jpg"), quality=93, subsampling=0)
             print(f"{handle}-{n:02d}.jpg", k, out.size)
