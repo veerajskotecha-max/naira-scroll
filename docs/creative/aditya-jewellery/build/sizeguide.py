@@ -10,6 +10,9 @@
 # Usage: sizeguide.py OUTDIR
 import json, os, sys
 from PIL import Image, ImageDraw, ImageFont
+import importlib.util as _iu
+_s = _iu.spec_from_file_location("cardtitle", os.path.join(os.path.dirname(os.path.abspath(__file__)), "../../size-cards/build/title.py"))
+TITLE = _iu.module_from_spec(_s); _s.loader.exec_module(TITLE)
 H = os.path.dirname(os.path.abspath(__file__))
 VEL = os.path.join(H, "../../finished-ads/brand/Velista.ttf"); J = lambda w: os.path.join(H, f"../../aditya-bracelets/build/fonts/Jost-{w}.ttf")
 BG, INK, GREY, GOLD, RING, LINE = (244, 235, 226), (28, 23, 18), (109, 100, 91), (153, 118, 52), (160, 125, 67), (172, 163, 154)
@@ -23,9 +26,7 @@ def spaced(d, xy, text, font, fill, track, anchor="l"):
         d.text((x, xy[1]), c, font=font, fill=fill); x += d.textlength(c, font=font) + track
 def head(d, title):
     spaced(d, (800, 91), "SIZE GUIDE", ImageFont.truetype(J(500), 27), GOLD, 7.5, "m")
-    tf = ImageFont.truetype(VEL, 65)
-    while d.textlength(title.upper(), font=tf, features=NOLIG) > 1320: tf = ImageFont.truetype(VEL, tf.size - 2)
-    d.text((800, 170), title.upper(), font=tf, fill=INK, anchor="mm", features=NOLIG)
+    TITLE.draw(d, title, VEL, INK)        # 13 Dec: ../../size-cards/build/title.py draws the dashes Velista lacks
 def foot(d, line, note="Measurements are approximate, give or take 1 mm."):
     bf = ImageFont.truetype(J(400), 54)
     while d.textlength(line, font=bf) > 1280: bf = ImageFont.truetype(J(400), bf.size - 2)

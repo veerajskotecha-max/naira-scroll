@@ -3,6 +3,9 @@
 # Usage: sizeguide.py OUTDIR "Title" length_cm [adjust_min adjust_max] ...  (reads products from ../shopify/listing.json if no args)
 import json, os, sys
 from PIL import Image, ImageDraw, ImageFont
+import importlib.util as _iu
+_s = _iu.spec_from_file_location("cardtitle", os.path.join(os.path.dirname(os.path.abspath(__file__)), "../../size-cards/build/title.py"))
+TITLE = _iu.module_from_spec(_s); _s.loader.exec_module(TITLE)
 H = os.path.dirname(os.path.abspath(__file__))
 VEL = os.path.join(H, "../../finished-ads/brand/Velista.ttf"); J = lambda w: os.path.join(H, f"fonts/Jost-{w}.ttf")
 BG, INK, GREY, GOLD, SAGE = (244, 235, 226), (28, 23, 18), (118, 109, 100), (153, 118, 52), (153, 180, 175)
@@ -17,9 +20,7 @@ def fmt(v): return f"{v:g}"
 def card(title, length, adjust=None, note="Measurements are approximate, give or take 1 mm."):
     im = Image.new("RGB", (1600, 1600), BG); d = ImageDraw.Draw(im)
     spaced(d, (800, 91), "SIZE GUIDE", ImageFont.truetype(J(500), 27), GOLD, 7.5, "m")
-    tf = ImageFont.truetype(VEL, 65)
-    while d.textlength(title.upper(), font=tf, features=NOLIG) > 1320: tf = ImageFont.truetype(VEL, tf.size - 2)
-    d.text((800, 170), title.upper(), font=tf, fill=INK, anchor="mm", features=NOLIG)
+    TITLE.draw(d, title, VEL, INK)        # 13 Dec: ../../size-cards/build/title.py draws the dashes Velista lacks
     lo, hi = (adjust or (length, length))
     xa, xb = X0 + lo * PX, X0 + hi * PX
     if adjust: d.rounded_rectangle((X0 - 8, 742, xb + 8, 759), radius=9, fill=GOLD); d.rectangle((xa, 742, xb, 759), fill=BG); \

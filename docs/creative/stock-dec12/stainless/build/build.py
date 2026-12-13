@@ -24,6 +24,70 @@ PLATES = {"ec":    {"block": "946ac9ae-464b-4515-92c0-f0ace570e924", "macro": "4
                     "macro": "48b6c7d3-3d0b-4ad8-875b-fe9a389d1a5c"}}      # baguette-heart-necklace-02: a pendant macro on the cube
 FAM = {"MHS": "ec", "FMS": "heart", "ECS": "heart", "FLD": "ec", "FDB": "ec", "FDW": "ec",
        "WPN": "ec", "MCP": "heart", "CBS": "heart", "RBS": "ec", "TBS": "ec"}
+# 13 Dec, later: worn frames still came out 1.3 to 2 times too big. The model copies the size of the jewellery it sees on the plate (the
+# emerald-cut studs are 10 x 12.5mm, the heart studs 14mm), and neither scale words nor shrink edits move a pendant or a fringe. These
+# frames now use owner-approved listing photos whose own jewellery is about the size of ours, and each frame IS that photograph with its
+# jewellery swapped for our piece, at the same size and in the same place: the Asscher Solitaire Pendant (about 11mm; front and quarter
+# views), the Blush Octagon Studs (about 10mm) and the Teardrop Pear Hoops (an 18mm hoop with a 5 x 7mm pear). A set's worn frames are
+# split: its necklace alone on the pendant plate (W1) and one stud alone on the stud plate (W2).
+# SUPERSEDED 13 Dec: these from-scratch plate swaps (jobs 100-103) still came out too large. The worn frames were finished instead
+# with single-image edits (edit.py): GPT image 2 for shrinks and redraws (it overshoots a percentage ask by up to 1.5x and can
+# miscount repeated stones), Seedream 5 for removals, recolours and edge clean-up (it keeps the rest unchanged but enlarges a
+# swapped-in stud and barely shrinks). Picks and sizes are in approved.json and GENERATION_QUEUE.md. Kept for the record.
+PLATES.update({"pend":  {"front": "196749aa-2540-4a3e-9c06-ade415b41453", "quarter": "8b18dee8-81e8-4f38-91c7-6ba0385ee8d5"},  # ../../../stock-2nov/exports/asscher-solitaire-pendant-02, -03
+               "small": {"ear34": "5cbbbced-a6df-4d4d-918c-2a879f0a6e5b", "earclose": "bcf58881-0d72-411b-a425-a144883dbfca"},  # ../../../albyluxe-7nov/exports/blush-octagon-studs-02, -03
+               "drop":  {"ear34": "ab371c2b-9b29-4c7a-b025-3081d45e32ee", "earclose": "80504bc8-e8dc-4d16-9758-ed19cc515dfc"}})  # teardrop-pear-hoops-02, -03
+SHOWS = {("pend", "front"): "the model square to camera, cropped just above the upper lip, wearing a fine gold chain with a small square clear solitaire pendant on a small bail just below her collarbones",
+         ("pend", "quarter"): "the model turned a quarter to the side, cropped just above the upper lip, her hand resting on her chest at the lower right, wearing a fine gold chain with a small square clear solitaire pendant on a small bail below her collarbones",
+         ("small", "ear34"): "the model in three-quarter profile, cropped just above the upper lip, her ear sharp, with one small pink octagon stud in her earlobe",
+         ("small", "earclose"): "a closer three-quarter view of the model's ear and neck, cropped just above the upper lip, her fingers touching her hair at the right, with one small pink octagon stud in her earlobe",
+         ("drop", "ear34"): "the model in profile, cropped just above the upper lip, her ear sharp, with one small gold hoop in her earlobe and a small clear pear stone hanging from it",
+         ("drop", "earclose"): "a close three-quarter view of the model's ear, jaw and neck, cropped just above the upper lip, her hand resting on her collarbone, with one small gold hoop in her earlobe and a small clear pear stone hanging from it"}
+SWAP = {("MCP", "W1"): ("pend", "front"), ("MCP", "W2"): ("pend", "quarter"), ("WPN", "W1"): ("pend", "front"), ("WPN", "W2"): ("pend", "quarter"),
+        ("RBS", "W1"): ("pend", "front"), ("TBS", "W1"): ("pend", "front"), ("CBS", "W1"): ("pend", "front"),
+        ("RBS", "W2"): ("small", "ear34"), ("TBS", "W2"): ("small", "ear34"), ("CBS", "W2"): ("small", "earclose"),
+        ("FLD", "W1"): ("drop", "ear34"), ("FLD", "W2"): ("drop", "earclose")}
+NECK = ("she wears {what} IN PLACE OF the plate's necklace: {chain} follows exactly the same path round her neck as the plate's chain, and {front} "
+        "sits exactly where the plate's pendant is. The plate's own chain, bail and square pendant are gone completely.")
+SETNECK = "ONLY the necklace from IMAGE 1 (the set's earrings are NOT in this picture)"
+SW = {"MCP": (NECK.format(what="the necklace from IMAGE 1", chain="its fine gold cable chain", front="its pendant, lying level,"),
+              "SIZE: the pendant is about 12mm wide and 9mm tall: exactly as WIDE as the plate's square pendant and a little less tall, never larger. The chain is as fine as the plate's chain."),
+      "WPN": (NECK.format(what="the necklace from IMAGE 1", chain="its fine waved gold chain", front="the middle of its fringe of five pears"),
+              "SIZE: the middle pear is exactly the size of the plate's square pendant, about 10mm long, and the end pears are about half that; the whole fringe of five spans only about three times the plate pendant's width, clearly narrower than her mouth. The waved chain is as fine as the plate's chain."),
+      "RBS": (NECK.format(what=SETNECK, chain="its fine gold cable chain", front="its round pendant, hanging from its one small ring,"),
+              "SIZE: the round pendant is about 9mm across: exactly the size of the plate's square pendant, never larger. The chain is as fine as the plate's chain."),
+      "TBS": (NECK.format(what=SETNECK, chain="its fine gold cable chain", front="its trillion pendant, point down, the chain meeting it at its two upper corners,"),
+              "SIZE: the trillion pendant is about 10mm across: exactly the size of the plate's square pendant, never larger. The chain is as fine as the plate's chain."),
+      "CBS": (NECK.format(what=SETNECK, chain="its fine gold cable chain", front="its cushion pendant, hanging square from its one small ring,"),
+              "SIZE: the cushion pendant is about 10mm across: exactly the size of the plate's square pendant, never larger. The chain is as fine as the plate's chain.")}
+STUD = ("she wears ONE stud from IMAGE 1 IN PLACE OF the plate's pink octagon stud, in the same piercing in the same earlobe{pt}. The plate's pink stud is gone "
+        "completely. There is NO necklace, NO chain and NO pendant anywhere in this picture.")
+STUDSIZE = ("SIZE: the stud is about {mm}mm across: exactly the size of the plate's stud, about half the width of her earlobe, the bare lobe showing all round it; "
+            "never larger. Its stone is CLEAR and colourless, never pink.")
+DROP = ("she wears ONE earring from IMAGE 1 IN PLACE OF the plate's hoop: its top stone sits on the earlobe exactly where the hoop goes in, and its line of "
+        "four stones hangs straight down from there. The plate's hoop and its pear are gone completely.")
+DROPSIZE = ("SIZE: each of the four round stones is exactly the size of the plate's small clear pear stone, about 6mm; the whole earring hangs only about "
+            "30mm, about half the height of her ear, ending well above her jaw line; never larger.")
+
+def swapped(k, shot):
+    s = S[k]; fam, pk = SWAP[(k, shot)]; plate = PLATES[fam][pk]
+    hero = A[s["mhero"] if shot == "W2" and s.get("mhero") else f"{k}_H"]
+    if fam == "pend":
+        change, size = SW[k]; absent = "No earrings."
+    elif fam == "small":
+        change = STUD.format(pt=", set point down, its flat side at the top and its point at the bottom" if k == "TBS" else "")
+        size = STUDSIZE.format(mm="9" if k == "RBS" else "10"); absent = "Only ONE stud in this ear, no second earring."
+    else:
+        change, size = DROP, DROPSIZE; absent = "No necklace. Only ONE earring in this ear, no second earring."
+    p = (f"SHOT: The same worn photograph as IMAGE 2, 4:5 vertical, full bleed, with its jewellery changed.\n\n"
+         f"THE PRODUCT: IMAGE 1 is our approved packshot of this exact piece and the ONLY authority on what it is: copy its construction, proportions, "
+         f"metal colour and stone colour EXACTLY; ignore its cube and its background. IMAGE 2 is a finished photograph from our own shoot, showing "
+         f"{SHOWS[(fam, pk)]}. IMAGE 2 is the authority on EVERYTHING else in this picture: the model, her skin, the camisole, the hair, the pose, the "
+         f"camera position, the crop, the ground and the light, AND the SIZE of the jewellery. Keep this picture exactly as IMAGE 2, with ONE change: {change}\n\n"
+         f"CONSTRUCTION LOCK: {s['lock']} {s['neg']}\n\n{size}\n\n"
+         f"ABSENCE LIST: No eyes, no eyebrows, no forehead. No second piece of jewellery, no watch, no rings. {absent} No nail polish colour. "
+         f"No props, no flowers. Metal: {METAL[s['metal']]}. {END}")
+    return [hero, plate], p
 
 def P(k, plate, shot):
     if plate == "block" and shot == "H" and S[k].get("hplate"):   # a packshot laid out like an approved one (FLD hangs like the fish drops)
@@ -49,7 +113,7 @@ METAL = {"gold": "warm 18k gold tone, never brassy, orange or greenish", "silver
          "rose": "soft rose-gold tone, a pinkish gold, never copper-orange, never yellow gold, never silver",
          "palegold": "a pale, light yellow gold tone, soft and lemony as on the stock, never deep orange 18k, never brassy, never greenish, never rose, never silver"}
 
-def refs(s, plate, hero=None, worn=False):        # plate: the plate's media id, from P()
+def refs(s, plate, hero=None, worn=False, body=False):   # body: a worn frame, so the close packshot must not set the size        # plate: the plate's media id, from P()
     if worn and hero and s.get("wref") == "hero":                # the supplier photo kept leaking its backdrop into worn frames
         return ([hero, plate], "IMAGE 1 is our approved packshot of this exact piece and the ONLY authority on what it is: copy its construction, "
                 "proportions, metal colour and stone colour EXACTLY; ignore its cube and its background. IMAGE 1 is a close view, "
@@ -60,13 +124,20 @@ def refs(s, plate, hero=None, worn=False):        # plate: the plate's media id,
              + "copy its construction, its metal colour and its stone colour EXACTLY" + (s.get("colour_note", "")) + "; "
              + (re.sub(r"\s*IMAGE 2 [^.]*\.", "", s["note"]) if hero else s["note"]))     # with the packshot as IMAGE 2, the note's own IMAGE 2 line goes
     if hero:
-        ids.append(hero); names += (" IMAGE 2 is our approved packshot of this exact piece: the authority on its size, proportions, metal colour and finish;"
-                                    " the piece in this picture must match it exactly.")
+        # 13 Dec: worn frames came back 1.2 to 2.3 times too big while IMAGE 2 was "the authority on its size" (a close view), as in the house
+        # build, a worn frame now takes the piece's size ONLY from the scale test
+        ids.append(hero); names += ((" IMAGE 2 is our approved packshot of this exact piece: the authority on its construction, proportions, metal colour and finish;"
+                                     " the piece in this picture must match it exactly. IMAGE 2 is a close view, so the piece's SIZE in this picture comes ONLY from the SCALE TEST below.")
+                                    if body else
+                                    (" IMAGE 2 is our approved packshot of this exact piece: the authority on its size, proportions, metal colour and finish;"
+                                     " the piece in this picture must match it exactly."))
     elif s.get("det"):
         ids.append(R[s["det"]]); names += s.get("detname", " IMAGE 2 is a close detail of the same piece.")
     return ids + [plate], names, len(ids) + 1
 
 def prompt(k, shot):
+    if (k, shot) in SWAP:
+        return swapped(k, shot)
     s = S[k]; kind = s["kind"]; m = METAL[s["metal"]]; hero = A.get(s["mhero"] if shot in ("M", "W2") and s.get("mhero") else f"{k}_H") if shot != "H" else None
     if shot in ("H", "E"):
         eh = shot == "E" and s.get("ehero")        # a set whose earrings packshot is made from its approved set packshot
@@ -125,13 +196,13 @@ def prompt(k, shot):
             where = "worn on the middle of the outer rim of the ear, no piercing, nothing in the earlobe"
         elif kind == "set" and shot == "W1":
             plate = "ear34"
-            sh = ("SHOT: A three-quarter profile portrait, the ear nearest camera sharp, hair tucked behind it, the earring legible on the lobe and the "
-                  "necklace's pendant legible in the hollow of the throat. 4:5 vertical, full bleed.")
+            sh = ("SHOT: A three-quarter profile portrait, the ear nearest camera sharp, hair tucked behind it, the earring clear on the lobe and the "
+                  "necklace's pendant clear at the base of the throat, both at their TRUE small size. 4:5 vertical, full bleed.")
             crop = LIP + " Inside the frame: the ear, the jaw, the cheek below the nose, the neck, the collarbones and the shoulder. A cropped beauty detail, NOT a portrait."
             where = "the necklace around the neck and one matching earring in each earlobe"
         elif kind in ("earring", "set"):
             plate = "ear34" if shot == "W1" else "earclose"
-            sh = ("SHOT: A three-quarter profile portrait, the ear nearest camera sharp and centred, hair tucked behind it, the earring legible in frame. 4:5 vertical, full bleed."
+            sh = ("SHOT: A three-quarter profile portrait, the ear nearest camera sharp and centred, hair tucked behind it, the earring clear in frame at its TRUE small size. 4:5 vertical, full bleed."
                   if shot == "W1" else
                   "SHOT: A tight beauty close-up of the ear and the jaw line, the camera brought close so every stone on the earring is countable. 4:5 vertical, full bleed.")
             crop = LIP + " Inside the frame: the ear, the jaw, the cheek below the nose, the neck, the collarbone and the shoulder. A cropped beauty detail, NOT a portrait."
@@ -140,10 +211,10 @@ def prompt(k, shot):
             plate = "ear34"
             sh = ("SHOT: A worn photograph, square to camera: the necklace at the base of the throat lying flat on the collarbones, centred. 4:5 vertical, full bleed."
                   if shot == "W1" else
-                  "SHOT: A worn photograph, the head and shoulders turned a quarter to the side, the necklace following the collarbone, close enough that its links or stones are countable. 4:5 vertical, full bleed.")
+                  "SHOT: A worn photograph, the head and shoulders turned a quarter to the side, the necklace following the collarbone, the camera close enough that the stones are clear, the piece still at its TRUE small size against the neck and the collarbone. 4:5 vertical, full bleed.")
             crop = LIP + " Inside the frame: chin, neck, collarbones, shoulders and upper chest."
             where = "worn around the neck"
-        ids, rn, n = refs(s, P(k, plate, shot), hero, worn=True)
+        ids, rn, n = refs(s, P(k, plate, shot), hero, worn=True, body=True)
         p = (f"{sh}\n\n{crop}\n\nTHE PRODUCT: {rn} IMAGE {n} is the authority on the model, skin, garment, hair, ground and light: match it exactly, "
              f"but she wears ONLY the piece from IMAGE 1, {where}; any other jewellery in IMAGE {n} is removed.\n\n{MODEL}\n\n"
              f"CONSTRUCTION LOCK: {s['lock']} {s['neg']}\n\nSCALE TEST: {(s.get('pscale', '') + ' ' + s['scale']) if shot == 'P' else (s.get('wscale') or s['scale'])} The jewellery keeps its true small size against the body; it is read by bringing the camera closer, never by making the piece bigger.\n\n"
