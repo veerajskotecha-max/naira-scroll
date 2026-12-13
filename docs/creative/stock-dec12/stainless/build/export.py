@@ -23,7 +23,23 @@ ORDER = {   # house ladder: cover, worn, worn close, (studs alone), macro, (pend
     "trillion-bezel-set": ["TBS_H", "TBS_W1", "TBS_W2", "TBS_E", "TBS_M", "TBS_MN"],
 }
 TOP = {"TBS_W1": 60}   # extra px off the top: the far eye's lashes reach the top-left edge in this frame
+# 13 Dec QA: the nose still showed at the top of these worn frames (house rule: crop at the upper lip, no nose).
+# Each is cut tighter to a 4:5 window given on the 1288 x 1600 export as (left, top, right): the window ends before
+# the nose on that side (so the ear stays whole), or for the necklace frames starts below it. Nothing inside the frame
+# moves; it is only a tighter cut of the same photo.
+NOSE = {"MHS_W1": (0, 0, 1085), "FMS_W1": (0, 0, 1075), "ECS_W1": (0, 0, 1095), "FLD_W1": (0, 0, 1085),
+        "FDB_W1": (0, 0, 1025), "FDW_W1": (0, 0, 1085),
+        "MHS_W2": (130, 0, 1288), "ECS_W2": (130, 0, 1288), "FLD_W2": (125, 0, 1288), "FDB_W2": (130, 0, 1288),
+        "FDW_W2": (130, 0, 1288), "TBS_W1": (56, 130, 1232),
+        "FMS_W2": (0, 0, 890), "CBS_W1": (58, 135, 1230), "CBS_W2": (0, 0, 905), "RBS_W1": (56, 130, 1232),
+        "RBS_W2": (0, 0, 905), "TBS_W2": (0, 0, 1090),
+        "WPN_W2": (25, 50, 1263), "MCP_W1": (28, 55, 1260), "MCP_W2": (14, 25, 1274)}
 SQUARE = {"FDW_H"}   # each colour's packshot is square, as on the live Aquarelle Rivière (it is the variant image)
+# 13 Dec, owner: the Round set "is not so small, it's 20-40% bigger". On the shared cream block the round pieces sat about a
+# fifth smaller than the trillion and cushion pieces (studs 170 px against 200-220 px on photo 01, 255 against 290-320 px on
+# the studs-alone photo), while the supplier's card photos show the round studs at least as large as the trillion ones. These
+# two are cut closer about the gold so the pieces read at the size of their sister sets; nothing is moved or redrawn.
+ZOOM = {"RBS_H": 1.22, "RBS_E": 1.15}
 INSET = 0.015
 def gold_rows(im):
     a = np.asarray(im, dtype=float) / 255.0
@@ -38,16 +54,30 @@ def gold_rows(im):
 def inset(im, top=0):
     W, Ht = im.size; i = round(W * INSET)
     return im.crop((i, i + top, W - i, Ht - i))
-def tall(im, top=0):
+def zoom(im, z):
+    # a window 1/z the size, same shape, about the median of the gold pixels, kept inside the frame
+    W, Ht = im.size; ys, xs = gold_rows(im)
+    xc = float(np.median(xs)) if len(xs) else W / 2; yc = float(np.median(ys)) if len(ys) else Ht / 2
+    w = round(W / z); h = round(w * Ht / W)
+    x0 = int(np.clip(round(xc - w / 2), 0, W - w)); y0 = int(np.clip(round(yc - h / 2), 0, Ht - h))
+    return im.crop((x0, y0, x0 + w, y0 + h))
+def tall(im, top=0, cut=None, z=None):
     im = inset(im, top); W, Ht = im.size
     if W / Ht > 0.8: w = round(Ht * 0.8); x0 = (W - w) // 2; im = im.crop((x0, 0, x0 + w, Ht))
     else: h = round(W * 1.25); y0 = (Ht - h) // 2; im = im.crop((0, y0, W, y0 + h))
+    if cut:
+        x0, y0, x1 = cut; k = im.width / 1288; h = (x1 - x0) * 1.25
+        assert y0 + h <= 1600.5, cut
+        im = im.crop((round(x0 * k), round(y0 * k), round(x1 * k), round((y0 + h) * k)))
+    if z: im = zoom(im, z)
     return im.resize((1288, 1600), Image.LANCZOS)
-def square(im):
+def square(im, z=None):
     im = inset(im); W, Ht = im.size; ys, _ = gold_rows(im)
     yc = float(np.median(ys)) if len(ys) else Ht / 2
     y0 = int(np.clip(yc - W / 2, 0, Ht - W))
-    return im.crop((0, y0, W, y0 + W)).resize((1288, 1288), Image.LANCZOS)
+    im = im.crop((0, y0, W, y0 + W))
+    if z: im = zoom(im, z)
+    return im.resize((1288, 1288), Image.LANCZOS)
 if __name__ == "__main__":
     src = sys.argv[1]; os.makedirs(OUT, exist_ok=True)
     keys = json.load(open(os.path.join(H, "approved.json")))
@@ -56,6 +86,6 @@ if __name__ == "__main__":
     for handle, ks in ORDER.items():
         for n, k in enumerate(ks, 1):
             im = Image.open(os.path.join(src, k + ".png")).convert("RGB")
-            out = square(im) if n == 1 or k in SQUARE else tall(im, TOP.get(k, 0))
+            out = square(im, ZOOM.get(k)) if n == 1 or k in SQUARE else tall(im, TOP.get(k, 0), NOSE.get(k), ZOOM.get(k))
             out.save(os.path.join(OUT, f"{handle}-{n:02d}.jpg"), quality=93, subsampling=0)
             print(f"{handle}-{n:02d}.jpg", k, out.size)
