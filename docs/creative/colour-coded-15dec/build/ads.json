@@ -1,0 +1,61 @@
+{
+  "drop": "Winter Edit",
+  "site": "nairaflore.com",
+  "utm": "utm_source=meta&utm_medium=paid&utm_campaign=colour_coded_15dec&utm_content=",
+  "shop_all": "https://nairaflore.com/jewellery",
+  "ads": [
+    {
+      "id": "A1",
+      "file": "A1-prism-riviere-mist-1080x1350.jpg",
+      "photo": "src/A1_prism-riviere_mist_loop.jpg",
+      "job": "e1736f65-0971-4d84-908a-ec3c576aa634",
+      "alt_photo": "src/A1b_prism-riviere_mist_line.jpg",
+      "alt_job": "6416bd5f-755a-4433-9611-024bada3f68e",
+      "colour": "mist blue, coded to the aqua stones",
+      "handle": "prism-riviere-bracelet",
+      "name": "Prism Rivière Bracelet",
+      "ink": "#0E2A31",
+      "spec": [
+        "Length : 18 cm, fits 15–19 cm wrists",
+        "Stones : 5 mm pastel CZ, each in a pavé halo",
+        "Finish : PVD rhodium on surgical steel, waterproof"
+      ],
+      "retouch_of": "47865970-021d-4255-9929-2679320d0098"
+    },
+    {
+      "id": "A2",
+      "file": "A2-woven-gold-hoops-orange-1080x1350.jpg",
+      "photo": "src/A2_woven-hoops_orange_pair.jpg",
+      "job": "0cbed188-915b-4ecf-a377-f861189299c1",
+      "alt_photo": "src/A2b_woven-hoops_orange_standlie.jpg",
+      "alt_job": "61150d2d-9a04-455d-883f-c2644a9a59e4",
+      "colour": "burnt orange, warm against the gold-tone braid",
+      "handle": "woven-gold-hoops",
+      "name": "Woven Gold Hoops",
+      "ink": "#2B0D02",
+      "spec": [
+        "Size : 25 mm across",
+        "Texture : braided rope, no stones",
+        "Finish : 18K gold-tone PVD on surgical steel, waterproof"
+      ],
+      "retouch_of": "a0e6b4fe-4594-4eef-9c1e-549e98f26983"
+    },
+    {
+      "id": "A3",
+      "file": "A3-verdant-circlet-studs-green-1080x1350.jpg",
+      "photo": "src/A3_verdant-circlet_green_front.jpg",
+      "job": "eb2b79de-d1e4-4c6c-a175-ccdae5cd8fd9",
+      "alt_photo": "src/A3b_verdant-circlet_green_lying.jpg",
+      "alt_job": "1a351939-60b4-4d5b-a602-ea2e9cf54e5c",
+      "colour": "bottle green, coded to the green stone",
+      "handle": "verdant-circlet-studs",
+      "name": "Verdant Circlet Studs",
+      "ink": "#0D2416",
+      "spec": [
+        "Size : 16.8 mm tall",
+        "Stones : 10 mm green CZ, clear CZ, shell pearls",
+        "Finish : 18K gold-tone PVD on surgical steel, waterproof"
+      ]
+    }
+  ]
+}
