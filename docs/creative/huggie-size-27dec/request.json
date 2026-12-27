@@ -1,0 +1,8 @@
+{
+ "note": "Ready to run once Higgsfield has credits. IMAGE 1 = docs/creative/edition-two-listings/exports/baguette-huggies-02.jpg (upload it first: media_upload, PUT, media_confirm; put the media id in medias[0].value).",
+ "params": {
+  "model": "gpt_image_2_6", "quality": "high", "resolution": "2k", "aspect_ratio": "4:5", "use_case": "edit", "count": 2, "use_unlim": false,
+  "medias": [{"value": "<media id of baguette-huggies-02.jpg>", "role": "image_references"}],
+  "prompt": "EDIT IMAGE 1. Change ONE thing only: the gold huggie hoop earring with the row of ruby-red baguettes is drawn too big for her ear. Make the earring 30% smaller in every direction, so the hoop is about 18mm across and only about a third of the height of her ear: it still passes through the same piercing in her earlobe and hugs the lobe closely, with the same single row of ruby-red baguettes standing crosswise in gold claws on the lower front half, the upper half plain polished gold, the same warm gold tone, the same angle and the same light and sparkle on it. Where the earring used to cover them, show her earlobe, her neck and her hair exactly as they continue around it. Metal: warm 18k gold tone, never brassy, orange or greenish; ruby red, never pink. Keep everything else in IMAGE 1 exactly as it is: the model, her lips, her skin and its texture, her ear, the camisole and its straps, the hair, the crop, the background and the light. Same aspect ratio, same composition, nothing added, nothing removed. No lettering, no watermark, no logo, no border. The picture runs edge to edge as a crisp, clean, modern digital studio photograph, shot today on a high-resolution digital camera."
+ }
+}
